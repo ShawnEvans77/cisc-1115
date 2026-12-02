@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { useScrollReveal, type Reveal } from "../hooks/useScrollReveal";
 import { cx } from "../utils/ui";
 
 type Section = {
@@ -23,23 +23,32 @@ const ctaButtons = [
   { label: "notes",     path: "/notes",     variant: "neutral" },
 ];
 
-function HeroLine({ position }: { position: "top" | "bottom" }) {
-  const [loaded, setLoaded] = useState(false);
+// One per stagger step; elements that scroll into view together come in one after another.
+const REVEAL_STEP_CLASSES = [
+  "home-reveal--step-0",
+  "home-reveal--step-1",
+  "home-reveal--step-2",
+  "home-reveal--step-3",
+  "home-reveal--step-4",
+  "home-reveal--step-5",
+];
 
-  useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 80);
-    return () => clearTimeout(t);
-  }, []);
-
-  return (
-    <div
-      className={cx("hero-line", loaded && "hero-line--loaded")}
-      data-position={position}
-    />
+function revealClasses(reveal: Reveal | null) {
+  return cx(
+    "home-reveal",
+    reveal && "home-reveal--shown",
+    reveal && REVEAL_STEP_CLASSES[Math.min(reveal.step, REVEAL_STEP_CLASSES.length - 1)],
+    reveal?.withEntrance && "home-reveal--after-entrance",
   );
 }
 
-function CtaButton({ label, path, variant }: { label: string; path: string; variant: string }) {
+type CtaButtonProps = {
+  label: string;
+  path: string;
+  variant: string;
+};
+
+function CtaButton({ label, path, variant }: CtaButtonProps) {
   return (
     <Link to={path} className={`cta-btn cta-btn--${variant}`}>
       {label}
@@ -47,11 +56,16 @@ function CtaButton({ label, path, variant }: { label: string; path: string; vari
   );
 }
 
-function SectionRow({ label, description, path }: Section) {
+type SectionRowProps = Section & {
+  reveal: Reveal | null;
+  revealRef: (element: Element | null) => void;
+};
+
+function SectionRow({ label, description, path, reveal, revealRef }: SectionRowProps) {
   return (
-    <Link to={path} className="home-card-link">
+    <Link ref={revealRef} to={path} className={cx("home-card-link", revealClasses(reveal))}>
       <div className="home-card-grid">
-        <div>
+        <div className="home-card-text">
           <h2 className="home-card-label">{label}</h2>
           {description && <p className="home-card-desc">{description}</p>}
         </div>
@@ -62,21 +76,28 @@ function SectionRow({ label, description, path }: Section) {
 }
 
 function Home() {
+  // the divider first, then one per section row
+  const { reveals, register } = useScrollReveal(sections.length + 1);
+
   return (
     <div className="home-root">
 
       <section className="hero-section">
         <div className="hero-grid-bg" />
-        <HeroLine position="top" />
-        <HeroLine position="bottom" />
+        <div className="hero-line hero-line--top" />
+        <div className="hero-line hero-line--bottom" />
 
         <div className="hero-content">
-          <h1 className="fade-up delay-1 hero-title">
-            cisc<br />
-            <span className="hero-title-accent">1115</span>
+          <h1 className="hero-title">
+            <span className="hero-title-line">
+              <span className="hero-title-text">cisc</span>
+            </span>
+            <span className="hero-title-line">
+              <span className="hero-title-text hero-title-accent">1115</span>
+            </span>
           </h1>
 
-          <div className="fade-up delay-2 cta-group">
+          <div className="cta-group">
             {ctaButtons.map((btn) => (
               <CtaButton key={btn.path} {...btn} />
             ))}
@@ -85,15 +106,13 @@ function Home() {
       </section>
 
       <div className="home-divider-wrap">
-        <hr className="home-divider" />
+        <hr ref={register(0)} className={cx("home-divider", revealClasses(reveals[0]))} />
       </div>
 
       <section className="home-sections-wrap">
-        <div className="fade-up delay-4">
-          {sections.map((s) => (
-            <SectionRow key={s.path} {...s} />
-          ))}
-        </div>
+        {sections.map((s, i) => (
+          <SectionRow key={s.path} {...s} reveal={reveals[i + 1]} revealRef={register(i + 1)} />
+        ))}
       </section>
 
     </div>

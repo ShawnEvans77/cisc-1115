@@ -1,17 +1,5 @@
 @layer components {
 
-  /* Animations */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(28px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .fade-up { opacity: 0; animation: fadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  .delay-1 { animation-delay: 0.05s; }
-  .delay-2 { animation-delay: 0.18s; }
-  .delay-3 { animation-delay: 0.30s; }
-  .delay-4 { animation-delay: 0.44s; }
-
-
   /* ── Navbar ── */
 
   .navbar {

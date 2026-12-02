@@ -198,8 +198,8 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | --- | --- |
 | `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. The nav, breadcrumbs, buttons, filter tabs, switches, and tags use `--font-ui` (Alegreya) in true lowercase, with `font-size-adjust: var(--font-ui-adjust)`. Section labels, counts, and badges use `--font-label` (Alegreya SC) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap. Both fonts load in `index.html`. Code, tables, tool inputs, and output keep `--font-mono`. |
 | `base.css` | Theme transition, scrollbars |
-| `navigation.css` | Navbar, footer, theme toggle, entry animations |
-| `home.css` | Home page hero and cards |
+| `navigation.css` | Navbar, footer, theme toggle |
+| `home.css` | Home page hero and cards, and their motion: the hero's opening animation, rows that come in as they scroll into view (`useScrollReveal`), and the hero sinking back on scroll. All of it sits under `prefers-reduced-motion: no-preference` |
 | `layout.css` | Page frame, header, breadcrumb, search input, progress filter |
 | `cards.css` | Semester, question, note, result, and contact cards; search highlight |
 | `details.css` | Detail pages, content blocks, code, math, buttons, 404 |
