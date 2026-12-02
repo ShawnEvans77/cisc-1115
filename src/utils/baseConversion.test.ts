@@ -95,7 +95,8 @@ describe("convertNumber", () => {
         }
       }
     }
-  }, 30_000);
+    // about 15 seconds on its own, but past 30 when the machine is busy or the other test files run beside it
+  }, 120_000);
 
   it("handles the largest value", () => {
     expect(converted("65535", 10, 16).result).toBe("FFFF");
