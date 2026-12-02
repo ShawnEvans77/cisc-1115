@@ -54,10 +54,11 @@
   }
 
   .skip-to-solution-btn {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
     border: 1px solid var(--color-orange);
@@ -101,10 +102,11 @@
   }
 
   .back-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     text-decoration: none;
     transition: opacity 0.18s;
@@ -112,10 +114,11 @@
   .back-link:hover { opacity: 0.7; }
 
   .muted-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     text-decoration: none;
     transition: color 0.18s;
@@ -146,10 +149,11 @@
   }
 
   .content-block-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     margin: 0;
   }
@@ -281,10 +285,11 @@
   /* ── Buttons ── */
 
   .copy-btn {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
     border: none;
@@ -306,10 +311,11 @@
   }
 
   .comment-toggle {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     background-color: transparent;
     border: 1px solid var(--color-orange);
@@ -323,10 +329,11 @@
   .comment-toggle[aria-pressed="true"] { background-color: var(--color-orange-light); }
 
   .finish-toggle {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     background-color: transparent;
     border: 1px solid var(--color-orange);
@@ -352,10 +359,11 @@
   }
 
   .solution-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
     border-radius: 3px;

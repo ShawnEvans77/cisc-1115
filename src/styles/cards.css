@@ -46,10 +46,11 @@
   }
 
   .semester-card-sublabel {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
   }
 
@@ -96,10 +97,11 @@
   }
 
   .result-card-eyebrow {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.68rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     margin-bottom: 0.4rem;
   }
@@ -128,10 +130,11 @@
   }
 
   .result-card-meta {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     margin-top: 0.5rem;
   }
@@ -162,10 +165,11 @@
 
   .result-tag {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.68rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     border: 1px solid var(--color-border);
     padding: 0.15rem 0.55rem;
@@ -211,10 +215,11 @@
   }
 
   .question-card-badge {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.78rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
     padding: 0.3rem 0.75rem;
@@ -266,10 +271,11 @@
 
   .topic-tag {
     display: inline-block;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.7rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     border: 1px solid var(--color-border);
     padding: 0.2rem 0.6rem;
@@ -296,10 +302,11 @@
   .contact-row:last-child { border-bottom: 1px solid var(--color-border); }
 
   .contact-row-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.7rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     flex-shrink: 0;
   }

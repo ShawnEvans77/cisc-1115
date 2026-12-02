@@ -61,6 +61,10 @@
     --font-display: 'Playfair Display', Georgia, serif;
     --font-body:    'Lora', Georgia, serif;
     --font-mono:    'DM Mono', monospace;
+    /* labels, tabs, tags, badges, buttons, nav; written lowercase so every letter is a small cap */
+    --font-label:   'Alegreya SC', Georgia, serif;
+    /* scales the label font so its small caps match the height of DM Mono capitals */
+    --font-label-adjust: 0.68;
   }
 
   [data-theme="dark"] {

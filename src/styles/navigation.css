@@ -24,11 +24,12 @@
   }
 
   .navbar-logo {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 1rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-pure-white);
     text-decoration: none;
     display: flex;
@@ -57,10 +58,11 @@
   }
 
   .navbar-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 1rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: rgba(var(--rgb-white), 0.88);
     background-color: transparent;
     text-decoration: none;
@@ -118,10 +120,11 @@
   }
 
   .footer-contribute {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.75rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-muted);
     text-decoration: none;
     transition: color 0.18s;

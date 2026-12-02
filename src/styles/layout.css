@@ -51,10 +51,11 @@
   .page-section--contact   { padding-top: 2rem; }
 
   .search-result-count {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     margin-top: 1rem;
   }
@@ -83,10 +84,11 @@
   }
 
   .breadcrumb-link {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     text-decoration: none;
     transition: color 0.18s;
@@ -94,15 +96,18 @@
   .breadcrumb-link:hover { color: var(--color-orange); }
 
   .breadcrumb-current {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
   }
 
   .breadcrumb-sep {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
+    text-transform: lowercase;
     font-size: 0.72rem;
     color: var(--color-border-strong);
   }
@@ -142,10 +147,11 @@
   }
 
   .progress-filter-btn {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 1rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-muted);
     background: transparent;
     border: none;

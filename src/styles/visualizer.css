@@ -111,7 +111,9 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
+    text-transform: lowercase;
     font-size: 0.8rem;
     color: var(--color-muted);
     margin-bottom: 1.5rem;
@@ -150,10 +152,11 @@
   }
 
   .viz-panel-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     margin: 0 0 0.75rem;
   }

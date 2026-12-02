@@ -4,10 +4,11 @@
   .tool-keys:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 6px; border-radius: 4px; }
 
   .tool-counter {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-subtle);
     margin: 0;
   }
@@ -15,10 +16,12 @@
   .tool-field { display: flex; flex-direction: column; gap: 0.35rem; }
 
   .tool-field-label {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
+    text-transform: lowercase;
     font-size: 0.9rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.05em;
     color: var(--color-muted);
   }
 
@@ -51,10 +54,11 @@
   .tool-notice--error { color: var(--color-error); }
 
   .tool-btn {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.78rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-orange);
     background-color: transparent;
     border: 1px solid var(--color-orange);
@@ -81,10 +85,11 @@
   }
 
   .tool-segmented-btn {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
+    font-size-adjust: var(--font-label-adjust);
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--color-muted);
     background-color: transparent;
     border: none;
