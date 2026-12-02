@@ -196,7 +196,7 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 
 | File | Contents |
 | --- | --- |
-| `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. Labels, tabs, tags, badges, buttons, and the nav use `--font-label` (Alegreya SC, loaded in `index.html`) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap; code, tables, tool inputs, and output keep `--font-mono`. |
+| `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. The nav, breadcrumbs, buttons, filter tabs, switches, and tags use `--font-ui` (Alegreya) in true lowercase, with `font-size-adjust: var(--font-ui-adjust)`. Section labels, counts, and badges use `--font-label` (Alegreya SC) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap. Both fonts load in `index.html`. Code, tables, tool inputs, and output keep `--font-mono`. |
 | `base.css` | Theme transition, scrollbars |
 | `navigation.css` | Navbar, footer, theme toggle, entry animations |
 | `home.css` | Home page hero and cards |

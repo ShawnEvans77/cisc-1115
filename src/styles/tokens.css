@@ -65,6 +65,9 @@
     --font-label:   'Alegreya SC', Georgia, serif;
     /* scales the label font so its small caps match the height of DM Mono capitals */
     --font-label-adjust: 0.68;
+    /* nav, breadcrumbs, buttons, tabs, and tags: true lowercase from the same family */
+    --font-ui:      'Alegreya', Georgia, serif;
+    --font-ui-adjust: 0.64;
   }
 
   [data-theme="dark"] {

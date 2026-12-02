@@ -111,8 +111,8 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     text-transform: lowercase;
     font-size: 0.8rem;
     color: var(--color-muted);

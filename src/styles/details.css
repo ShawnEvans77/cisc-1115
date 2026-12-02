@@ -54,10 +54,10 @@
   }
 
   .skip-to-solution-btn {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
@@ -102,10 +102,10 @@
   }
 
   .back-link {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-orange);
     text-decoration: none;
@@ -114,10 +114,10 @@
   .back-link:hover { opacity: 0.7; }
 
   .muted-link {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-subtle);
     text-decoration: none;
@@ -285,10 +285,10 @@
   /* ── Buttons ── */
 
   .copy-btn {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);
@@ -311,10 +311,10 @@
   }
 
   .comment-toggle {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-orange);
     background-color: transparent;
@@ -329,10 +329,10 @@
   .comment-toggle[aria-pressed="true"] { background-color: var(--color-orange-light); }
 
   .finish-toggle {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-orange);
     background-color: transparent;
@@ -359,10 +359,10 @@
   }
 
   .solution-link {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.8rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-pure-white);
     background-color: var(--color-orange);

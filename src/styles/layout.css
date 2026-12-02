@@ -84,10 +84,10 @@
   }
 
   .breadcrumb-link {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-subtle);
     text-decoration: none;
@@ -96,17 +96,17 @@
   .breadcrumb-link:hover { color: var(--color-orange); }
 
   .breadcrumb-current {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-orange);
   }
 
   .breadcrumb-sep {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     text-transform: lowercase;
     font-size: 0.72rem;
     color: var(--color-border-strong);
@@ -147,10 +147,10 @@
   }
 
   .progress-filter-btn {
-    font-family: var(--font-label);
-    font-size-adjust: var(--font-label-adjust);
+    font-family: var(--font-ui);
+    font-size-adjust: var(--font-ui-adjust);
     font-size: 1rem;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.02em;
     text-transform: lowercase;
     color: var(--color-muted);
     background: transparent;
