@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import type { CodeTab } from "../../types";
 import { hasJavaComments, stripJavaComments } from "../../utils/javaComments";
 import { CodeBlock } from "./CodeBlock";
+import { CodeTabs } from "./CodeTabs";
 import { ContentBlock } from "./ContentBlock";
 import { CopyButton } from "./CopyButton";
 
@@ -8,15 +10,26 @@ type JavaCodeBlockProps = {
   label: string;
   code: string;
   id?: string;
+  // other ways to write the same code, shown as tabs after `code`
+  alternatives?: CodeTab[];
+  // names the tab for `code` when there are alternatives
+  codeLabel?: string;
 };
 
 // Labelled Java code with Copy code and, when the code has comments, a "Remove comments"
-// toggle. Copy code copies whatever is currently shown. Key it by the code so the toggle
-// resets when the page moves to other code.
-export function JavaCodeBlock({ label, code, id }: JavaCodeBlockProps) {
+// toggle. Copy code copies whatever is currently shown. With alternatives, a row of tabs
+// switches between the versions. Key it by the code so the toggle and the selected tab
+// reset when the page moves to other code.
+export function JavaCodeBlock({ label, code, id, alternatives = [], codeLabel = label }: JavaCodeBlockProps) {
   const [hideComments, setHideComments] = useState(false);
-  const canStrip = hasJavaComments(code);
-  const shownCode = hideComments ? stripJavaComments(code) : code;
+  const [activeTab, setActiveTab] = useState(0);
+  const tabIdPrefix = useId();
+
+  const tabs = [{ label: codeLabel, code }, ...alternatives];
+  const tabbed = tabs.length > 1;
+  const activeCode = tabs[activeTab].code;
+  const canStrip = hasJavaComments(activeCode);
+  const shownCode = hideComments && canStrip ? stripJavaComments(activeCode) : activeCode;
 
   return (
     <ContentBlock
@@ -38,7 +51,21 @@ export function JavaCodeBlock({ label, code, id }: JavaCodeBlockProps) {
         </div>
       }
     >
-      <CodeBlock code={shownCode} />
+      {tabbed ? (
+        <>
+          <CodeTabs
+            labels={tabs.map(tab => tab.label)}
+            active={activeTab}
+            idPrefix={tabIdPrefix}
+            onSelect={setActiveTab}
+          />
+          <div role="tabpanel" id={`${tabIdPrefix}-panel`} aria-labelledby={`${tabIdPrefix}-tab-${activeTab}`}>
+            <CodeBlock code={shownCode} />
+          </div>
+        </>
+      ) : (
+        <CodeBlock code={shownCode} />
+      )}
     </ContentBlock>
   );
 }

@@ -54,7 +54,7 @@ Reach for these before writing new markup:
 | `DetailPageLayout` | Frame for one question, solution, or note: breadcrumb, title, tags, content, bottom nav |
 | `ContentBlock` | Labelled content panel with an optional header action |
 | `PromptBody` | Renders content markup (below) |
-| `JavaCodeBlock` | Labelled Java code with Copy code and a Remove comments toggle; used for Java solutions and note code |
+| `JavaCodeBlock` | Labelled Java code with Copy code and a Remove comments toggle, plus tabs (`CodeTabs`) when given alternatives; used for Java solutions and note code |
 | `CodeBlock`, `MathDisplay`, `CopyButton` | Java or plain code, KaTeX math, copy to clipboard |
 | `EmptyState`, `NotFoundState` | No results, unknown id |
 
@@ -114,6 +114,8 @@ Low | Mid | High
 
 - `"java"` (the default): shown verbatim as highlighted, copyable code. Use it for programs, methods, statements, and code fixes. When the code has comments, a **Remove comments** toggle hides them (`JavaCodeBlock`, `utils/javaComments.ts`), and Copy code copies whichever version is shown.
 - `"text"`: rendered with the markup above. Use it for traces, printed output, conversions, and short answers. It can still contain `[[code]]` blocks.
+
+When a Java solution has another complete, correct way to write it, put it in `alternatives` (`{ label, code }`) instead of a `[[code]]` block in the explanation, and name the main solution's tab with `solutionLabel`. Each one shows as a tab above the solution code, and the explanation should point at the tab by name. Only use it for whole solutions: a snippet that rewrites one line of a longer solution stays in the explanation. Compile and run every alternative too.
 
 Note sections with `type: "code"` are shown verbatim as Java, with the same Remove comments toggle. `Question.mathLatex` is rendered as a KaTeX display equation under the prompt; remember to double the backslashes inside template strings. Only a few questions have math, so `QuestionBlocks` loads `MathDisplay` lazily, and KaTeX, its stylesheet, and its fonts download only on those pages.
 

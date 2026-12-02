@@ -89,6 +89,21 @@ describe("exams", () => {
           } else {
             expect(question.solution, `${where} is a Java solution but contains [[ markup`).not.toContain("[[");
           }
+
+          if (question.alternatives) {
+            expect(question.solutionType, `${where} has alternatives but is not a Java solution`).not.toBe("text");
+            expect(question.solutionLabel?.trim(), `${where} has alternatives but no solutionLabel`).toBeTruthy();
+            expect(question.alternatives.length, `${where} has an empty alternatives list`).toBeGreaterThan(0);
+            expectUnique([question.solutionLabel ?? "", ...question.alternatives.map(tab => tab.label)], `tab label in ${where}`);
+
+            for (const tab of question.alternatives) {
+              expect(tab.label.trim(), `${where} has an alternative without a label`).not.toBe("");
+              expect(tab.code.trim(), `${where} "${tab.label}" is empty`).not.toBe("");
+              expect(tab.code, `${where} "${tab.label}" contains [[ markup`).not.toContain("[[");
+            }
+          } else {
+            expect(question.solutionLabel, `${where} has a solutionLabel but no alternatives`).toBeUndefined();
+          }
         }
       });
     });

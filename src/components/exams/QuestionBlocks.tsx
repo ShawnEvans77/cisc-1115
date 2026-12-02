@@ -42,8 +42,17 @@ export function SolutionBlock({ question }: QuestionBlockProps) {
     );
   }
 
-  // keyed by the code so the toggle resets when moving to another question
-  return <JavaCodeBlock key={question.solution} id={SOLUTION_BLOCK_ID} label="Solution" code={question.solution} />;
+  // keyed by the code so the toggle and tabs reset when moving to another question
+  return (
+    <JavaCodeBlock
+      key={question.solution}
+      id={SOLUTION_BLOCK_ID}
+      label="Solution"
+      code={question.solution}
+      codeLabel={question.solutionLabel}
+      alternatives={question.alternatives}
+    />
+  );
 }
 
 export function ExplanationBlock({ question }: QuestionBlockProps) {

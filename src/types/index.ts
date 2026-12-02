@@ -11,7 +11,17 @@ export interface Question {
   // "java" (default): shown as highlighted, copyable code.
   // "text": rendered with the same markup as prompts (prose, [[table]], [[code]]).
   solutionType?: "java" | "text";
+  // Other correct ways to write a Java solution, shown as tabs beside it.
+  // solutionLabel names the main solution's tab and is required with alternatives.
+  solutionLabel?: string;
+  alternatives?:  CodeTab[];
 }
+
+// One tab of a tabbed code block.
+export type CodeTab = {
+  label: string;
+  code:  string;
+};
 
 export interface Exam {
   id:        string;
