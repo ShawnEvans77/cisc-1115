@@ -58,6 +58,8 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
 
   const [speed, setSpeed] = useState(1);
   const [hideComments, setHideComments] = useState(false);
+  // charts of indices can also show the value stored at each index
+  const [chartView, setChartView] = useState<"indices" | "values">("indices");
 
   const run = useMemo(() => config.record(input, target), [config, input, target]);
   const stepper = useStepper(run.steps.length, `${input.join(",")}|${target}`, SPEEDS[speed].delay);
@@ -117,7 +119,8 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
     load(values, isSearch && Math.random() < 0.25 ? randomInt(61, 99) : values[randomInt(0, values.length - 1)], null);
   }
 
-  const visibleRows = run.rows.slice(0, step.rowCount);
+  const chart = chartView === "values" && run.valueChart ? run.valueChart : run;
+  const visibleRows = chart.rows.slice(0, step.rowCount);
 
   return (
     <ContentBlock
@@ -231,12 +234,33 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
               <span>Array <strong>{formatArray(step.values)}</strong></span>
             </div>
 
-            <p className="viz-panel-label">Trace chart</p>
+            <div className="viz-panel-header viz-panel-header--chart">
+              <p className="viz-panel-label">Trace chart</p>
+              {run.valueChart && (
+                <div className="tool-segmented" role="group" aria-label="Show the chart as">
+                  {(["indices", "values"] as const).map(option => (
+                    <button
+                      key={option}
+                      type="button"
+                      className={cx("tool-segmented-btn", option === chartView && "tool-segmented-btn--active")}
+                      aria-pressed={option === chartView}
+                      onClick={() => setChartView(option)}
+                    >
+                      {option === "indices" ? "Indices" : "Values"}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
             {visibleRows.length > 0 ? (
               <div className="content-table-wrap">
-                <table className={cx("content-table viz-table", isSearch && "viz-table--search")}>
+                <table className={cx(
+                  "content-table viz-table",
+                  isSearch && "viz-table--search",
+                  chart === run.valueChart && "viz-table--code-head",
+                )}>
                   <thead>
-                    <tr>{run.header.map(cell => <th key={cell}>{cell}</th>)}</tr>
+                    <tr>{chart.header.map(cell => <th key={cell}>{cell}</th>)}</tr>
                   </thead>
                   <tbody>
                     {visibleRows.map((row, i) => (

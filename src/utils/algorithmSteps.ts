@@ -24,10 +24,16 @@ export type AlgorithmStep = {
   swaps: number;
 };
 
-export type AlgorithmRun = {
-  steps: AlgorithmStep[];
+export type TraceChart = {
   header: string[];
   rows: string[][];
+};
+
+export type AlgorithmRun = TraceChart & {
+  steps: AlgorithmStep[];
+  // For a chart of indices: the same chart with each index replaced by the value
+  // stored there, row for row. "-" where there is no value.
+  valueChart?: TraceChart;
 };
 
 type StepDetails = Pick<AlgorithmStep, "states" | "pointers" | "lines" | "message" | "vars">;
@@ -90,6 +96,18 @@ export function recordBinarySearch(nums: number[], target: number): AlgorithmRun
   const n = nums.length;
   let start = 0;
   let end = n - 1;
+
+  const valueRows: string[][] = [];
+  const valueAt = (index: number | null) => (index !== null && index >= 0 && index < n ? String(nums[index]) : "-");
+  function pushRow(rowStart: number, rowMid: number | null, rowEnd: number) {
+    rec.rows.push([String(rowStart), rowMid === null ? "-" : String(rowMid), String(rowEnd)]);
+    valueRows.push([valueAt(rowStart), valueAt(rowMid), valueAt(rowEnd)]);
+  }
+  const finish = (): AlgorithmRun => ({
+    ...rec.finish(),
+    valueChart: { header: ["nums[start]", "nums[mid]", "nums[end]"], rows: valueRows },
+  });
+
   const outside = (s: number, e: number) => (i: number) => (i < s || i > e ? "out" : undefined);
 
   rec.step({
@@ -122,7 +140,7 @@ export function recordBinarySearch(nums: number[], target: number): AlgorithmRun
     const midValue = nums[mid];
 
     if (target === midValue) {
-      rec.rows.push([String(start), String(mid), String(end)]);
+      pushRow(start, mid, end);
       rec.step({
         lines: ["if (target == nums[mid])", "return mid;"],
         message: `nums[${mid}] is ${midValue}, which is the target. The method returns ${mid}.`,
@@ -130,10 +148,10 @@ export function recordBinarySearch(nums: number[], target: number): AlgorithmRun
         pointers: rangePointers,
         vars: [["target", String(target)], ["start", String(start)], ["mid", String(mid)], ["end", String(end)], ["returns", String(mid)]],
       });
-      return rec.finish();
+      return finish();
     }
 
-    rec.rows.push([String(start), String(mid), String(end)]);
+    pushRow(start, mid, end);
 
     if (target < midValue) {
       end = mid - 1;
@@ -156,7 +174,7 @@ export function recordBinarySearch(nums: number[], target: number): AlgorithmRun
     }
   }
 
-  rec.rows.push([String(start), "-", String(end)]);
+  pushRow(start, null, end);
   rec.step({
     lines: ["while (start <= end)", "return -1;"],
     message: `start (${start}) is now past end (${end}), so the loop stops. ${target} is not in the array and the method returns -1.`,
@@ -164,7 +182,7 @@ export function recordBinarySearch(nums: number[], target: number): AlgorithmRun
     pointers: onlyInRange([{ index: start, label: "start" }, { index: end, label: "end" }], n),
     vars: [["target", String(target)], ["start", String(start)], ["end", String(end)], ["returns", "-1"]],
   });
-  return rec.finish();
+  return finish();
 }
 
 export function recordLinearSearch(nums: number[], target: number): AlgorithmRun {

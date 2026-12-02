@@ -132,6 +132,30 @@ describe("search recorders", () => {
     expect(recordBinarySearch(defaultArray, defaultTarget!).rows).toEqual(noteRows);
   });
 
+  it("binary search can show its chart as the values at each index", () => {
+    const { defaultArray, defaultTarget } = ALGORITHMS.binarysearch;
+    const run = recordBinarySearch(defaultArray, defaultTarget!);
+    expect(run.valueChart?.header).toEqual(["nums[start]", "nums[mid]", "nums[end]"]);
+    expect(run.valueChart?.rows).toEqual([
+      ["2", "20", "100"],
+      ["24", "40", "100"],
+      ["24", "28", "36"],
+      ["30", "30", "36"],
+      ["36", "36", "36"],
+    ]);
+
+    for (const values of randomArrays(60).map(ascending)) {
+      for (const target of [...values, -100, 1000, 7]) {
+        const { rows, valueChart } = recordBinarySearch(values, target);
+        const expected = rows.map(row => row.map(cell => (cell === "-" || values[Number(cell)] === undefined ? "-" : String(values[Number(cell)]))));
+        expect(valueChart?.rows).toEqual(expected);
+      }
+    }
+
+    // start runs past the last index when the target is bigger than everything
+    expect(recordBinarySearch([1, 2, 3], 9).valueChart?.rows.at(-1)).toEqual(["-", "-", "3"]);
+  });
+
   it("binary search returns the same index as the Java method would", () => {
     for (const values of randomArrays(60).map(ascending)) {
       for (const target of [...values, -100, 1000, 7]) {

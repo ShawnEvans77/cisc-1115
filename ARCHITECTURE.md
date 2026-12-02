@@ -150,6 +150,7 @@ A note entry with `visualizer` set (`"binarysearch"`, `"linearsearch"`, `"bubble
 - `utils/algorithmSteps.ts` records a run as a list of steps: the array, a state per bar (comparing, swapped, sorted, and so on), pointers such as `start` and `mid`, variable values, a message, and the rows of the trace chart so far. Each recorder follows the note's Java implementation line for line.
 - Each step names the code lines it is on by a piece of their text, such as `"if (nums[j] > nums[j+1])"`. The visualizer highlights the line that contains it. `algorithmSteps.test.ts` fails if an anchor matches zero lines or more than one, so **editing a visualized implementation means updating its anchors**.
 - The default inputs are the examples traced in each note, and the tests check that the binary search and selection sort charts match the tables in the notes.
+- A run whose chart holds indices can also record `valueChart`, the same rows with each index replaced by the value stored there. The visualizer then shows an **Indices / Values** switch above the chart. Binary search is the only one that does this so far.
 - `components/notes/AlgorithmVisualizer.tsx` holds the controls (custom array and target, Random, speed, scrubber) around a `useStepper`. `VisualizerBars.tsx` draws the bars in SVG, so bar sizes come from the data without inline styles. Styles are in `styles/visualizer.css`.
 
 ## Number converter

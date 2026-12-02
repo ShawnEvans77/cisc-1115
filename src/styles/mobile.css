@@ -99,6 +99,7 @@
   .viz-table--search   { font-size: 1.3rem; }
   .viz-table th,
   .viz-table td        { padding: 0.65em 0.45em; }
+  .viz-table--code-head th { font-size: 0.58em; padding-inline: 0.4em; }
 
   .conv-field--number,
   .conv-inputs > .tool-field { flex: 1 1 100%; }
