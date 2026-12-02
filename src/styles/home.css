@@ -165,7 +165,7 @@
   }
   .home-card-link:last-child { border-bottom: 1.5px solid var(--color-border); }
 
-  /* the row's top rule, and the accent rule that draws over it on hover */
+  /* the row's top rule, and the accent rules that draw over its top and bottom edges on hover */
   .home-card-link::before,
   .home-card-link::after {
     content: "";
@@ -173,12 +173,19 @@
     top: 0;
     left: 0;
     right: 0;
-    height: 1.5px;
     transform-origin: left;
   }
-  .home-card-link::before { background-color: var(--color-border); }
+  .home-card-link::before {
+    height: 1.5px;
+    background-color: var(--color-border);
+  }
+  /* reaches 1.5px below the row, so its bottom edge covers the next row's top rule
+     (or the last row's border), and sits above that rule */
   .home-card-link::after {
-    background-color: var(--color-orange);
+    bottom: -1.5px;
+    z-index: 1;
+    box-shadow: inset 0 1.5px var(--color-orange), inset 0 -1.5px var(--color-orange);
+    pointer-events: none;
     transform: scaleX(0);
     transition: transform 0.55s var(--ease-out-expo);
   }

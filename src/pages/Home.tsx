@@ -5,7 +5,7 @@ import { cx } from "../utils/ui";
 type Section = {
   label: string;
   path: string;
-  description?: string;
+  description: string;
 };
 
 const sections: Section[] = [
@@ -13,7 +13,7 @@ const sections: Section[] = [
   { label: "questions", path: "/questions", description: "past exam questions" },
   { label: "solutions", path: "/solutions", description: "past exam questions with fully commented, step-by-step solutions" },
   { label: "notes",     path: "/notes",     description: "examples of important algorithms" },
-  { label: "contact",   path: "/contact" },
+  { label: "contact",   path: "/contact",   description: "who built this site, how to reach me, and how to contribute" },
 ];
 
 const ctaButtons = [
@@ -67,7 +67,7 @@ function SectionRow({ label, description, path, reveal, revealRef }: SectionRowP
       <div className="home-card-grid">
         <div className="home-card-text">
           <h2 className="home-card-label">{label}</h2>
-          {description && <p className="home-card-desc">{description}</p>}
+          <p className="home-card-desc">{description}</p>
         </div>
         <span className="home-card-arrow">→</span>
       </div>
