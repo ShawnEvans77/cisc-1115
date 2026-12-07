@@ -190,14 +190,16 @@ Search is synchronous and in-memory. `collectNestedSearchResults` (`utils/search
 
 `useTheme` reads `localStorage["maple-theme"]`, falls back to the OS preference, and sets `data-theme` on `<html>`. An inline script in `index.html` does the same before React mounts to avoid a flash of the wrong theme, so the storage key and the two theme colors exist in both places and must be changed together.
 
+Clicking the toggle switches the theme in a view transition: the new theme spreads out in a circle from the button over a still picture of the old one. Browsers without `document.startViewTransition`, and visitors who prefer reduced motion, get a short color fade instead (the `theme-switching` class in `base.css`).
+
 ## Styling
 
 All styling is hand-written CSS in `src/styles`, imported through `styles/components.css`, which declares the layer order `tokens, base, components, dark`.
 
 | File | Contents |
 | --- | --- |
-| `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. The nav, breadcrumbs, buttons, filter tabs, switches, and tags use `--font-ui` (Alegreya) in true lowercase, with `font-size-adjust: var(--font-ui-adjust)`. Section labels, counts, and badges use `--font-label` (Alegreya SC) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap. Both fonts load in `index.html`. Code, tables, tool inputs, and output keep `--font-mono`. |
-| `base.css` | Theme transition, scrollbars |
+| `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. The nav, breadcrumbs, buttons, filter tabs, switches, and tags use `--font-ui` (Alegreya) in true lowercase, with `font-size-adjust: var(--font-ui-adjust)`. Section labels, counts, and badges use `--font-label` (Alegreya SC) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap. Both fonts load in `index.html`. Code, tables, tool inputs, and output keep `--font-mono`. Motion uses the `--ease-out-expo` and `--ease-out-back` curves. |
+| `base.css` | Theme transition and circle reveal, scrollbars, selection, focus ring |
 | `navigation.css` | Navbar, footer, theme toggle |
 | `home.css` | Home page hero and cards, and their motion: the hero's opening animation, rows that come in as they scroll into view (`useScrollReveal`), and the hero sinking back on scroll. All of it sits under `prefers-reduced-motion: no-preference` |
 | `layout.css` | Page frame, header, breadcrumb, search input, progress filter |
@@ -209,6 +211,7 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | `arithmetic.css` | Binary calculator on note pages |
 | `strings.css` | String explorer on note pages |
 | `printf.css` | printf playground on note pages |
+| `motion.css` | Motion on every page but Home: the title, header, divider, and rows come in once when a page opens (detail content only fades, so jumping to a solution lands on it), small marks pop in (finished checks, the copied state, the theme icon), search highlights swipe on, and a reading progress hairline fills along the top of detail pages. All of it sits under `prefers-reduced-motion: no-preference` |
 | `dark.css` | Dark mode overrides, scoped by `[data-theme="dark"]` |
 | `mobile.css` | Everything under the single `850px` breakpoint; deliberately outside the layers |
 

@@ -215,20 +215,34 @@
   }
 
   .code-tab {
+    position: relative;
     font-family: var(--font-mono);
     font-size: 0.95rem;
     color: var(--color-muted);
     background-color: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
-    padding: 0.5rem 0 0.75rem;
+    padding: 0.5rem 0 calc(0.75rem + 2px);
     cursor: pointer;
     white-space: nowrap;
-    transition: color 0.18s, border-color 0.18s;
+    transition: color 0.18s;
+  }
+  /* the selected tab's underline draws in from the left as the last one draws back */
+  .code-tab::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--color-orange);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
   }
   .code-tab:hover { color: var(--color-ink); }
   .code-tab:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 2px; border-radius: 2px; }
-  .code-tab--active { color: var(--color-orange); font-weight: 600; border-bottom-color: var(--color-orange); }
+  .code-tab--active { color: var(--color-orange); font-weight: 600; }
+  .code-tab--active::after { transform: scaleX(1); }
 
   .tok-keyword     { color: var(--syntax-keyword); font-weight: 600; }
   .tok-comment     { color: var(--syntax-comment); font-style: italic; }
@@ -351,6 +365,12 @@
     color: var(--color-forest);
     background-color: rgba(107, 142, 107, 0.12);
     border-color: rgba(107, 142, 107, 0.45);
+  }
+  /* a check ahead of "finished"; screen readers already hear the pressed state */
+  .finish-toggle--finished::before {
+    content: "✓" / "";
+    display: inline-block;
+    margin-right: 0.45em;
   }
   .finish-toggle--finished:hover {
     color: var(--color-forest-hover);

@@ -15,7 +15,7 @@ type IndexedCardListProps = {
 function IndexedCard({ item }: { item: IndexedCardItem }) {
   const inner = (
     <div className="semester-card-grid">
-      <div>
+      <div className="semester-card-text">
         <h2 className="semester-card-label">
           {item.label}
           {item.complete && <span className="semester-card-check" aria-label="all questions finished">✓</span>}

@@ -1,0 +1,132 @@
+@layer components {
+
+  /* Every page but Home comes in once when it opens: the title rises and its semicolon
+     lands last, the search rule and the divider draw across, and the rows below rise one
+     after another. Detail content only fades, so jumping straight to a solution still
+     lands on it. Small marks pop in when they appear: finished checks, the copied state,
+     the theme icon, and search highlights, which swipe on like a highlighter. Nothing
+     loops, and with reduced motion every page is shown finished. */
+
+  @media (prefers-reduced-motion: no-preference) {
+    .breadcrumb-wrap { animation: page-fade 0.6s ease-out backwards; }
+
+    .page-title,
+    .detail-title { animation: page-title-rise 0.9s var(--ease-out-expo) backwards; }
+
+    .page-title::after { animation: page-semicolon 0.5s steps(1, end) backwards; }
+
+    .search-input {
+      animation:
+        page-fade 0.7s ease-out 0.1s backwards,
+        search-rule-draw 1.1s var(--ease-out-expo) 0.1s backwards;
+    }
+
+    .progress-filter,
+    .detail-header > :not(.detail-title) { animation: page-rise 0.8s var(--ease-out-expo) 0.16s backwards; }
+
+    .search-result-count { animation: page-fade 0.4s ease-out backwards; }
+
+    .page-root .home-divider { animation: page-rule-draw 1.2s var(--ease-out-expo) 0.18s backwards; }
+
+    .page-section > * { animation: page-rise 0.8s var(--ease-out-expo) 0.2s backwards; }
+    .page-section > :nth-child(2)      { animation-delay: 0.25s; }
+    .page-section > :nth-child(3)      { animation-delay: 0.3s; }
+    .page-section > :nth-child(4)      { animation-delay: 0.35s; }
+    .page-section > :nth-child(5)      { animation-delay: 0.4s; }
+    .page-section > :nth-child(6)      { animation-delay: 0.45s; }
+    .page-section > :nth-child(n + 7)  { animation-delay: 0.5s; }
+
+    .detail-content > * { animation: page-fade 0.7s ease-out 0.25s backwards; }
+    .detail-content > :nth-child(2)     { animation-delay: 0.35s; }
+    .detail-content > :nth-child(n + 3) { animation-delay: 0.45s; }
+
+    .not-found-inner > *,
+    .not-found-content > * { animation: page-rise 0.8s var(--ease-out-expo) backwards; }
+    .not-found-inner > :nth-child(2),
+    .not-found-content > :nth-child(2)      { animation-delay: 0.08s; }
+    .not-found-inner > :nth-child(3)        { animation-delay: 0.16s; }
+    .not-found-inner > :nth-child(4)        { animation-delay: 0.24s; }
+    .not-found-inner > :nth-child(n + 5)    { animation-delay: 0.32s; }
+
+    .semester-card-check,
+    .question-title-check { animation: mark-pop 0.6s var(--ease-out-back) 0.45s backwards; }
+    .finish-toggle--finished::before { animation: mark-pop 0.5s var(--ease-out-back) backwards; }
+    .copy-btn.copied { animation: press-pop 0.4s var(--ease-out-back); }
+
+    .theme-toggle svg { animation: theme-icon-in 0.6s var(--ease-out-back) backwards; }
+
+    .search-highlight { animation: highlight-swipe 0.6s var(--ease-out-expo) backwards; }
+  }
+
+  @keyframes page-fade {
+    from { opacity: 0; }
+  }
+
+  @keyframes page-rise {
+    from { opacity: 0; translate: 0 1.1rem; }
+  }
+
+  @keyframes page-title-rise {
+    from { opacity: 0; translate: 0 0.35em; }
+  }
+
+  /* hidden until the title has nearly risen, then there at once, like a keystroke */
+  @keyframes page-semicolon {
+    from { opacity: 0; }
+  }
+
+  @keyframes page-rule-draw {
+    from { scale: 0 1; }
+  }
+
+  @keyframes search-rule-draw {
+    from { background-size: 0 1.5px, 0 1.5px; }
+  }
+
+  @keyframes mark-pop {
+    from { opacity: 0; scale: 0.3; rotate: -25deg; }
+  }
+
+  @keyframes press-pop {
+    from { scale: 0.94; }
+  }
+
+  @keyframes theme-icon-in {
+    from { opacity: 0; scale: 0.4; rotate: -90deg; }
+  }
+
+  @keyframes highlight-swipe {
+    from { background-size: 0 100%; }
+  }
+
+
+  /* A hairline along the top of the window fills as a question, solution, or note is
+     read. It needs scroll-driven animations; without them, or with reduced motion, it
+     stays empty. */
+
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    height: 3px;
+    background-color: var(--color-orange);
+    transform-origin: left;
+    scale: 0 1;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .read-progress {
+        animation: read-progress linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @keyframes read-progress {
+    to { scale: 1 1; }
+  }
+}

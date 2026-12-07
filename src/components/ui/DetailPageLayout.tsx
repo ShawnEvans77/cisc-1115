@@ -24,6 +24,7 @@ export function DetailPageLayout({
 
   return (
     <div className="page-root detail-root">
+      <div className="read-progress" aria-hidden="true" />
       <Breadcrumb wide crumbs={crumbs} />
 
       <div className="detail-header">

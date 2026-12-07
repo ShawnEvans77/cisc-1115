@@ -4,7 +4,7 @@
 
   /* a highlighter stroke across the lower part of the match */
   .search-highlight {
-    background: linear-gradient(transparent 45%, rgba(var(--rgb-orange), 0.28) 45%, rgba(var(--rgb-orange), 0.28) 92%, transparent 92%);
+    background: linear-gradient(transparent 45%, rgba(var(--rgb-orange), 0.28) 45%, rgba(var(--rgb-orange), 0.28) 92%, transparent 92%) left / 100% 100% no-repeat;
     color: var(--color-ink);
     border-radius: 2px;
     padding: 0 2px;
@@ -16,6 +16,7 @@
   /* ── Semester Card ── */
 
   .semester-card {
+    position: relative;
     display: block;
     border-top: 1.5px solid var(--color-border);
     padding: 3.5rem 1rem;
@@ -29,6 +30,33 @@
   .semester-card:hover { background-color: rgba(var(--rgb-orange), 0.04); }
   .semester-card:hover .semester-card-label { color: var(--color-orange); }
   .semester-card:hover .semester-card-arrow { transform: translateX(8px); color: var(--color-orange); }
+
+  /* on hover, accent rules draw across the row's top and bottom edges, like the home rows.
+     The rule reaches 1.5px past the row on both sides, over its own top border and over
+     the next row's top border (or its own bottom border on the last row). */
+  .semester-card::after,
+  .result-card::after {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    bottom: -1.5px;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    box-shadow: inset 0 1.5px var(--color-orange), inset 0 -1.5px var(--color-orange);
+    pointer-events: none;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.55s var(--ease-out-expo);
+  }
+  .semester-card:hover::after,
+  .result-card:hover::after { transform: scaleX(1); }
+
+  .semester-card-text { transition: transform 0.45s var(--ease-out-expo); }
+
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .semester-card:hover .semester-card-text { transform: translateX(0.5rem); }
+  }
 
   .semester-card-grid {
     display: grid;
@@ -79,6 +107,7 @@
   /* ── Result Cards ── */
 
   .result-card {
+    position: relative;
     display: block;
     text-decoration: none;
     border-top: 1.5px solid var(--color-border);

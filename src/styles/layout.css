@@ -122,23 +122,25 @@
 
   /* ── Search Input ── */
 
+  /* the underline is two background rules: the accent one draws across the plain one on focus */
   .search-input {
     width: 100%;
-    background: transparent;
+    background:
+      linear-gradient(var(--color-orange), var(--color-orange)) left bottom / 0 1.5px no-repeat,
+      linear-gradient(var(--color-border-strong), var(--color-border-strong)) left bottom / 100% 1.5px no-repeat;
     border: none;
-    border-bottom: 1.5px solid var(--color-border-strong);
     outline: none;
     font-family: var(--font-display);
     font-size: clamp(1.4rem, 3.5vw, 2.2rem);
     font-weight: 400;
     color: var(--color-ink);
-    padding: 0.75rem 0;
+    padding: 0.75rem 0 calc(0.75rem + 1.5px);
     letter-spacing: -0.01em;
-    transition: border-color 0.2s;
+    transition: background-size 0.6s var(--ease-out-expo);
     caret-color: var(--color-orange);
   }
   .search-input::placeholder { color: var(--color-border-strong); font-style: italic; }
-  .search-input:focus        { border-bottom-color: var(--color-orange); }
+  .search-input:focus        { background-size: 100% 1.5px, 100% 1.5px; }
 
 
   /* ── Progress Filter ── */
@@ -154,6 +156,7 @@
   }
 
   .progress-filter-btn {
+    position: relative;
     font-family: var(--font-ui);
     font-size-adjust: var(--font-ui-adjust);
     font-size: 1rem;
@@ -162,21 +165,32 @@
     color: var(--color-muted);
     background: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
     border-radius: 0;
-    padding: 0.6rem 0 0.45rem;
+    padding: 0.6rem 0 calc(0.45rem + 2px);
     cursor: pointer;
-    transition: border-color 0.18s, color 0.18s;
+    transition: color 0.18s;
+  }
+  /* the active filter's underline draws in from the left as the last one draws back */
+  .progress-filter-btn::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-expo);
   }
   .progress-filter-btn:hover {
     color: var(--color-orange);
   }
   .progress-filter-btn--active {
     color: var(--color-orange);
-    border-bottom-color: var(--color-orange);
   }
+  .progress-filter-btn--active::after { transform: scaleX(1); }
   .progress-filter-btn--active:hover {
     color: var(--color-orange-hover);
-    border-bottom-color: var(--color-orange-hover);
   }
 }

@@ -3,7 +3,6 @@
   /* ── Home ── */
 
   .home-root {
-    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     font-family: var(--font-body);
     background-color: var(--color-off-white);
     min-height: 100vh;

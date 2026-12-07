@@ -13,6 +13,14 @@
       color            0.22s ease !important;
   }
 
+  /* Where view transitions work, the new theme spreads out in a circle from the toggle
+     over a still picture of the old one instead (useTheme.ts runs the circle). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
   ::-webkit-scrollbar-track { background: var(--color-off-white); }
   ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
 

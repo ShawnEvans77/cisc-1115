@@ -69,6 +69,11 @@
     /* nav, breadcrumbs, buttons, tabs, and tags: true lowercase from the same family */
     --font-ui:      'Alegreya', Georgia, serif;
     --font-ui-adjust: 0.64;
+
+    /* Motion */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    /* overshoots a little before it settles, for small marks that pop in */
+    --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   [data-theme="dark"] {
