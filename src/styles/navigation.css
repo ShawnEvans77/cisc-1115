@@ -9,7 +9,36 @@
     align-items: stretch;
     height: 58px;
     position: relative;
+    z-index: 10;
   }
+
+  /* syrup running off the bar's bottom edge, like the favicon's stack. The 1200px tile is
+     centered and repeats, and its drips stay clear of the middle, where the home hero's
+     rule hangs. It starts 1px up so no seam shows between the bar and the drips. */
+  .navbar::after {
+    content: "";
+    position: absolute;
+    top: calc(100% - 1px);
+    left: 0;
+    right: 0;
+    height: 24px;
+    background-color: var(--color-orange);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='24'%3E%3Crect width='1200' height='1'/%3E%3Cpath d='M102 0C106.5 0 106.5 1 106.5 4.5C106.5 6.5 107.27 6.73 106.08 9.08A3.92 3.92 0 0 0 113.92 9.08C112.73 6.73 113.5 6.5 113.5 4.5C113.5 1 113.5 0 118 0Z'/%3E%3Cpath d='M291 0C295.5 0 295.5 1 295.5 4.5C295.5 10 296.49 11.94 294.96 14.96A5.04 5.04 0 0 0 305.04 14.96C303.51 11.94 304.5 10 304.5 4.5C304.5 1 304.5 0 309 0Z'/%3E%3Cpath d='M447.5 0C452 0 452 1 452 4.5C452 5 452.66 4.62 451.64 6.64A3.36 3.36 0 0 0 458.36 6.64C457.34 4.62 458 5 458 4.5C458 1 458 0 462.5 0Z'/%3E%3Cpath d='M690.5 0C695 0 695 1 695 4.5C695 11 696.1 13.04 694.4 16.4A5.6 5.6 0 0 0 705.6 16.4C703.9 13.04 705 11 705 4.5C705 1 705 0 709.5 0Z'/%3E%3Cpath d='M897.5 0C902 0 902 1 902 4.5C902 5.5 902.66 5.62 901.64 7.64A3.36 3.36 0 0 0 908.36 7.64C907.34 5.62 908 5.5 908 4.5C908 1 908 0 912.5 0Z'/%3E%3Cpath d='M1071.5 0C1076 0 1076 1 1076 4.5C1076 8 1076.88 8.83 1075.52 11.52A4.48 4.48 0 0 0 1084.48 11.52C1083.12 8.83 1084 8 1084 4.5C1084 1 1084 0 1088.5 0Z'/%3E%3C/svg%3E") center top / 1200px 24px repeat-x;
+    pointer-events: none;
+    transform-origin: top;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .navbar::after { animation: navbar-drip 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+  }
+
+  @keyframes navbar-drip {
+    from { scale: 1 0.1; }
+  }
+
+  .navbar :focus-visible { outline-color: var(--color-pure-white); }
+  .navbar-logo:focus-visible,
+  .navbar-link:focus-visible { outline-offset: -6px; }
 
   .navbar-logo {
     font-family: var(--font-ui);

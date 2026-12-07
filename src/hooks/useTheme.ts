@@ -7,7 +7,7 @@ type Theme = "light" | "dark";
 // theme before React mounts. Keep the two in sync.
 const STORAGE_KEY = "maple-theme";
 const THEME_COLORS: Record<Theme, string> = {
-  light: "#FAFAF8",
+  light: "#FAF7F2",
   dark:  "#16161E",
 };
 

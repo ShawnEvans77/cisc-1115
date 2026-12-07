@@ -41,6 +41,13 @@
   }
   .page-title:last-child { margin-bottom: 0; }
 
+  /* every page title ends its statement like a line of Java; screen readers skip it */
+  .page-title::after {
+    content: ";" / "";
+    margin-left: 0.04em;
+    color: var(--color-orange);
+  }
+
   .page-section {
     max-width: 1100px;
     margin: 0 auto;

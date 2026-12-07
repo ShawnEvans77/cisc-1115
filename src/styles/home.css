@@ -22,10 +22,13 @@
   .hero-grid-bg {
     position: absolute;
     inset: 0;
+    /* graph paper: a heavier rule every fourth line */
     background-image:
+      linear-gradient(var(--color-hero-grid-major) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-hero-grid-major) 1px, transparent 1px),
       linear-gradient(var(--color-hero-grid) 1px, transparent 1px),
       linear-gradient(90deg, var(--color-hero-grid) 1px, transparent 1px);
-    background-size: 64px 64px;
+    background-size: 256px 256px, 256px 256px, 64px 64px, 64px 64px;
     pointer-events: none;
     mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
     -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);

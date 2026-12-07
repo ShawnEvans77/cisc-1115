@@ -19,8 +19,8 @@
 
     /* Surfaces */
     --color-white:     #FFFFFF;
-    --color-off-white: #FAFAF8;
-    --color-surface:   #F5F4F0;
+    --color-off-white: #FAF7F2;
+    --color-surface:   #F5F1EA;
     --color-cream:     #FFF8EE;
 
     /* Text */
@@ -55,7 +55,8 @@
     --syntax-punctuation: #8A7570;
 
     /* Hero grid — token-swapped in dark mode */
-    --color-hero-grid: rgba(92, 61, 46, 0.07);
+    --color-hero-grid:       rgba(92, 61, 46, 0.07);
+    --color-hero-grid-major: rgba(92, 61, 46, 0.11);
 
     /* Typography */
     --font-display: 'Playfair Display', Georgia, serif;
@@ -104,7 +105,8 @@
     --rgb-orange: 122, 162, 247;
     --rgb-ink:    192, 202, 245;
 
-    --color-hero-grid: rgba(122, 162, 247, 0.06);
+    --color-hero-grid:       rgba(122, 162, 247, 0.06);
+    --color-hero-grid-major: rgba(122, 162, 247, 0.1);
 
     --syntax-text:        #C0CAF5;
     --syntax-keyword:     #BB9AF7;

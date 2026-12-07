@@ -28,6 +28,8 @@
     flex-direction: column;
     background-color: var(--color-orange-hover);
   }
+  /* the drips hang off the bar only while the menu is closed */
+  .navbar:has(+ .navbar-mobile-menu)::after { display: none; }
 
   [data-theme="dark"] .navbar-mobile-menu { background-color: var(--color-navbar-dark); }
 

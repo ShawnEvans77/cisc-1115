@@ -10,7 +10,7 @@
     <meta name="color-scheme" content="light dark" />
 
     <!-- Theme color (mobile browser chrome + Android nav bar) — JS updates this on load -->
-    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="theme-color" content="#FAF7F2" />
 
     <!-- Prevent flash of wrong theme before React mounts -->
     <script>
@@ -21,7 +21,7 @@
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.style.colorScheme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.content = theme === "dark" ? "#16161E" : "#FAFAF8";
+        if (meta) meta.content = theme === "dark" ? "#16161E" : "#FAF7F2";
       })();
     </script>
 

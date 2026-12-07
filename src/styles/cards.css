@@ -2,11 +2,14 @@
 
   /* ── Search Highlight ── */
 
+  /* a highlighter stroke across the lower part of the match */
   .search-highlight {
-    background-color: var(--color-orange-light);
-    color: var(--color-orange);
+    background: linear-gradient(transparent 45%, rgba(var(--rgb-orange), 0.28) 45%, rgba(var(--rgb-orange), 0.28) 92%, transparent 92%);
+    color: var(--color-ink);
     border-radius: 2px;
     padding: 0 2px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
 
