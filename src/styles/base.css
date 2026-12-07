@@ -16,6 +16,9 @@
   ::-webkit-scrollbar-track { background: var(--color-off-white); }
   ::-webkit-scrollbar-thumb { background: var(--color-border-strong); }
 
+  /* the page color before the app mounts, and while the first page loads */
+  html { background-color: var(--color-off-white); }
+
   ::selection { background-color: rgba(var(--rgb-orange), 0.22); }
 
   :where(a, button, [tabindex]):focus-visible {

@@ -37,7 +37,7 @@ public/exams/           original exam PDFs
 | `/contact` | `Contact` | |
 | `*` | `PageNotFound` | |
 
-Every page except `Home` is loaded with `React.lazy`, so each route is its own chunk and the landing page downloads only the app shell. `App` wraps the outlet in `Suspense`; React Router runs navigations as transitions, so the current page stays on screen while the next one loads.
+Every page except `Home` is loaded through the route's `lazy` option in `router.tsx`, so each route is its own chunk and the landing page downloads only the app shell. The router fetches a page's chunk before it renders the route: a reload shows only the page background (the root route's empty `hydrateFallbackElement`) until the whole page is ready, rather than the navbar and footer around an empty main, and a navigation keeps the current page on screen while the next one loads.
 
 `/questions` and `/solutions` are the same screens over the same data. The shared components take a `section` prop (`"questions"` or `"solutions"`) and build every link from it. `vercel.json` rewrites all paths to `index.html` so deep links work.
 
