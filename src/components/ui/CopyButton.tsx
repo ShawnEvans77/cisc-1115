@@ -15,7 +15,13 @@ export function CopyButton({
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
-    await navigator.clipboard.writeText(content);
+    try {
+      await navigator.clipboard.writeText(content);
+    } catch {
+      // the browser blocked the clipboard or has none (pages not served over https), so
+      // nothing was copied and the button stays as it was
+      return;
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 2000);
   }
