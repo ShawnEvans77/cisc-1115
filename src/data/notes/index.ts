@@ -5,6 +5,7 @@
 
 import type { NoteTopic } from "../../types";
 
+import { arrays } from "./arrays";
 import { sorting }   from "./sorting";
 import { searching } from "./searching";
 import { numberSystems } from "./numberSystems";
@@ -12,6 +13,7 @@ import { strings } from "./strings";
 import { printf } from "./printf";
 
 export const notes: NoteTopic[] = [
+  arrays,
   searching,
   sorting,
   numberSystems,

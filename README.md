@@ -28,7 +28,7 @@ You can mark a question as finished. Progress is saved in your browser, and a se
 
 ### Notes
 
-Notes cover searching, sorting, number systems, strings, and printf.
+Notes cover arrays, searching, sorting, number systems, strings, and printf.
 
 The searching and sorting notes have an algorithm visualizer. It runs binary search, linear search, bubble sort, or selection sort one step at a time on any array you type in. It highlights the line of Java being run, shows the variables, and builds the trace chart as it goes.
 
