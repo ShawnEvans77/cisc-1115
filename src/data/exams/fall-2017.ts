@@ -383,11 +383,11 @@ A **binary** search jumps to the middle instead. The array has 10 values, so the
 **ii. Binary search:** 50, 15, 25, 43
 
 [[table]]
-Low | Mid | High | nums[mid]
-0 | 4 | 9 | 50
-0 | 1 | 3 | 15
-2 | 2 | 3 | 25
-3 | 3 | 3 | 43 (found)
+Low | Mid | nums[mid] | High
+0 | 4 | 50 | 9
+0 | 1 | 15 | 3
+2 | 2 | 25 | 3
+3 | 3 | 43 (found) | 3
 [[/table]]`,
     },
     {

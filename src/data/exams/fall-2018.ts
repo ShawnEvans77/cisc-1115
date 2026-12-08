@@ -409,11 +409,11 @@ List the low, mid and high values at each step until 1 is not found. Do NOT writ
 Now low is 0 and high is -1. The loop condition **low <= high** is false, so the search stops. 1 is smaller than everything in the array, so high keeps dropping until it falls off the left edge.`,
       solutionType: "text",
       solution: `[[table]]
-Low | Mid | High | nums[mid]
-0 | 4 | 9 | 100
-0 | 1 | 3 | 77
-0 | 0 | 0 | 5
-0 | - | -1 | -
+Low | Mid | nums[mid] | High
+0 | 4 | 100 | 9
+0 | 1 | 77 | 3
+0 | 0 | 5 | 0
+0 | - | - | -1
 [[/table]]
 
 The search stops because low (0) is greater than high (-1). 1 is not in the array.`,

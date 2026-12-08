@@ -110,12 +110,12 @@ Start with **low = 0** and **high = 11**. (0 + 11) / 2 is 5. nums[5] is 85, bigg
 Now **low = 1** and **high = 0**. The condition **low <= high** is false, so the search stops. 11 is *not* in the array.`,
       solutionType: "text",
       solution: `[[table]]
-Low | Mid | High | nums[mid]
-0 | 5 | 11 | 85
-0 | 2 | 4 | 23
-0 | 0 | 1 | 9
-1 | 1 | 1 | 15
-1 | - | 0 | -
+Low | Mid | nums[mid] | High
+0 | 5 | 85 | 11
+0 | 2 | 23 | 4
+0 | 0 | 9 | 1
+1 | 1 | 15 | 1
+1 | - | - | 0
 [[/table]]
 
 The search stops because low (1) is greater than high (0). 11 is not in the array.`,

@@ -397,12 +397,12 @@ List the low, mid and high values at each step until the algorithm stops. Do NOT
 Now low is 1 and high is 0. The loop condition, **while (low <= high)**, is false. 18 is *not* in the array.`,
       solutionType: "text",
       solution: `[[table]]
-Low | Mid | High | nums[mid]
-0 | 5 | 10 | 117
-0 | 2 | 4 | 87
-0 | 0 | 1 | 12
-1 | 1 | 1 | 77
-1 | - | 0 | -
+Low | Mid | nums[mid] | High
+0 | 5 | 117 | 10
+0 | 2 | 87 | 4
+0 | 0 | 12 | 1
+1 | 1 | 77 | 1
+1 | - | - | 0
 [[/table]]
 
 The search stops because low (1) is greater than high (0). 18 is not in the array.`,
