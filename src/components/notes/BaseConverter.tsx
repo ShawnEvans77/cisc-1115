@@ -1,11 +1,9 @@
 import { useMemo, useState } from "react";
-import { useStepper } from "../../hooks/useStepper";
 import type { ConverterPreset, NumberBase } from "../../types";
 import { BASE_NAMES, convertNumber, NUMBER_BASES, toBase } from "../../utils/baseConversion";
 import { cx } from "../../utils/ui";
 import { ContentBlock } from "../ui/ContentBlock";
 import { PromptBody } from "../ui/PromptBody";
-import { StepControls, StepCounter } from "./StepControls";
 
 type BaseConverterProps = Omit<ConverterPreset, "above">;
 
@@ -50,11 +48,6 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
   const conversion = useMemo(() => convertNumber(text, from, to), [text, from, to]);
   const isEmpty = text.trim() === "";
   const steps = "error" in conversion ? [] : conversion.steps;
-  // Steps up to the current one stay on screen. Any change to the number or the
-  // bases starts the walkthrough over at step 1.
-  const stepper = useStepper(steps.length, `${text}|${from}|${to}`);
-  const shown = stepper.index + 1;
-  const done = steps.length > 0 && stepper.atEnd;
 
   // Picking the base on the other side swaps the two, so from and to never match.
   function chooseFrom(base: NumberBase) {
@@ -79,10 +72,7 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
   }
 
   return (
-    <ContentBlock
-      label="Number converter"
-      headerSlot={steps.length > 0 && <StepCounter stepper={stepper} />}
-    >
+    <ContentBlock label="Number converter">
       <div className="conv">
         <div className="conv-inputs">
           <label className="tool-field conv-field--number">
@@ -109,9 +99,16 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
           </p>
         ) : (
           <>
-            <ol className="conv-steps" aria-live="polite">
-              {steps.slice(0, shown).map((step, i) => (
-                <li key={i} className={cx("conv-step", i === shown - 1 && "conv-step--latest")}>
+            <p className="tool-answer conv-answer" aria-live="polite">
+              <span className="tool-answer-side">{conversion.digits}<small>{BASE_NAMES[from]}</small></span>
+              <span className="tool-answer-equals">=</span>
+              <strong className="tool-answer-side">{conversion.result}<small>{BASE_NAMES[to]}</small></strong>
+            </p>
+
+            <p className="conv-work-label">How to get there: {steps.length === 1 ? "1 step" : `${steps.length} steps`}</p>
+            <ol className="conv-steps">
+              {steps.map((step, i) => (
+                <li key={i} className="conv-step">
                   <p className="conv-step-title">
                     <span className="conv-step-number">{i + 1}</span>
                     {step.title}
@@ -122,16 +119,6 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
                 </li>
               ))}
             </ol>
-
-            {done && (
-              <p className="tool-answer">
-                <span className="tool-answer-side">{conversion.digits}<small>{BASE_NAMES[from]}</small></span>
-                <span className="tool-answer-equals">=</span>
-                <strong className="tool-answer-side">{conversion.result}<small>{BASE_NAMES[to]}</small></strong>
-              </p>
-            )}
-
-            <StepControls stepper={stepper} className="conv-transport" endLabel="Show all" />
           </>
         )}
       </div>

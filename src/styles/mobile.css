@@ -113,7 +113,9 @@
   .conv-swap           { margin: 0 auto; padding: 0 1.75rem; }
   .conv-random         { flex: 1 1 100%; }
   .conv-step           { padding: 1rem 0.75rem 0.5rem; }
-  .conv-step-title     { font-size: 0.95rem; }
+  .conv-step-title     { font-size: 1.05rem; }
+  .conv-answer         { padding: 0.9rem 1rem; }
+  .conv-field--number .tool-input { font-size: 1.35rem; }
   .conv-step-body .content-table    { font-size: 1rem; }
   .conv-step-body .content-table th { font-size: 0.8rem; }
   .conv-step-body .content-table th,

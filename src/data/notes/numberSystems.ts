@@ -85,7 +85,7 @@ A quick way to remember the letters: A is 10, and each letter after it is one mo
           label:   "How to use it",
           content: `Type a number, pick the base it is in and the base to convert it to, and the converter works it out step by step, the same way an exam solution would show it.
 
-Press **Next step** to see one step at a time, or **Show all** to see the full answer at once. Try each step yourself before you reveal it.
+The answer shows at the top, and every step of the work is listed under it. Both update as you type.
 
 **⇄** swaps the two bases and carries the answer over, so you can convert it straight back as a check. **Random** picks a number in the range the exams use.
 
