@@ -471,7 +471,7 @@ arr1 (alpha) | arr2 before (beta) | arr2 after
 10 | 75.1 | 751.00
 [[/table]]
 
-**sortArray** is a plain ascending sort. This solution uses selection sort: find the smallest remaining value and swap it into place. The two arrays are sorted *separately*, **not in parallel**. The 1409.92 that started next to 16 ends up next to 16 again only because both happen to be the largest.
+**sortArray** is a plain ascending sort. This solution uses selection sort: find the smallest remaining value and swap it into place. The **Bubble sort** tab gets the same result by swapping neighbors whenever the left one is bigger. The two arrays are sorted *separately*, **not in parallel**. The 1409.92 that started next to 16 ends up next to 16 again only because both happen to be the largest.
 
 For the output, **printf** handles the right alignment. **%5.2f** prints a decimal with two places, padded to a width of 5. 1409.92 is 7 characters wide, so the second column uses **%7.2f**.`,
       solution: `import java.io.File;
@@ -541,6 +541,76 @@ public class Fall2018Question7 {
         }
     }
 }`,
+      solutionLabel: "Selection sort",
+      alternatives: [
+        {
+          label: "Bubble sort",
+          code: `import java.io.File;
+import java.io.IOException;
+import java.util.Scanner;
+
+public class Fall2018Question7 {
+
+    public static void main(String[] args) throws IOException {
+        // room for up to 100 rows of data
+        double[] arr1 = new double[100];
+        double[] arr2 = new double[100];
+
+        // read both columns and remember how many rows there were
+        int num = readData(arr1, arr2);
+
+        // multiply each arr2 value by the matching arr1 value
+        changeArray(arr1, arr2, num);
+
+        // sort each array on its own
+        sortArray(arr1, num);
+        sortArray(arr2, num);
+
+        // print both arrays in right aligned columns
+        System.out.printf("%5s %7s\\n", "arr1", "arr2");
+        for (int i = 0; i < num; i++) {
+            System.out.printf("%5.2f %7.2f\\n", arr1[i], arr2[i]);
+        }
+    }
+
+    public static int readData(double[] arrOne, double[] arrTwo) throws IOException {
+        // read two doubles per row until the file runs out, and return the row count
+        Scanner sc = new Scanner(new File("input.txt"));
+        int num = 0;
+
+        while (sc.hasNextDouble()) {
+            arrOne[num] = sc.nextDouble();
+            arrTwo[num] = sc.nextDouble();
+            num++;
+        }
+
+        sc.close();
+        return num;
+    }
+
+    public static void changeArray(double[] alpha, double[] beta, int k) {
+        // multiply each beta value by the matching alpha value
+        for (int i = 0; i < k; i++) {
+            beta[i] = beta[i] * alpha[i];
+        }
+    }
+
+    public static void sortArray(double[] arrToOrder, int k) {
+        // bubble sort the first k elements into ascending order
+        for (int i = 0; i < k; i++) {
+            for (int j = 0; j < k - i - 1; j++) {
+                // swap when the left value is bigger, so big values move to the end
+                if (arrToOrder[j] > arrToOrder[j + 1]) {
+                    double temp = arrToOrder[j + 1];
+                    arrToOrder[j + 1] = arrToOrder[j];
+                    arrToOrder[j] = temp;
+                }
+            }
+        }
+    }
+}`,
+        },
+      ],
     },
   ],
 };

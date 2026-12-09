@@ -506,7 +506,9 @@ The overall average is 343.01, so the file gets **2 above, 1 below, 0 equal**.
 
 **sortArray** is a parallel sort. The primary sort is based on the names, but the average trip length has to move with the matching name. Whenever two names swap, their averages must swap too.
 
-The String comparison uses **compareTo()**. If **names[j].compareTo(names[j + 1]) < 0**, the name at index j comes *earlier* alphabetically, so swap it toward the end. That creates descending (**Z to A**) order: Samuel, Pauline, Alexander.`,
+The String comparison uses **compareTo()**. If **names[j].compareTo(names[j + 1]) < 0**, the name at index j comes *earlier* alphabetically, so swap it toward the end. That creates descending (**Z to A**) order: Samuel, Pauline, Alexander.
+
+The **Selection sort** tab sorts the same arrays another way: for each position, it finds the name latest in the alphabet, swaps it into that position, and swaps the matching average along with it.`,
       solution: `import java.util.Scanner;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -612,6 +614,124 @@ public class Fall2020Question7 {
         }
     }
 }`,
+      solutionLabel: "Bubble sort",
+      alternatives: [
+        {
+          label: "Selection sort",
+          code: `import java.util.Scanner;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.io.File;
+
+public class Fall2020Question7 {
+
+    public static void main(String[] args) throws IOException {
+
+        // creating two arrays with no more than 100 records.
+        String[] names = new String[100];
+        double[] averageTripLength = new double[100];
+
+        // readData returns the number of records read in.
+        int numSalesRep = readData(names, averageTripLength);
+
+        // PrintWriter for printing to the output file.
+        PrintWriter writer = new PrintWriter("fall_2020_output.txt");
+
+        // Calculates the average & average differences.
+        computeTripLength(averageTripLength, writer, numSalesRep);
+
+        // Sorts in parallel.
+        sortArray(names, averageTripLength, numSalesRep);
+
+        writer.println();
+
+        for (int i = 0; i < numSalesRep; i++) {
+            writer.printf("%10s %10.2f\\n", names[i], averageTripLength[i]);
+        }
+
+        writer.close();
+    }
+
+    public static int readData(String[] names, double[] averageTripLength) throws IOException {
+
+        // reading from the input file.
+        File file = new File("fall_2020_input.txt");
+        Scanner sc = new Scanner(file);
+
+        // the number of sales rep in the file.
+        int numSalesRep = 0;
+
+        // while the scanner has more things to read
+        while (sc.hasNext()) {
+
+            // read in the sales' rep name & average trip length into the two arrays.
+            names[numSalesRep] = sc.next();
+            averageTripLength[numSalesRep] = (sc.nextDouble() + sc.nextDouble()) / 2.0;
+            numSalesRep++;
+        }
+
+        sc.close();
+        return numSalesRep;
+    }
+
+    public static void computeTripLength(double[] averageTripLength, PrintWriter pw, int numRecords) {
+
+        // method is self explanatory
+        double sum = 0;
+
+        for (int i = 0; i < numRecords; i++) {
+            sum += averageTripLength[i];
+        }
+
+        double average = (sum / numRecords);
+
+        int aboveAverage = 0;
+        int belowAverage = 0;
+        int equalAverage = 0;
+
+        for (int i = 0; i < numRecords; i++) {
+            if (averageTripLength[i] == average)
+                equalAverage++;
+            else if (averageTripLength[i] > average)
+                aboveAverage++;
+            else if (averageTripLength[i] < average)
+                belowAverage++;
+        }
+
+        pw.println("Above Average: " + aboveAverage);
+        pw.println("Below Average: " + belowAverage);
+        pw.println("Equal to the Average: " + equalAverage);
+    }
+
+    public static void sortArray(String[] names, double[] averageTripLength, int numRecords) {
+
+        // selection sort into descending (Z to A) order by name.
+        // whenever a name moves, its average trip length moves with it.
+        for (int i = 0; i < numRecords; i++) {
+            // find the name latest in the alphabet from index i onward
+            String max = names[i];
+            int maxIndex = i;
+
+            for (int j = i + 1; j < numRecords; j++) {
+                if (names[j].compareTo(max) > 0) {
+                    max = names[j];
+                    maxIndex = j;
+                }
+            }
+
+            // swap that name into index i
+            names[maxIndex] = names[i];
+            names[i] = max;
+
+            // swap the matching average trip length too
+            double temp = averageTripLength[maxIndex];
+            averageTripLength[maxIndex] = averageTripLength[i];
+            averageTripLength[i] = temp;
+        }
+    }
+}`,
+        },
+      ],
     },
   ],
 };

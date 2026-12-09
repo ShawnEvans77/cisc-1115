@@ -543,6 +543,8 @@ equal to the overall average | none | (left alone)
 
 **sortArrays** is a parallel sort. This means whenever two average prices swap places, the matching neighborhood names must swap too. If you only sort the prices array, the names and averages will no longer match.
 
+The main solution is a bubble sort. The **Selection sort** tab does the same parallel sort another way: for each position, it finds the highest average left, swaps it into that position, and swaps the matching name along with it.
+
 After sorting in descending order, the highest averages are at the **front** and the lowest are at the **end**. So main prints the first three records for the highest prices, then the last three *backwards*, starting from the very last one, for the lowest.
 
 For the columns, **%-15s** left adjusts the name in a field 15 characters wide, and **%9.2f** right adjusts the price with two decimal places.`,
@@ -631,6 +633,106 @@ public class Spring2021Question8 {
         }
     }
 }`,
+      solutionLabel: "Bubble sort",
+      alternatives: [
+        {
+          label: "Selection sort",
+          code: `import java.util.Scanner;
+import java.io.File;
+import java.io.IOException;
+import java.io.PrintWriter;
+
+public class Spring2021Question8 {
+
+    public static void main(String[] args) throws IOException {
+
+        final int MAX_NEIGHBORHOODS = 100;
+
+        String[] neighborhoods = new String[MAX_NEIGHBORHOODS];
+        double[] averagePrices = new double[MAX_NEIGHBORHOODS];
+
+        int numRecords = readData(neighborhoods, averagePrices);
+
+        modifyData(averagePrices, numRecords);
+        sortArrays(neighborhoods, averagePrices, numRecords);
+
+        PrintWriter writer = new PrintWriter("spring_2021_output.txt");
+
+        writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
+        for (int i = 0; i < 3; i++) {
+            writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
+        }
+
+        writer.println();
+        writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
+        for (int i = numRecords - 1; i >= numRecords - 3; i--) {
+            writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
+        }
+
+        writer.close();
+    }
+
+    public static int readData(String[] neighborhoods, double[] averagePrices) throws IOException {
+        Scanner sc = new Scanner(new File("spring_2021_input.txt"));
+        int numNeighborhoods = 0;
+
+        while (sc.hasNext()) {
+            neighborhoods[numNeighborhoods] = sc.next();
+            averagePrices[numNeighborhoods] = (sc.nextDouble() + sc.nextDouble() + sc.nextDouble() + sc.nextDouble()) / 4.0;
+            numNeighborhoods++;
+        }
+
+        sc.close();
+        return numNeighborhoods;
+    }
+
+    public static void modifyData(double[] averagePrices, int numRecords) {
+        double sum = 0;
+
+        for (int i = 0; i < numRecords; i++) {
+            sum += averagePrices[i];
+        }
+
+        double average = sum / numRecords;
+
+        for (int i = 0; i < numRecords; i++) {
+            if (average < averagePrices[i]) {
+                averagePrices[i] *= .85;
+            } else if (average > averagePrices[i]) {
+                averagePrices[i] *= 1.10;
+            }
+        }
+    }
+
+    public static void sortArrays(String[] neighborhoods, double[] averagePrices, int numRecords) {
+
+        // selection sort into descending order by average price.
+        // whenever a price moves, its neighborhood name moves with it.
+        for (int i = 0; i < numRecords; i++) {
+            // find the highest price from index i onward
+            double max = averagePrices[i];
+            int maxIndex = i;
+
+            for (int j = i + 1; j < numRecords; j++) {
+                if (averagePrices[j] > max) {
+                    max = averagePrices[j];
+                    maxIndex = j;
+                }
+            }
+
+            // swap the highest price into index i
+            averagePrices[maxIndex] = averagePrices[i];
+            averagePrices[i] = max;
+
+            // swap the matching neighborhood name too
+            String temp = neighborhoods[maxIndex];
+            neighborhoods[maxIndex] = neighborhoods[i];
+            neighborhoods[i] = temp;
+        }
+    }
+}`,
+        },
+      ],
     },
   ],
 };

@@ -597,6 +597,8 @@ That is **1 greater, 3 less, and 2 equal**.
 
 **sortarray()** is a bubble sort. For *descending* order, swap whenever the left value is **smaller** than the right one, which pushes small values toward the end. It only sorts the first n elements, not all 100 slots.
 
+The **Selection sort** tab does the same job another way: for each position, it finds the largest value left and swaps it into that position.
+
 Back in main, print the first k elements of x after the sort.`,
       solution: `import java.util.Scanner;
 
@@ -671,6 +673,91 @@ public class Fall2017Question7 {
         }
     }
 }`,
+      solutionLabel: "Bubble sort",
+      alternatives: [
+        {
+          label: "Selection sort",
+          code: `import java.util.Scanner;
+
+public class Fall2017Question7 {
+
+    // one shared Scanner for the whole program, so input is never split between two Scanners
+    static Scanner kybd = new Scanner(System.in);
+
+    public static void main(String[] args) {
+
+        // the array has room for 100 integers
+        int[] x = new int[100];
+
+        // read the header value: how many numbers follow
+        System.out.print("How many values? ");
+        int k = kybd.nextInt();
+
+        readdata(k, x);
+        count5s(k, x);
+        sortarray(x, k);
+
+        // print the sorted values
+        System.out.print("Sorted in descending order: ");
+        for (int i = 0; i < k; i++) {
+            System.out.print(x[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void readdata(int n, int[] arr) {
+        // read n values into arr, printing each one as it is read
+        System.out.print("Values read in: ");
+        for (int i = 0; i < n; i++) {
+            arr[i] = kybd.nextInt();
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void count5s(int n, int[] v) {
+        // count how many of the first n values are above, below, and equal to 5
+        int greater = 0;
+        int less = 0;
+        int equal = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (v[i] > 5) {
+                greater++;
+            } else if (v[i] < 5) {
+                less++;
+            } else {
+                equal++;
+            }
+        }
+
+        System.out.println("Values greater than 5: " + greater);
+        System.out.println("Values less than 5: " + less);
+        System.out.println("Values equal to 5: " + equal);
+    }
+
+    public static void sortarray(int[] w, int n) {
+        // selection sort the first n elements into descending order
+        for (int i = 0; i < n; i++) {
+            // find the largest value from index i onward
+            int max = w[i];
+            int maxIndex = i;
+
+            for (int j = i + 1; j < n; j++) {
+                if (w[j] > max) {
+                    max = w[j];
+                    maxIndex = j;
+                }
+            }
+
+            // swap the largest value into index i
+            w[maxIndex] = w[i];
+            w[i] = max;
+        }
+    }
+}`,
+        },
+      ],
     },
   ],
 };

@@ -438,7 +438,9 @@ avg3pt | 3 + 5 + 2 + 1 + 0 = 11 | 11 × 3 = 33 | 6.60
 avgpts | - | 25 + 27 + 14 + 21 + 24 = 111 | 22.20
 [[/table]]
 
-**sort** puts the total scores in ascending order: {25, 27, 14, 21, 24} becomes {14, 21, 24, 25, 27}. The three lowest scores are simply the **first three** values. sort also receives **count**, so it only sorts the players that were actually read in.`,
+**sort** puts the total scores in ascending order: {25, 27, 14, 21, 24} becomes {14, 21, 24, 25, 27}. The three lowest scores are simply the **first three** values. sort also receives **count**, so it only sorts the players that were actually read in.
+
+The main solution is a selection sort. The **Bubble sort** tab gets the same order by swapping neighbors whenever the left score is bigger.`,
       solution: `import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.PrintWriter;
@@ -540,6 +542,110 @@ public class Spring2023Final {
         }
     }
 }`,
+      solutionLabel: "Selection sort",
+      alternatives: [
+        {
+          label: "Bubble sort",
+          code: `import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.PrintWriter;
+import java.util.Scanner;
+
+public class Spring2023Final {
+    public static void main(String[] args) throws FileNotFoundException {
+        // Create the arrays, read the input file, compute totals, print averages,
+        // sort the total scores, and then print the three lowest scores.
+        final int MAX_PLAYERS = 25;
+        String fileName = "input.txt";
+        PrintWriter output = new PrintWriter("output.txt");
+
+        int[] twoPointBaskets = new int[MAX_PLAYERS];
+        int[] threePointBaskets = new int[MAX_PLAYERS];
+
+        int count = readData(fileName, twoPointBaskets, threePointBaskets);
+        int[] totalScores = totalPoints(output, twoPointBaskets, threePointBaskets, count);
+
+        averages(output, twoPointBaskets, threePointBaskets, totalScores, count);
+        sort(totalScores, count);
+
+        output.println();
+        output.println("3 lowest scorers");
+
+        for (int i = 0; i < 3 && i < count; i++) {
+            output.println(totalScores[i]);
+        }
+
+        output.close();
+    }
+
+    public static int readData(String fileName, int[] twoPointBaskets, int[] threePointBaskets)
+            throws FileNotFoundException {
+        // Read each player's two-point and three-point basket counts from the file,
+        // store them in parallel arrays, and return the number of players read.
+        Scanner input = new Scanner(new File(fileName));
+        int count = 0;
+
+        while (input.hasNextInt()) {
+            twoPointBaskets[count] = input.nextInt();
+            threePointBaskets[count] = input.nextInt();
+            count++;
+        }
+
+        input.close();
+        return count;
+    }
+
+    public static int[] totalPoints(PrintWriter output, int[] twoPointBaskets,
+            int[] threePointBaskets, int count) {
+        // Build and return an array containing each player's total score.
+        int[] totalScores = new int[count];
+
+        for (int i = 0; i < count; i++) {
+            totalScores[i] = twoPointBaskets[i] * 2 + threePointBaskets[i] * 3;
+        }
+
+        return totalScores;
+    }
+
+    public static void averages(PrintWriter output, int[] twoPointBaskets,
+            int[] threePointBaskets, int[] totalScores, int count) {
+        // Compute the average points from two-point baskets, three-point baskets,
+        // and total scores, then print the values right adjusted.
+        int sumTwoPointBaskets = 0;
+        int sumThreePointBaskets = 0;
+        int sumTotalScores = 0;
+
+        for (int i = 0; i < count; i++) {
+            sumTwoPointBaskets += twoPointBaskets[i];
+            sumThreePointBaskets += threePointBaskets[i];
+            sumTotalScores += totalScores[i];
+        }
+
+        double averageTwoPointPoints = sumTwoPointBaskets * 2.0 / count;
+        double averageThreePointPoints = sumThreePointBaskets * 3.0 / count;
+        double averageTotalPoints = (double) sumTotalScores / count;
+
+        output.printf("%7s %6s %6s%n", "avg2pt", "avg3pt", "avgpts");
+        output.printf("%7.2f %6.2f %6.2f%n",
+                averageTwoPointPoints, averageThreePointPoints, averageTotalPoints);
+    }
+
+    public static void sort(int[] totalScores, int count) {
+        // Sort the total scores in ascending order using bubble sort.
+        for (int i = 0; i < count; i++) {
+            for (int j = 0; j < count - i - 1; j++) {
+                // swap when the left score is bigger, so big scores move to the end
+                if (totalScores[j] > totalScores[j + 1]) {
+                    int temp = totalScores[j + 1];
+                    totalScores[j + 1] = totalScores[j];
+                    totalScores[j] = temp;
+                }
+            }
+        }
+    }
+}`,
+        },
+      ],
     },
   ],
 };
