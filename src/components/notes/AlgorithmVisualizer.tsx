@@ -57,7 +57,7 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
 
   const [speed, setSpeed] = useState(1);
-  const [hideComments, setHideComments] = useState(false);
+  const [hideComments, setHideComments] = useState(true);
   // charts of indices can also show the value stored at each index
   const [chartView, setChartView] = useState<"indices" | "values">("indices");
 
@@ -67,7 +67,12 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
 
   // Anchors are pieces of code, never comments, so they still find their lines with comments hidden.
   const shownCode = hideComments ? stripJavaComments(code) : code;
-  const codeLines = useMemo(() => highlightJava(shownCode), [shownCode]);
+  // Each line's indent is kept apart from its text so a wrapped line stays under its own indent.
+  const codeLines = useMemo(() => {
+    const lines = shownCode.split("\n");
+    const highlighted = highlightJava(lines.map(line => line.trimStart()).join("\n"));
+    return lines.map((line, i) => ({ indent: line.slice(0, line.length - line.trimStart().length), text: highlighted[i] }));
+  }, [shownCode]);
   const activeLines = new Set(step.lines.map(anchor => findLine(shownCode, anchor)));
 
   // Load and Random put the input in at step 1, paused; Play starts it.
@@ -212,7 +217,10 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
             </div>
             <pre className="viz-code">
               {codeLines.map((line, i) => (
-                <div key={i} className={cx("viz-code-row", activeLines.has(i) && "viz-code-row--active")}>{line}</div>
+                <div key={i} className={cx("viz-code-row", activeLines.has(i) && "viz-code-row--active")}>
+                  <span className="viz-code-indent">{line.indent}</span>
+                  <span className="viz-code-text">{line.text}</span>
+                </div>
               ))}
             </pre>
           </div>
