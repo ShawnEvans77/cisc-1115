@@ -175,7 +175,7 @@
 
   .viz-code {
     font-family: var(--font-mono);
-    font-size: 0.9rem;
+    font-size: 1.05rem;
     line-height: 1.7;
     color: var(--syntax-text);
     background-color: var(--color-surface);

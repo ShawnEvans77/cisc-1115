@@ -98,7 +98,7 @@
   .viz-svg--many .viz-pointer-label { font-size: 28px; }
   .viz-panels          { grid-template-columns: minmax(0, 1fr); }
   .viz-panel           { padding: 1rem 0.75rem; }
-  .viz-code            { font-size: 0.78rem; }
+  .viz-code            { font-size: 0.88rem; }
   .viz-code-row        { padding: 0 0.6rem; }
   .viz-table           { font-size: 1.1rem; }
   .viz-table--search   { font-size: 1.3rem; }
