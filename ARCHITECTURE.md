@@ -152,6 +152,7 @@ A note entry with `visualizer` set (`"binarysearch"`, `"linearsearch"`, `"bubble
 - The default inputs are the examples traced in each note, and the tests check that the binary search and selection sort charts match the tables in the notes.
 - A run whose chart holds indices can also record `valueChart`, the same rows with each index replaced by the value stored there. The visualizer then shows an **Indices / Values** switch above the chart. Binary search is the only one that does this so far.
 - `components/notes/AlgorithmVisualizer.tsx` holds the controls (custom array and target, Random, speed, scrubber) around a `useStepper`. `VisualizerBars.tsx` draws the bars in SVG, so bar sizes come from the data without inline styles. Styles are in `styles/visualizer.css`.
+- The code panel starts with comments hidden, and its toggle shows them. Long lines wrap under their own indent: each line's leading spaces are kept apart from its highlighted text, which works only because `highlightJava` reads one line at a time and carries nothing from one line to the next.
 
 ## Number converter
 
