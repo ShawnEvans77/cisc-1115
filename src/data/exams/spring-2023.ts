@@ -253,7 +253,8 @@ Step | Math | Java
 Step 3 needs its **own parentheses** before dividing. Otherwise Java would only divide the 1.
 
 The *entire* fraction sits under the outer square root, so everything gets wrapped in one last **Math.sqrt()**.`,
-      solution: `double result = Math.sqrt((Math.sqrt((x + y) / z) - 1) / Math.pow(1 + x, 2));`,
+      solution: `// the whole fraction sits under the outer square root
+double result = Math.sqrt((Math.sqrt((x + y) / z) - 1) / Math.pow(1 + x, 2));`,
     },
     {
       id: "6",

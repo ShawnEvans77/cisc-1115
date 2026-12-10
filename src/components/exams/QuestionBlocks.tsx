@@ -42,7 +42,8 @@ export function SolutionBlock({ question }: QuestionBlockProps) {
     );
   }
 
-  // keyed by the code so the toggle and tabs reset when moving to another question
+  // keyed by the code so the toggle and tabs reset when moving to another question.
+  // Comments start hidden so the bare answer shows first; the toggle shows them.
   return (
     <JavaCodeBlock
       key={question.solution}
@@ -51,6 +52,7 @@ export function SolutionBlock({ question }: QuestionBlockProps) {
       code={question.solution}
       codeLabel={question.solutionLabel}
       alternatives={question.alternatives}
+      commentsHiddenAtStart
     />
   );
 }

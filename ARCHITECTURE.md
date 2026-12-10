@@ -112,7 +112,7 @@ Low | Mid | High
 
 `Question.solution` depends on `solutionType`:
 
-- `"java"` (the default): shown verbatim as highlighted, copyable code. Use it for programs, methods, statements, and code fixes. When the code has comments, a **Remove comments** toggle hides them (`JavaCodeBlock`, `utils/javaComments.ts`), and Copy code copies whichever version is shown.
+- `"java"` (the default): shown verbatim as highlighted, copyable code. Use it for programs, methods, statements, and code fixes. Every Java solution and alternative has comments. On solution pages they start hidden and a **Show comments** toggle brings them back (`JavaCodeBlock` with `commentsHiddenAtStart`, `utils/javaComments.ts`); note code starts with them shown and the toggle reads **Remove comments**. Copy code copies whichever version is shown.
 - `"text"`: rendered with the markup above. Use it for traces, printed output, conversions, and short answers. It can still contain `[[code]]` blocks.
 
 When a Java solution has another complete, correct way to write it, put it in `alternatives` (`{ label, code }`) instead of a `[[code]]` block in the explanation, and name the main solution's tab with `solutionLabel`. Each one shows as a tab above the solution code, and the explanation should point at the tab by name. Only use it for whole solutions: a snippet that rewrites one line of a longer solution stays in the explanation. Compile and run every alternative too.

@@ -354,7 +354,8 @@ Group 1 | max3(i, j, k) | 9
 Group 2 | max3(m, n, l) | 11
 Winner | Math.max(9, 11) | 11
 [[/table]]`,
-      solution: `int max = Math.max(max3(i, j, k), max3(m, n, l));`,
+      solution: `// biggest of each group of three, then the bigger of those two
+int max = Math.max(max3(i, j, k), max3(m, n, l));`,
     },
     {
       id: "5b",
@@ -374,7 +375,8 @@ Bottom of the big fraction | (1.0 / z) + Math.sqrt(x)
 Once the top and bottom are built, wrap **each** in its own parentheses and divide.
 
 Use **1.0** instead of **1** in the small fractions. If y and z are ints, **1 / z** would be *integer division* and come out as 0 for any z bigger than 1.`,
-      solution: `double result = (Math.pow(x, 2) - (1.0 / (y + 3))) / ((1.0 / z) + Math.sqrt(x));`,
+      solution: `// (top of the fraction) / (bottom of the fraction); 1.0 avoids integer division
+double result = (Math.pow(x, 2) - (1.0 / (y + 3))) / ((1.0 / z) + Math.sqrt(x));`,
     },
     {
       id: "5c",

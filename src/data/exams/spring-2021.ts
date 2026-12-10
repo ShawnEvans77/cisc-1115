@@ -557,8 +557,11 @@ public class Spring2021Question8 {
 
     public static void main(String[] args) throws IOException {
 
+        // Read the neighborhoods and their average prices, adjust the averages,
+        // sort them from highest to lowest, and print the top three and bottom three.
         final int MAX_NEIGHBORHOODS = 100;
 
+        // parallel arrays: neighborhoods[i] goes with averagePrices[i]
         String[] neighborhoods = new String[MAX_NEIGHBORHOODS];
         double[] averagePrices = new double[MAX_NEIGHBORHOODS];
 
@@ -569,11 +572,13 @@ public class Spring2021Question8 {
 
         PrintWriter writer = new PrintWriter("spring_2021_output.txt");
 
+        // the sorted arrays are highest first, so the first three are the highest
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
         for (int i = 0; i < 3; i++) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 
+        // the last three are the lowest; start at the very last one for ascending order
         writer.println();
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
         for (int i = numRecords - 1; i >= numRecords - 3; i--) {
@@ -584,11 +589,14 @@ public class Spring2021Question8 {
     }
 
     public static int readData(String[] neighborhoods, double[] averagePrices) throws IOException {
+        // Read each neighborhood name and its four prices from the file, store the
+        // name and the average of the four prices, and return the number of records read.
         Scanner sc = new Scanner(new File("spring_2021_input.txt"));
         int numNeighborhoods = 0;
 
         while (sc.hasNext()) {
             neighborhoods[numNeighborhoods] = sc.next();
+            // divide by 4.0 so the average keeps its decimal part
             averagePrices[numNeighborhoods] = (sc.nextDouble() + sc.nextDouble() + sc.nextDouble() + sc.nextDouble()) / 4.0;
             numNeighborhoods++;
         }
@@ -598,6 +606,8 @@ public class Spring2021Question8 {
     }
 
     public static void modifyData(double[] averagePrices, int numRecords) {
+        // Find the overall average (the average of the averages), then raise each
+        // average below it by 10% and lower each average above it by 15%.
         double sum = 0;
 
         for (int i = 0; i < numRecords; i++) {
@@ -608,8 +618,10 @@ public class Spring2021Question8 {
 
         for (int i = 0; i < numRecords; i++) {
             if (average < averagePrices[i]) {
+                // above the overall average: decrease by 15%
                 averagePrices[i] *= .85;
             } else if (average > averagePrices[i]) {
+                // below the overall average: increase by 10%
                 averagePrices[i] *= 1.10;
             }
         }
@@ -617,14 +629,19 @@ public class Spring2021Question8 {
 
     public static void sortArrays(String[] neighborhoods, double[] averagePrices, int numRecords) {
 
+        // bubble sort into descending order by average price.
+        // whenever a price moves, its neighborhood name moves with it.
         for (int i = 0; i < numRecords - 1; i++) {
             for (int j = 0; j < numRecords - 1 - i; j++) {
+                // swap when the left price is smaller, so small prices move to the end
                 if (averagePrices[j] < averagePrices[j + 1]) {
 
+                    // swap the neighborhood names
                     String tempString = neighborhoods[j + 1];
                     neighborhoods[j + 1] = neighborhoods[j];
                     neighborhoods[j] = tempString;
 
+                    // swap the matching average prices
                     double tempDouble = averagePrices[j + 1];
                     averagePrices[j + 1] = averagePrices[j];
                     averagePrices[j] = tempDouble;
@@ -646,8 +663,11 @@ public class Spring2021Question8 {
 
     public static void main(String[] args) throws IOException {
 
+        // Read the neighborhoods and their average prices, adjust the averages,
+        // sort them from highest to lowest, and print the top three and bottom three.
         final int MAX_NEIGHBORHOODS = 100;
 
+        // parallel arrays: neighborhoods[i] goes with averagePrices[i]
         String[] neighborhoods = new String[MAX_NEIGHBORHOODS];
         double[] averagePrices = new double[MAX_NEIGHBORHOODS];
 
@@ -658,11 +678,13 @@ public class Spring2021Question8 {
 
         PrintWriter writer = new PrintWriter("spring_2021_output.txt");
 
+        // the sorted arrays are highest first, so the first three are the highest
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
         for (int i = 0; i < 3; i++) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 
+        // the last three are the lowest; start at the very last one for ascending order
         writer.println();
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
         for (int i = numRecords - 1; i >= numRecords - 3; i--) {
@@ -673,11 +695,14 @@ public class Spring2021Question8 {
     }
 
     public static int readData(String[] neighborhoods, double[] averagePrices) throws IOException {
+        // Read each neighborhood name and its four prices from the file, store the
+        // name and the average of the four prices, and return the number of records read.
         Scanner sc = new Scanner(new File("spring_2021_input.txt"));
         int numNeighborhoods = 0;
 
         while (sc.hasNext()) {
             neighborhoods[numNeighborhoods] = sc.next();
+            // divide by 4.0 so the average keeps its decimal part
             averagePrices[numNeighborhoods] = (sc.nextDouble() + sc.nextDouble() + sc.nextDouble() + sc.nextDouble()) / 4.0;
             numNeighborhoods++;
         }
@@ -687,6 +712,8 @@ public class Spring2021Question8 {
     }
 
     public static void modifyData(double[] averagePrices, int numRecords) {
+        // Find the overall average (the average of the averages), then raise each
+        // average below it by 10% and lower each average above it by 15%.
         double sum = 0;
 
         for (int i = 0; i < numRecords; i++) {
@@ -697,8 +724,10 @@ public class Spring2021Question8 {
 
         for (int i = 0; i < numRecords; i++) {
             if (average < averagePrices[i]) {
+                // above the overall average: decrease by 15%
                 averagePrices[i] *= .85;
             } else if (average > averagePrices[i]) {
+                // below the overall average: increase by 10%
                 averagePrices[i] *= 1.10;
             }
         }

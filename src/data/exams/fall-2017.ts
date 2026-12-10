@@ -319,12 +319,14 @@ grade | grade < 0 | grade > 100 | invalid
 [[/table]]
 
 A comparison already *is* a true or false value, so we can store it straight into the boolean. No if statement needed. The **if/else** tab shows the longer version, which does the same thing and is also correct.`,
-      solution: `invalid = grade < 0 || grade > 100;`,
+      solution: `// true when the grade is below 0 or above 100
+invalid = grade < 0 || grade > 100;`,
       solutionLabel: "Boolean expression",
       alternatives: [
         {
           label: "if/else",
-          code: `if (grade < 0 || grade > 100)
+          code: `// set invalid to true only when the grade is out of range
+if (grade < 0 || grade > 100)
     invalid = true;
 else
     invalid = false;`,
@@ -402,12 +404,14 @@ Write a statement in Java that would place the value of this expression in an in
 The catch is that **Math.pow()** always returns a **double**, and you cannot store a double in an int without a cast. Wrap the whole sum in parentheses and cast it with **(int)**.
 
 Since the powers are small, plain multiplication also works, as the **Multiplication** tab shows: a² is a times a, and b³ is b times itself three times. Multiplying ints gives an int, so that version needs no cast.`,
-      solution: `int x = (int) (Math.pow(a, 2) + Math.pow(b, 3));`,
+      solution: `// Math.pow returns a double, so cast the sum back to int
+int x = (int) (Math.pow(a, 2) + Math.pow(b, 3));`,
       solutionLabel: "Math.pow",
       alternatives: [
         {
           label: "Multiplication",
-          code: `int x = a * a + b * b * b;`,
+          code: `// a squared plus b cubed, written as repeated multiplication
+int x = a * a + b * b * b;`,
         },
       ],
     },
