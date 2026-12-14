@@ -634,6 +634,7 @@ public class Fall2017Question7 {
 
     public static void readdata(int n, int[] arr) {
         // read n values into arr, printing each one as it is read
+        System.out.println("Enter " + n + " values: ");
         System.out.print("Values read in: ");
         for (int i = 0; i < n; i++) {
             arr[i] = kybd.nextInt();
@@ -711,6 +712,7 @@ public class Fall2017Question7 {
 
     public static void readdata(int n, int[] arr) {
         // read n values into arr, printing each one as it is read
+        System.out.println("Enter " + n + " values: ");
         System.out.print("Values read in: ");
         for (int i = 0; i < n; i++) {
             arr[i] = kybd.nextInt();
