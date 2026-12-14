@@ -569,7 +569,8 @@ public class Fall2020Question7 {
 
     public static void computeTripLength(double[] averageTripLength, PrintWriter pw, int numRecords) {
 
-        // method is self explanatory
+        // find the overall average, then count how many individual averages are
+        // above, below, and equal to it, and print the counts to the output file.
         double sum = 0;
 
         for (int i = 0; i < numRecords; i++) {
@@ -678,7 +679,8 @@ public class Fall2020Question7 {
 
     public static void computeTripLength(double[] averageTripLength, PrintWriter pw, int numRecords) {
 
-        // method is self explanatory
+        // find the overall average, then count how many individual averages are
+        // above, below, and equal to it, and print the counts to the output file.
         double sum = 0;
 
         for (int i = 0; i < numRecords; i++) {

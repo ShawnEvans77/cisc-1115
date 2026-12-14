@@ -85,6 +85,8 @@ radio | 3 | groceries (4)
 
 The check is **highestVowelCount < numVowels**, a *strict* less-than. "groceries" and "yourselves" both have 4 vowels, and 4 < 4 is false, so the later word does **not** replace the earlier one, just like the prompt asks. With <= instead, "yourselves" would win the tie.
 
+The count starts at **-1**, not 0. If no word has any vowels, the first word still beats -1, so there is always a word to print.
+
 At the end, print the winning word and its vowel count.
 
 When typing input at the keyboard, **hasNext()** keeps waiting for more. Signal the end of input with Ctrl+D (Mac/Linux) or Ctrl+Z then Enter (Windows).`,
@@ -95,7 +97,8 @@ public class Spring2021Question2 {
         // create the scanner, most vowel string, and vowel count tracker
         Scanner sc = new Scanner(System.in);
         String mostVowelsString = "";
-        int highestVowelCount = 0;
+        // start at -1 so the first word always counts, even with 0 vowels
+        int highestVowelCount = -1;
 
         System.out.println("Enter some words: ");
 
@@ -545,7 +548,7 @@ equal to the overall average | none | (left alone)
 
 The main solution is a bubble sort. The **Selection sort** tab does the same parallel sort another way: for each position, it finds the highest average left, swaps it into that position, and swaps the matching name along with it.
 
-After sorting in descending order, the highest averages are at the **front** and the lowest are at the **end**. So main prints the first three records for the highest prices, then the last three *backwards*, starting from the very last one, for the lowest.
+After sorting in descending order, the highest averages are at the **front** and the lowest are at the **end**. So main prints the first three records for the highest prices, then the last three *backwards*, starting from the very last one, for the lowest. Both loops also stop at the edge of the records, in case the file has fewer than three.
 
 For the columns, **%-15s** left adjusts the name in a field 15 characters wide, and **%9.2f** right adjusts the price with two decimal places.`,
       solution: `import java.util.Scanner;
@@ -574,14 +577,14 @@ public class Spring2021Question8 {
 
         // the sorted arrays are highest first, so the first three are the highest
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3 && i < numRecords; i++) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 
         // the last three are the lowest; start at the very last one for ascending order
         writer.println();
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
-        for (int i = numRecords - 1; i >= numRecords - 3; i--) {
+        for (int i = numRecords - 1; i >= numRecords - 3 && i >= 0; i--) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 
@@ -680,14 +683,14 @@ public class Spring2021Question8 {
 
         // the sorted arrays are highest first, so the first three are the highest
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
-        for (int i = 0; i < 3; i++) {
+        for (int i = 0; i < 3 && i < numRecords; i++) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 
         // the last three are the lowest; start at the very last one for ascending order
         writer.println();
         writer.printf("%-15s%s\\n", "Neighborhood", "Avg Price");
-        for (int i = numRecords - 1; i >= numRecords - 3; i--) {
+        for (int i = numRecords - 1; i >= numRecords - 3 && i >= 0; i--) {
             writer.printf("%-15s%9.2f\\n", neighborhoods[i], averagePrices[i]);
         }
 

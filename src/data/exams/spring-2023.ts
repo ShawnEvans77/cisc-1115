@@ -439,7 +439,7 @@ avg3pt | 3 + 5 + 2 + 1 + 0 = 11 | 11 × 3 = 33 | 6.60
 avgpts | - | 25 + 27 + 14 + 21 + 24 = 111 | 22.20
 [[/table]]
 
-**sort** puts the total scores in ascending order: {25, 27, 14, 21, 24} becomes {14, 21, 24, 25, 27}. The three lowest scores are simply the **first three** values. sort also receives **count**, so it only sorts the players that were actually read in.
+**sort** puts the total scores in ascending order: {25, 27, 14, 21, 24} becomes {14, 21, 24, 25, 27}. The three lowest scores are simply the **first three** values, and sort prints them once the array is in order. sort also receives the **PrintWriter**, so it can print to the output file, and **count**, so it only sorts the players that were actually read in.
 
 The main solution is a selection sort. The **Bubble sort** tab gets the same order by swapping neighbors whenever the left score is bigger.`,
       solution: `import java.io.File;
@@ -450,7 +450,7 @@ import java.util.Scanner;
 public class Spring2023Final {
     public static void main(String[] args) throws FileNotFoundException {
         // Create the arrays, read the input file, compute totals, print averages,
-        // sort the total scores, and then print the three lowest scores.
+        // and then sort the total scores and print the three lowest.
         final int MAX_PLAYERS = 25;
         String fileName = "input.txt";
         PrintWriter output = new PrintWriter("output.txt");
@@ -462,14 +462,7 @@ public class Spring2023Final {
         int[] totalScores = totalPoints(output, twoPointBaskets, threePointBaskets, count);
 
         averages(output, twoPointBaskets, threePointBaskets, totalScores, count);
-        sort(totalScores, count);
-
-        output.println();
-        output.println("3 lowest scorers");
-
-        for (int i = 0; i < 3 && i < count; i++) {
-            output.println(totalScores[i]);
-        }
+        sort(output, totalScores, count);
 
         output.close();
     }
@@ -526,8 +519,9 @@ public class Spring2023Final {
                 averageTwoPointPoints, averageThreePointPoints, averageTotalPoints);
     }
 
-    public static void sort(int[] totalScores, int count) {
-        // Sort the total scores in ascending order using selection sort.
+    public static void sort(PrintWriter output, int[] totalScores, int count) {
+        // Sort the total scores in ascending order using selection sort,
+        // then print the three lowest scores, lowest first.
         for (int i = 0; i < count - 1; i++) {
             int minIndex = i;
 
@@ -540,6 +534,14 @@ public class Spring2023Final {
             int temp = totalScores[i];
             totalScores[i] = totalScores[minIndex];
             totalScores[minIndex] = temp;
+        }
+
+        // the array is sorted, so the lowest scores are at the front
+        output.println();
+        output.println("3 lowest scorers");
+
+        for (int i = 0; i < 3 && i < count; i++) {
+            output.println(totalScores[i]);
         }
     }
 }`,
@@ -555,7 +557,7 @@ import java.util.Scanner;
 public class Spring2023Final {
     public static void main(String[] args) throws FileNotFoundException {
         // Create the arrays, read the input file, compute totals, print averages,
-        // sort the total scores, and then print the three lowest scores.
+        // and then sort the total scores and print the three lowest.
         final int MAX_PLAYERS = 25;
         String fileName = "input.txt";
         PrintWriter output = new PrintWriter("output.txt");
@@ -567,14 +569,7 @@ public class Spring2023Final {
         int[] totalScores = totalPoints(output, twoPointBaskets, threePointBaskets, count);
 
         averages(output, twoPointBaskets, threePointBaskets, totalScores, count);
-        sort(totalScores, count);
-
-        output.println();
-        output.println("3 lowest scorers");
-
-        for (int i = 0; i < 3 && i < count; i++) {
-            output.println(totalScores[i]);
-        }
+        sort(output, totalScores, count);
 
         output.close();
     }
@@ -631,8 +626,9 @@ public class Spring2023Final {
                 averageTwoPointPoints, averageThreePointPoints, averageTotalPoints);
     }
 
-    public static void sort(int[] totalScores, int count) {
-        // Sort the total scores in ascending order using bubble sort.
+    public static void sort(PrintWriter output, int[] totalScores, int count) {
+        // Sort the total scores in ascending order using bubble sort,
+        // then print the three lowest scores, lowest first.
         for (int i = 0; i < count; i++) {
             for (int j = 0; j < count - i - 1; j++) {
                 // swap when the left score is bigger, so big scores move to the end
@@ -642,6 +638,14 @@ public class Spring2023Final {
                     totalScores[j] = temp;
                 }
             }
+        }
+
+        // the array is sorted, so the lowest scores are at the front
+        output.println();
+        output.println("3 lowest scorers");
+
+        for (int i = 0; i < 3 && i < count; i++) {
+            output.println(totalScores[i]);
         }
     }
 }`,
