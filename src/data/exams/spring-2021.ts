@@ -409,10 +409,10 @@ public class Spring2021Question6 {
         // creating the scanner.
         Scanner sc = new Scanner(System.in);
 
+        System.out.println("Enter some numbers between 1 and 100. Enter -1 to terminate the program: ");
+
         // read in a number.
         int number = sc.nextInt();
-
-        System.out.println("Enter some numbers between 1 and 100. Enter -1 to terminate the program: ");
 
         // continue until we arrive to a -1
         while (number != -1) {
