@@ -32,6 +32,7 @@ describe("binary addition", () => {
     expect(run("add", "101", "111").answer).toBe("1100");
     expect(run("add", "101", "110").answer).toBe("1011");
     expect(run("add", "101", "001").answer).toBe("110");
+    expect(run("add", "101", "100").answer).toBe("1001");
   });
 
   it("matches real addition for every pair up to 8 bits, with leading zeros too", () => {

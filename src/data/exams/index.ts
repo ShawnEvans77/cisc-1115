@@ -10,13 +10,15 @@ import { fall2018 }   from "./fall-2018";
 import { fall2020 }   from "./fall-2020";
 import { spring2021 } from "./spring-2021";
 import { spring2023 } from "./spring-2023";
+import { spring2024 } from "./spring-2024";
 
 export const exams: Exam[] = [
   fall2017,
   fall2018,
   fall2020,
   spring2021,
-  spring2023
+  spring2023,
+  spring2024
 ];
 
 export function findExamById(examId?: string): Exam | undefined {
