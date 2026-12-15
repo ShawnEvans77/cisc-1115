@@ -53,7 +53,7 @@ At the end, return the new array.`,
     {
       id: "2",
       title: "question 2",
-      topics: ["Loops", "Strings", "Tracing"],
+      topics: ["Guess the Output", "Loops", "Strings", "Tracing"],
       prompt: `Show the values printed at each of the **println** statements. Explain your work.
 [[code]]//                    1         2         3
 //          0123456789012345678901234567890123456789
@@ -98,6 +98,7 @@ j: -1[[/text]]`,
       id: "3",
       title: "question 3",
       topics: ["Arrays", "Binary Search"],
+      binarySearch: { nums: [9, 15, 23, 67, 78, 85, 111, 117, 135, 225, 829, 917, 1000], target: 900 },
       prompt: `Given the array of numbers below, show all the steps as you perform a binary search, looking for the key of **900**:
 [[code]]int[] nums = {9, 15, 23, 67, 78, 85, 111, 117, 135, 225, 829, 917, 1000};[[/code]]
 
@@ -297,7 +298,7 @@ Check in base 10: 5 + 4 = 9, and 9 is 1001 in binary.`,
     {
       id: "7",
       title: "question 7",
-      topics: ["Arrays", "Methods", "Pass by Value", "Tracing"],
+      topics: ["Arrays", "Guess the Output", "Methods", "Pass by Value", "Tracing"],
       prompt: `What is printed by each **println** statement? Explain your answer!
 [[code]]public class Main
 {

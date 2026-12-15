@@ -112,7 +112,7 @@ We can only say "no negatives" after checking *every* value. Delete the else and
     {
       id: "2a",
       title: "question 2a",
-      topics: ["Conditional Operator", "Methods", "Tracing"],
+      topics: ["Conditional Operator", "Guess the Output", "Methods", "Tracing"],
       prompt: `Given the following method:
 [[code]]int methodA(int x, int y) {
     if (x < y)
@@ -164,7 +164,7 @@ methodA(20, 30) | -1
     {
       id: "2b",
       title: "question 2b",
-      topics: ["Methods", "Strings", "Tracing"],
+      topics: ["Guess the Output", "Methods", "Strings", "Tracing"],
       prompt: `Given the following method:
 [[code]]String restOf(String s) {
     return s.substring(1);
@@ -361,6 +361,7 @@ System.out.println(count + " of the numbers were greater than 5");`,
       id: "4c",
       title: "question 4c",
       topics: ["Arrays", "Binary Search", "Linear Search"],
+      binarySearch: { nums: [3, 15, 25, 43, 50, 76, 88, 102, 110, 120], target: 43 },
       prompt: `Consider an array of 10 integers that contains the following values in increasing sequence:
 [[code]]int[] nums = {3, 15, 25, 43, 50, 76, 88, 102, 110, 120};[[/code]]
 

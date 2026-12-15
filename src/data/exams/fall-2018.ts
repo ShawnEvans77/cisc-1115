@@ -101,7 +101,7 @@ for (int i = 1; i <= a.length; i++)   // FIX: start at 1 so b[i-1] and a[a.lengt
     {
       id: "2a",
       title: "question 2a",
-      topics: ["Loops", "Tracing"],
+      topics: ["Guess the Output", "Loops", "Tracing"],
       prompt: `What is printed by the following code?
 [[code]]int x = 5;
 do {
@@ -125,7 +125,7 @@ now 11[[/text]]`,
     {
       id: "2b",
       title: "question 2b",
-      topics: ["Loops", "Tracing"],
+      topics: ["Guess the Output", "Loops", "Tracing"],
       prompt: `What is printed by the following code?
 [[code]]for (int i = 3; i > 1; i--) {
     System.out.println(i + " and " + (i * 10 - 1));
@@ -149,7 +149,7 @@ finished[[/text]]`,
     {
       id: "2c",
       title: "question 2c",
-      topics: ["Loops", "Tracing"],
+      topics: ["Guess the Output", "Loops", "Tracing"],
       prompt: `What is printed by the following code?
 [[code]]double z = 5.4321;
 int j = 4;
@@ -175,7 +175,7 @@ it is 6 at the end[[/text]]`,
     {
       id: "3",
       title: "question 3",
-      topics: ["Strings", "Tracing"],
+      topics: ["Guess the Output", "Strings", "Tracing"],
       prompt: `What is printed by the following sections of code?
 
 a.
@@ -292,7 +292,7 @@ Check in base 10: 5 + 6 = 11, and 11 is 1011 in binary.`,
     {
       id: "5",
       title: "question 5",
-      topics: ["Arrays", "Methods", "Pass by Value", "Tracing"],
+      topics: ["Arrays", "Guess the Output", "Methods", "Pass by Value", "Tracing"],
       prompt: `What is printed by the following code found in main of a Java program with the methods below?
 [[code]]int[] arr = {1,2,3,4,5};
 
@@ -395,6 +395,7 @@ double x1 = ( -b + Math.sqrt( Math.pow(b , 2) - 4 * a * c) ) / (2.0 * a);`,
       id: "6c",
       title: "question 6c",
       topics: ["Arrays", "Binary Search"],
+      binarySearch: { nums: [5, 77, 78, 89, 100, 117, 125, 235, 390, 1000], target: 1 },
       prompt: `Suppose I am doing a binary search on the following array for the number **1**:
 [[code]]int[] nums = {5, 77, 78, 89, 100, 117, 125, 235, 390, 1000};[[/code]]
 

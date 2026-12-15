@@ -382,6 +382,7 @@ double result = (Math.pow(x, 2) - (1.0 / (y + 3))) / ((1.0 / z) + Math.sqrt(x));
       id: "5c",
       title: "question 5c",
       topics: ["Arrays", "Binary Search"],
+      binarySearch: { nums: [12, 77, 87, 89, 100, 117, 125, 189, 235, 529, 1000], target: 18 },
       prompt: `Perform a binary search on the following array. You are searching for the number **18**.
 [[code]]int[] nums = {12, 77, 87, 89, 100, 117, 125, 189, 235, 529, 1000};[[/code]]
 

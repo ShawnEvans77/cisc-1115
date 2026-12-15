@@ -15,7 +15,15 @@ export interface Question {
   // solutionLabel names the main solution's tab and is required with alternatives.
   solutionLabel?: string;
   alternatives?:  CodeTab[];
+  // A binary search trace: the solution's [[table]] is drawn from a run of the
+  // search instead, with a switch between indices and the values stored there.
+  binarySearch?:  BinarySearchPreset;
 }
+
+export type BinarySearchPreset = {
+  nums:   number[];
+  target: number;
+};
 
 // One tab of a tabbed code block.
 export type CodeTab = {

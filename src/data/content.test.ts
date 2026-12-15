@@ -3,6 +3,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { binarySearchChart } from "../utils/binarySearchChart";
 import { parsePrompt, parseTable } from "../utils/parsePrompt";
 import { examPdfs } from "./examPdfs";
 import { exams } from "./exams";
@@ -104,6 +105,29 @@ describe("exams", () => {
           } else {
             expect(question.solutionLabel, `${where} has a solutionLabel but no alternatives`).toBeUndefined();
           }
+        }
+      });
+
+      it.runIf(exam.questions.some(question => question.binarySearch))("draws each binary search chart to match its written table", () => {
+        for (const question of exam.questions) {
+          const search = question.binarySearch;
+          if (!search) continue;
+          const where = `${exam.id}/${question.id}`;
+
+          expect(question.prompt, `${where} prompt does not show the searched array`).toContain(`{${search.nums.join(", ")}}`);
+          expect(question.prompt, `${where} prompt does not name the key`).toContain(`**${search.target}**`);
+
+          const tables = parsePrompt(question.solution).filter(segment => segment.type === "table");
+          expect(tables, `${where} needs exactly one [[table]] in its solution`).toHaveLength(1);
+          const [header, ...rows] = parseTable(tables[0].content);
+          const column = (name: string) => rows.map(row => row[header.indexOf(name)].replace(" (found)", ""));
+
+          const indices = binarySearchChart(search, "indices").rows;
+          const values = binarySearchChart(search, "values").rows;
+          expect(indices.map(row => row[0]), `${where} Low`).toEqual(column("Low"));
+          expect(indices.map(row => row[1]), `${where} Mid`).toEqual(column("Mid"));
+          expect(indices.map(row => row[2]), `${where} High`).toEqual(column("High"));
+          expect(values.map(row => row[1]), `${where} nums[mid]`).toEqual(column("nums[mid]"));
         }
       });
     });

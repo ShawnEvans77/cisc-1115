@@ -93,6 +93,7 @@ Java evaluates the + signs from left to right. s is a String, so "ava Progra" + 
       id: "3",
       title: "question 3",
       topics: ["Arrays", "Binary Search"],
+      binarySearch: { nums: [9, 15, 23, 67, 78, 85, 111, 117, 135, 225, 829, 1000], target: 11 },
       prompt: `Given the array of numbers below, show all the steps as you perform a binary search, looking for the key of **11**:
 [[code]]int[] nums = {9, 15, 23, 67, 78, 85, 111, 117, 135, 225, 829, 1000};[[/code]]
 
@@ -329,7 +330,7 @@ Check in base 10: 5 + 1 = 6, and 6 is 110 in binary.`,
     {
       id: "7",
       title: "question 7",
-      topics: ["Arrays", "Methods", "Pass by Value", "Tracing"],
+      topics: ["Arrays", "Guess the Output", "Methods", "Pass by Value", "Tracing"],
       prompt: `What does the following program print when executed?
 [[code]]public class Q7 {
     public static void main(String[] args) {
