@@ -54,9 +54,13 @@
     --syntax-number:      #6B8E6B;
     --syntax-punctuation: #8A7570;
 
-    /* Hero grid — token-swapped in dark mode */
-    --color-hero-grid:       rgba(92, 61, 46, 0.07);
-    --color-hero-grid-major: rgba(92, 61, 46, 0.11);
+    /* Home page: menu rows without a button of the same color, and the pancakes */
+    --color-row-neutral: #857B6F;
+    --color-row-brown:   #6B4630;
+    --pancake-crust:   #D08C3C;
+    --pancake-middle:  #FCE8C0;
+    --pancake-top:     #F0B45C;
+    --pitcher-glass:   #E6DDCF;
 
     /* Typography */
     --font-display: 'Playfair Display', Georgia, serif;
@@ -110,8 +114,12 @@
     --rgb-orange: 122, 162, 247;
     --rgb-ink:    192, 202, 245;
 
-    --color-hero-grid:       rgba(122, 162, 247, 0.06);
-    --color-hero-grid-major: rgba(122, 162, 247, 0.1);
+    --color-row-neutral: var(--color-cyan);
+    --color-row-brown:   #A9B1D6;
+    --pancake-crust:   #95622F;
+    --pancake-middle:  #D3B98E;
+    --pancake-top:     #C48F4B;
+    --pitcher-glass:   #3B4261;
 
     --syntax-text:        #C0CAF5;
     --syntax-keyword:     #BB9AF7;

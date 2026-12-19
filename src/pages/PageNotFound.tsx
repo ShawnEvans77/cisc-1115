@@ -5,7 +5,6 @@ function PageNotFound() {
 
   return (
     <div className="not-found-root">
-      <div className="hero-grid-bg" />
 
       <div className="not-found-inner">
         <p className="not-found-code">404</p>

@@ -1,27 +1,28 @@
 import { Link } from "react-router-dom";
+import { BreakfastCounter } from "../components/home/BreakfastCounter";
+import { Butter } from "../components/home/Butter";
+import { PancakeStack } from "../components/home/PancakeStack";
+import { SyrupSpill } from "../components/home/SyrupSpill";
 import { useScrollReveal, type Reveal } from "../hooks/useScrollReveal";
 import { cx } from "../utils/ui";
 
 type Section = {
   label: string;
   path: string;
+  // the color of the menu row, and of the hero button if the section has one
+  variant: "syrup" | "green" | "orange" | "neutral" | "brown";
   description: string;
 };
 
 const sections: Section[] = [
-  { label: "exams",     path: "/exams",     description: "raw exams from previous semesters" },
-  { label: "questions", path: "/questions", description: "past exam questions" },
-  { label: "solutions", path: "/solutions", description: "past exam questions with fully commented, step-by-step solutions" },
-  { label: "notes",     path: "/notes",     description: "examples of important algorithms" },
-  { label: "contact",   path: "/contact",   description: "who built this site, how to reach me, and how to contribute" },
+  { label: "exams",     path: "/exams",     variant: "syrup",   description: "raw exams from previous semesters" },
+  { label: "questions", path: "/questions", variant: "green",   description: "past exam questions" },
+  { label: "solutions", path: "/solutions", variant: "orange",  description: "past exam questions with fully commented, step-by-step solutions" },
+  { label: "notes",     path: "/notes",     variant: "neutral", description: "examples of important algorithms" },
+  { label: "contact",   path: "/contact",   variant: "brown",   description: "who built this site, how to reach me, and how to contribute" },
 ];
 
-const ctaButtons = [
-  { label: "exams",     path: "/exams",     variant: "syrup"   },
-  { label: "questions", path: "/questions", variant: "green"   },
-  { label: "solutions", path: "/solutions", variant: "orange"  },
-  { label: "notes",     path: "/notes",     variant: "neutral" },
-];
+const ctaButtons = sections.filter(section => section.path !== "/contact");
 
 // One per stagger step; elements that scroll into view together come in one after another.
 const REVEAL_STEP_CLASSES = [
@@ -61,9 +62,9 @@ type SectionRowProps = Section & {
   revealRef: (element: Element | null) => void;
 };
 
-function SectionRow({ label, description, path, reveal, revealRef }: SectionRowProps) {
+function SectionRow({ label, description, path, variant, reveal, revealRef }: SectionRowProps) {
   return (
-    <Link ref={revealRef} to={path} className={cx("home-card-link", revealClasses(reveal))}>
+    <Link ref={revealRef} to={path} className={cx("home-card-link", `home-card-link--${variant}`, revealClasses(reveal))}>
       <div className="home-card-grid">
         <div className="home-card-text">
           <h2 className="home-card-label">{label}</h2>
@@ -76,42 +77,37 @@ function SectionRow({ label, description, path, reveal, revealRef }: SectionRowP
 }
 
 function Home() {
-  // the divider first, then one per section row
-  const { reveals, register } = useScrollReveal(sections.length + 1);
+  const { reveals, register } = useScrollReveal(sections.length);
 
   return (
     <div className="home-root">
 
       <section className="hero-section">
-        <div className="hero-grid-bg" />
-        <div className="hero-line hero-line--top" />
-        <div className="hero-line hero-line--bottom" />
+        <PancakeStack size="tall" />
+        <PancakeStack size="short" className="pancake-stack--right" />
+        <BreakfastCounter />
 
         <div className="hero-content">
-          <h1 className="hero-title">
+          <h1 className="hero-title" aria-label="cisc 1115">
             <span className="hero-title-line">
-              <span className="hero-title-text">cisc</span>
+              c<span className="hero-title-i">ı<Butter className="hero-butter" /></span>sc
             </span>
-            <span className="hero-title-line">
-              <span className="hero-title-text hero-title-accent">1115</span>
-            </span>
+            <span className="hero-title-line hero-title-accent">1115</span>
           </h1>
 
           <div className="cta-group">
-            {ctaButtons.map((btn) => (
-              <CtaButton key={btn.path} {...btn} />
+            {ctaButtons.map(({ label, path, variant }) => (
+              <CtaButton key={path} label={label} path={path} variant={variant} />
             ))}
           </div>
         </div>
-      </section>
 
-      <div className="home-divider-wrap">
-        <hr ref={register(0)} className={cx("home-divider", revealClasses(reveals[0]))} />
-      </div>
+        <SyrupSpill />
+      </section>
 
       <section className="home-sections-wrap">
         {sections.map((s, i) => (
-          <SectionRow key={s.path} {...s} reveal={reveals[i + 1]} revealRef={register(i + 1)} />
+          <SectionRow key={s.path} {...s} reveal={reveals[i]} revealRef={register(i)} />
         ))}
       </section>
 

@@ -92,7 +92,6 @@
     border-color: var(--color-copy-success);
   }
 
-  [data-theme="dark"] .home-card-link:hover,
   [data-theme="dark"] .semester-card:hover { background-color: rgba(var(--rgb-orange), 0.04) !important; }
 
   [data-theme="dark"] .footer-logo     { color: var(--color-ink); }
