@@ -174,7 +174,7 @@
   .pancake-stack        { left: 8vw; width: 8rem; }
   .pancake-stack--right { left: auto; right: 8vw; }
   .breakfast-counter    { display: none; }
-  .home-sections-wrap   { padding-top: 9rem; }
+  .home-sections-wrap   { padding-top: 4rem; }
 
   .home-card-link  { padding: 2rem 1rem; margin-left: -2.5rem; margin-right: -2.5rem; }
   .home-card-grid  { gap: 1rem; }

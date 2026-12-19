@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { BreakfastCounter } from "../components/home/BreakfastCounter";
 import { Butter } from "../components/home/Butter";
 import { PancakeStack } from "../components/home/PancakeStack";
-import { SyrupSpill } from "../components/home/SyrupSpill";
 import { useScrollReveal, type Reveal } from "../hooks/useScrollReveal";
 import { cx } from "../utils/ui";
 
@@ -101,8 +100,6 @@ function Home() {
             ))}
           </div>
         </div>
-
-        <SyrupSpill />
       </section>
 
       <section className="home-sections-wrap">

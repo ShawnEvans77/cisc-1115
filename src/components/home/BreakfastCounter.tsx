@@ -61,7 +61,7 @@ export function BreakfastCounter() {
 
       <g className="counter-item counter-item--second">
         <g transform="translate(266 146)"><Strawberry /></g>
-        <g transform="translate(309 151) rotate(-104)"><Strawberry /></g>
+        <g transform="translate(309 148) rotate(-104)"><Strawberry /></g>
       </g>
 
       <g className="counter-item counter-item--second">

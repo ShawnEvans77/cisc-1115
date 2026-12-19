@@ -3,11 +3,8 @@
   /* ── Home: pancakes, syrup, and butter (components/home) ── */
 
   .syrup-pool,
-  .syrup-line,
-  .pitcher-syrup,
-  .spill-drop     { fill: var(--color-orange); }
+  .pitcher-syrup  { fill: var(--color-orange); }
   .syrup-run,
-  .spill-run,
   .pour-stream    { fill: none; stroke: var(--color-orange); stroke-linecap: round; stroke-dasharray: 1 2; }
   .pour-stream    { stroke-width: 13; }
 
@@ -40,19 +37,9 @@
   .counter-shine      { fill: none; stroke: #FFFFFF; stroke-width: 4; stroke-linecap: round; opacity: 0.3; }
   .counter-steam      { fill: none; stroke: var(--pitcher-glass); stroke-width: 4; stroke-linecap: round; }
 
-  .syrup-spill {
-    position: absolute;
-    left: 0;
-    top: 100%;
-    width: 100%;
-    height: 100px;
-    pointer-events: none;
-  }
-  .spill-drop { opacity: 0; }
-
 
   /* The stacks settle, the pitchers tip, and the syrup runs once. After that only a slow
-     rock of the pitcher, a slight creep in the drips, and one falling drop keep moving. */
+     rock of the pitcher and the steam keep moving. */
 
   @media (prefers-reduced-motion: no-preference) {
     .pancake                { animation: pancake-settle 0.7s var(--ease-out-expo) 0.3s both; }
@@ -87,9 +74,6 @@
     .counter-steam        { animation: steam-drift 4s ease-in-out infinite alternate; }
     .counter-steam--late  { animation-delay: -2s; }
 
-    .spill-run { animation: syrup-flow 2.6s cubic-bezier(0.3, 0.1, 0.2, 1) 0.8s both, spill-creep 8s ease-in-out 3.6s infinite alternate; }
-    .spill-run:nth-of-type(even) { animation-delay: 1.2s, 5s; }
-    .spill-drop { animation: drop-fall 9s 5s infinite; }
   }
 
   @keyframes pancake-settle { from { opacity: 0; transform: translateY(-36px); } }
@@ -100,12 +84,4 @@
   @keyframes syrup-flow     { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
   @keyframes pool-spread  { from { transform: scale(0); } }
   @keyframes steam-drift    { from { opacity: 0.4; transform: translateY(3px); } to { transform: translateY(-3px); } }
-  @keyframes spill-creep    { to { stroke-dashoffset: 0.3; } }
-
-  @keyframes drop-fall {
-    0%   { opacity: 1; transform: none; }
-    8%   { opacity: 1; transform: translateY(3px); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
-    14%,
-    100% { opacity: 0; transform: translateY(36px); }
-  }
 }

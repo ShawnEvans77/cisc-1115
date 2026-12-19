@@ -15,12 +15,13 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    border-bottom: 12px solid var(--color-orange);
   }
 
-  /* the stacks stand on the syrup that borders the menu below */
+  /* the stacks stand on the line of syrup that borders the menu below */
   .pancake-stack {
     position: absolute;
-    bottom: -2px;
+    bottom: 0;
     left: 5vw;
     width: min(15.5vw, 17rem);
     overflow: visible;
@@ -33,7 +34,7 @@
   /* fills the room between the stacks */
   .breakfast-counter {
     position: absolute;
-    bottom: -1px;
+    bottom: 0;
     left: 50%;
     width: min(100% - 2 * (5vw + min(15.5vw, 17rem)), 60rem);
     transform: translateX(-50%);
@@ -155,7 +156,7 @@
   .home-sections-wrap {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 11rem 2.5rem 8rem;
+    padding: 6rem 2.5rem 8rem;
     position: relative;
     z-index: 1;
   }

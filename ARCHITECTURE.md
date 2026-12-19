@@ -203,7 +203,7 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | `base.css` | Theme transition and circle reveal, scrollbars, selection, focus ring |
 | `navigation.css` | Navbar, footer, theme toggle |
 | `home.css` | Home page hero layout and the menu rows under it, and their motion (rows come in as they scroll into view through `useScrollReveal`). Each section has one `variant` in `Home.tsx`, which colors its button and its menu row on hover |
-| `breakfast.css` | The drawings in `components/home`: pancake stacks, syrup pitchers, butter, the small items between the stacks (hidden on small screens), and the syrup that borders the menu, with their motion under `prefers-reduced-motion: no-preference`. The syrup outlines come from `utils/syrup.ts` |
+| `breakfast.css` | The drawings in `components/home`: pancake stacks, syrup pitchers, butter, the small items between the stacks (hidden on small screens), and syrup, with their motion under `prefers-reduced-motion: no-preference`. The syrup outlines come from `utils/syrup.ts` |
 | `layout.css` | Page frame, header, breadcrumb, search input, progress filter |
 | `cards.css` | Semester, question, note, result, and contact cards; search highlight |
 | `details.css` | Detail pages, content blocks, code, math, buttons, 404 |
