@@ -12,7 +12,7 @@ I built this platform because I noticed a gap between what students know and wha
 
 ### Exams
 
-The original exam PDFs from fall 2017, fall 2018, fall 2020, spring 2021, and spring 2023. Click any exam to open the PDF.
+The original exam PDFs from fall 2017, fall 2018, fall 2020, spring 2021, spring 2023, and spring 2024. Click any exam to open the PDF.
 
 ![Exams page](docs/screenshots/exams.png)
 
