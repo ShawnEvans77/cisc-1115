@@ -7,7 +7,7 @@
     width: 100%;
     display: flex;
     align-items: stretch;
-    height: 58px;
+    height: var(--navbar-height);
     position: relative;
     z-index: 10;
   }

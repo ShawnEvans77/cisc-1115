@@ -74,6 +74,9 @@
     --font-ui:      'Alegreya', Georgia, serif;
     --font-ui-adjust: 0.64;
 
+    /* Layout */
+    --navbar-height: 58px;
+
     /* Motion */
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     /* overshoots a little before it settles, for small marks that pop in */
