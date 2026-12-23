@@ -1,9 +1,8 @@
 /* src/styles/components.css
-   Layer order + imports for the app stylesheet.
+   Imports for the app stylesheet. The layer order is set in src/index.css.
    Breakpoint: 850px - update mobile.css and this comment together. */
 
-@layer tokens, base, components, dark;
-
+@import "./fonts.css";
 @import "./tokens.css";
 @import "./base.css";
 @import "./navigation.css";

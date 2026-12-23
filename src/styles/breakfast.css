@@ -74,6 +74,11 @@
     .counter-steam        { animation: steam-drift 4s ease-in-out infinite alternate; }
     .counter-steam--late  { animation-delay: -2s; }
 
+    /* these never end, so they rest while the hero is out of view (Home.tsx) */
+    .hero-section--offscreen .pitcher,
+    .hero-section--offscreen .pitcher-syrup,
+    .hero-section--offscreen .counter-steam { animation-play-state: paused; }
+
   }
 
   @keyframes pancake-settle { from { opacity: 0; transform: translateY(-36px); } }

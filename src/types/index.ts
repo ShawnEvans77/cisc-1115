@@ -54,13 +54,13 @@ export type ConverterPreset = {
   from:  NumberBase;
   to:    NumberBase;
   value: string;
-  // shown above the note's sections instead of below them
-  above?: boolean;
 };
+
+export type ArithmeticOp = "add" | "subtract";
 
 // Starting state of the step-by-step binary calculator on a note page.
 export type ArithmeticPreset = {
-  op:     "add" | "subtract";
+  op:     ArithmeticOp;
   top:    string;
   bottom: string;
 };
@@ -104,15 +104,12 @@ export type NoteEntry = {
   title:       string;
   tags:        string[];
   sections:    NoteSection[];
+  // the note tools, all shown above the note's sections
   visualizer?: AlgorithmId;
   converter?:  ConverterPreset;
-  // shown above the note's sections
   arithmetic?: ArithmeticPreset;
-  // shown above the note's sections
   plates?:     PlatesPreset;
-  // shown above the note's sections
   stringExplorer?: StringExplorerPreset;
-  // shown above the note's sections
   printf?:     PrintfPreset;
   // id of a NoteGroup in the same topic; the entry is listed behind that group's card
   group?:      string;

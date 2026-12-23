@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import { useStepper } from "../../hooks/useStepper";
-import type { ArithmeticPreset } from "../../types";
-import { runArithmetic, type ArithmeticOp, type ArithmeticStep } from "../../utils/binaryArithmetic";
+import type { ArithmeticOp, ArithmeticPreset } from "../../types";
+import { runArithmetic, type ArithmeticStep } from "../../utils/binaryArithmetic";
+import { randomInt } from "../../utils/randomInt";
 import { cx } from "../../utils/ui";
 import { ContentBlock } from "../ui/ContentBlock";
+import { SegmentedControl } from "../ui/SegmentedControl";
 import { StepControls, StepCounter } from "./StepControls";
-
-type BinaryArithmeticProps = ArithmeticPreset;
 
 type SheetProps = {
   op: ArithmeticOp;
@@ -15,9 +15,9 @@ type SheetProps = {
   done: boolean;
 };
 
-const OPERATIONS: { op: ArithmeticOp; label: string }[] = [
-  { op: "add", label: "Add +" },
-  { op: "subtract", label: "Subtract −" },
+const OPERATIONS: { value: ArithmeticOp; label: string }[] = [
+  { value: "add", label: "Add +" },
+  { value: "subtract", label: "Subtract −" },
 ];
 
 const SYMBOLS: Record<ArithmeticOp, string> = { add: "+", subtract: "−" };
@@ -26,10 +26,6 @@ const PLAY_DELAY = 1400;
 
 // Random inputs stay small enough to read: up to six binary digits.
 const RANDOM_MAX = 63;
-
-function randomInt(min: number, max: number): number {
-  return min + Math.floor(Math.random() * (max - min + 1));
-}
 
 // The four rows of the problem as it would be written on paper, one table column
 // per binary place, with the column being worked on lit up.
@@ -76,7 +72,7 @@ function Sheet({ op, step, previous, done }: SheetProps) {
   );
 }
 
-export function BinaryArithmetic({ op: initialOp, top: initialTop, bottom: initialBottom }: BinaryArithmeticProps) {
+export function BinaryArithmetic({ op: initialOp, top: initialTop, bottom: initialBottom }: ArithmeticPreset) {
   const [op, setOp] = useState(initialOp);
   const [topText, setTopText] = useState(initialTop);
   const [bottomText, setBottomText] = useState(initialBottom);
@@ -106,23 +102,11 @@ export function BinaryArithmetic({ op: initialOp, top: initialTop, bottom: initi
       label="Binary calculator"
       headerSlot={steps.length > 0 && <StepCounter stepper={stepper} />}
     >
-      <div className="arith tool-keys" tabIndex={0} onKeyDown={stepper.handleKeyDown} aria-label="Binary calculator. Use the arrow keys to step and space to play.">
+      <div className="arith tool-keys" role="group" tabIndex={0} onKeyDown={stepper.handleKeyDown} aria-label="Binary calculator. Use the arrow keys to step and space to play.">
         <div className="arith-inputs">
           <div className="tool-field">
             <span className="tool-field-label">operation</span>
-            <div className="tool-segmented arith-ops" role="group" aria-label="Operation">
-              {OPERATIONS.map(option => (
-                <button
-                  key={option.op}
-                  type="button"
-                  className={cx("tool-segmented-btn", option.op === op && "tool-segmented-btn--active")}
-                  aria-pressed={option.op === op}
-                  onClick={() => setOp(option.op)}
-                >
-                  {option.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl className="arith-ops" label="Operation" options={OPERATIONS} value={op} onChange={setOp} />
           </div>
           <label className="tool-field arith-field">
             <span className="tool-field-label">top number</span>
@@ -175,7 +159,7 @@ export function BinaryArithmetic({ op: initialOp, top: initialTop, bottom: initi
               </p>
             )}
 
-            <StepControls stepper={stepper} className="arith-transport" playable endLabel="Show answer" />
+            <StepControls stepper={stepper} className="arith-transport" endLabel="Show answer" />
           </>
         )}
       </div>

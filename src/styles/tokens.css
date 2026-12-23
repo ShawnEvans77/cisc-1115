@@ -148,8 +148,6 @@
     --syntax-punctuation: #89DDFF;
 
     /* Dark-only surfaces */
-    --color-navbar-dark:        #16161E;
-    --color-content-deep:       #1F2335;
-    --color-navbar-mobile-dark: #16161E;
+    --color-navbar-dark: #16161E;
   }
 }

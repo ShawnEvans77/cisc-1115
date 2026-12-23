@@ -1,9 +1,11 @@
 // Guards the hand-written content in src/data. Run after adding or editing an
 // exam, a question, a note, or an exam PDF.
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import { binarySearchChart } from "../utils/binarySearchChart";
+import { hasJavaComments } from "../utils/javaComments";
 import { parsePrompt, parseTable } from "../utils/parsePrompt";
 import { examPdfs } from "./examPdfs";
 import { exams, findExamQuestion } from "./exams";
@@ -25,6 +27,15 @@ function expectValidIds(ids: string[], what: string) {
 
 function count(text: string, token: string): number {
   return text.split(token).length - 1;
+}
+
+function expectPublicFile(path: string) {
+  expect(existsSync(join(process.cwd(), "public", path)), `missing public${path}`).toBe(true);
+}
+
+// highlightJava reads one line at a time, so it cannot color a block comment.
+function expectNoBlockComments(code: string, where: string) {
+  expect(code, `${where} has a /* */ comment; use // instead`).not.toContain("/*");
 }
 
 function expectBalancedBlocks(text: string, where: string) {
@@ -56,6 +67,8 @@ function expectValidMarkup(text: string, where: string) {
       for (const cell of [...header, ...rows.flat()]) expectPairedInlineMarkup(cell, where);
     }
 
+    if (segment.type === "code") expectNoBlockComments(segment.content, where);
+
     if (segment.type === "text") {
       for (const line of segment.content.split("\n")) expectPairedInlineMarkup(line, where);
     }
@@ -86,10 +99,19 @@ describe("exams", () => {
           expectValidMarkup(question.prompt, `${where} prompt`);
           expectValidMarkup(question.explanation, `${where} explanation`);
 
+          if (question.mathLatex) {
+            const latex = question.mathLatex;
+            expect(() => katex.renderToString(latex, { throwOnError: true }), `${where} mathLatex`).not.toThrow();
+          }
+
           if (question.solutionType === "text") {
             expectValidMarkup(question.solution, `${where} solution`);
           } else {
             expect(question.solution, `${where} is a Java solution but contains [[ markup`).not.toContain("[[");
+            for (const code of [question.solution, ...(question.alternatives ?? []).map(tab => tab.code)]) {
+              expect(hasJavaComments(code), `${where} has a Java solution without comments`).toBe(true);
+              expectNoBlockComments(code, where);
+            }
           }
 
           if (question.alternatives) {
@@ -139,14 +161,22 @@ describe("exam PDFs", () => {
   it("has unique ids and points at files that exist in public/", () => {
     expectValidIds(examPdfs.map(pdf => pdf.id), "exam pdf id");
 
-    for (const pdf of examPdfs) {
-      expect(existsSync(join(process.cwd(), "public", pdf.pdf)), `missing file for ${pdf.pdf}`).toBe(true);
+    for (const pdf of examPdfs) expectPublicFile(pdf.pdf);
+  });
+
+  it("has a picture of each first page for the home page", () => {
+    for (const pdf of examPdfs) expectPublicFile(`/exams/pages/${pdf.id}.webp`);
+  });
+
+  it("uses the same id, label, and year as the matching exam", () => {
+    for (const { id, label, year } of exams) {
+      expect(examPdfs.find(pdf => pdf.id === id), `PDF entry for exam ${id}`).toMatchObject({ label, year });
     }
   });
 
-  it("uses the same id as the matching exam", () => {
-    const pdfIds = new Set(examPdfs.map(pdf => pdf.id));
-    for (const exam of exams) expect(pdfIds, `no PDF entry for exam ${exam.id}`).toContain(exam.id);
+  it("is listed in the README", () => {
+    const readme = readFileSync("README.md", "utf8");
+    for (const pdf of examPdfs) expect(readme, `${pdf.label} is not in the README`).toContain(pdf.label);
   });
 });
 
@@ -170,6 +200,10 @@ describe("notes", () => {
         for (const section of entry.sections) {
           expect(section.content.trim(), `${where} "${section.label}" is empty`).not.toBe("");
           if (section.type === "text") expectValidMarkup(section.content, `${where} "${section.label}"`);
+          else expectNoBlockComments(section.content, `${where} "${section.label}"`);
+        }
+        if (entry.visualizer) {
+          expect(entry.sections.some(section => section.type === "code"), `${where} has a visualizer but no code section to show in it`).toBe(true);
         }
       }
     });
@@ -204,6 +238,7 @@ describe("home page explainer", () => {
   });
 
   it("shows the sample question's real code, answer, and trace", () => {
+    expectPublicFile(sampleQuestion.image.src);
     const question = findExamQuestion(sampleQuestion.examId, sampleQuestion.questionId)?.question;
     expect(question?.prompt).toContain(sampleQuestion.code);
     expect(question?.solution).toBe(`[[text]]${sampleQuestion.printed}[[/text]]`);

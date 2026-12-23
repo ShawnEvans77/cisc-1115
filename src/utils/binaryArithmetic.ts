@@ -2,7 +2,7 @@
 // time from the right, and records every column as a step. Addition carries;
 // subtraction borrows from the nearest 1 to the left.
 
-export type ArithmeticOp = "add" | "subtract";
+import type { ArithmeticOp } from "../types";
 
 export const MAX_BITS = 16;
 

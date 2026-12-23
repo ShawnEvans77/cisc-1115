@@ -91,6 +91,7 @@ export function PrintfPlayground({ format: initialFormat, args: initialArgs }: P
               key={example.label}
               type="button"
               className={cx("tool-chip", example.format === format && example.args === args && "tool-chip--active")}
+              aria-pressed={example.format === format && example.args === args}
               onClick={() => {
                 setFormat(example.format);
                 setArgs(example.args);

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { numberSystems } from "../data/notes/numberSystems";
-import { MAX_BITS, parseBinaryInput, runArithmetic, type ArithmeticOp, type ArithmeticRun } from "./binaryArithmetic";
+import type { ArithmeticOp } from "../types";
+import { MAX_BITS, parseBinaryInput, runArithmetic, type ArithmeticRun } from "./binaryArithmetic";
 import { parsePrompt, parseTable } from "./parsePrompt";
 
 function run(op: ArithmeticOp, top: string, bottom: string): ArithmeticRun {

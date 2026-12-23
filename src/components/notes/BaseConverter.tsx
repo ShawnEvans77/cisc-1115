@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
 import type { ConverterPreset, NumberBase } from "../../types";
 import { BASE_NAMES, convertNumber, NUMBER_BASES, toBase } from "../../utils/baseConversion";
+import { randomInt } from "../../utils/randomInt";
+import { pluralize } from "../../utils/search";
 import { cx } from "../../utils/ui";
 import { ContentBlock } from "../ui/ContentBlock";
 import { PromptBody } from "../ui/PromptBody";
-
-type BaseConverterProps = Omit<ConverterPreset, "above">;
+import { SegmentedControl } from "../ui/SegmentedControl";
 
 type BasePickerProps = {
   label: string;
@@ -14,6 +15,8 @@ type BasePickerProps = {
 };
 
 const SHORT_NAMES: Record<NumberBase, string> = { 2: "Binary", 10: "Decimal", 16: "Hex" };
+
+const BASE_OPTIONS = NUMBER_BASES.map(base => ({ value: base, label: SHORT_NAMES[base] }));
 
 const PLACEHOLDERS: Record<NumberBase, string> = { 2: "e.g. 101101", 10: "e.g. 45", 16: "e.g. 2F" };
 
@@ -24,24 +27,12 @@ function BasePicker({ label, value, onChange }: BasePickerProps) {
   return (
     <div className="tool-field">
       <span className="tool-field-label">{label}</span>
-      <div className="tool-segmented conv-bases" role="group" aria-label={`Convert ${label}`}>
-        {NUMBER_BASES.map(base => (
-          <button
-            key={base}
-            type="button"
-            className={cx("tool-segmented-btn", base === value && "tool-segmented-btn--active")}
-            aria-pressed={base === value}
-            onClick={() => onChange(base)}
-          >
-            {SHORT_NAMES[base]}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl className="conv-bases" label={`Convert ${label}`} options={BASE_OPTIONS} value={value} onChange={onChange} />
     </div>
   );
 }
 
-export function BaseConverter({ from: initialFrom, to: initialTo, value: initialValue }: BaseConverterProps) {
+export function BaseConverter({ from: initialFrom, to: initialTo, value: initialValue }: ConverterPreset) {
   const [text, setText] = useState(initialValue);
   const [from, setFrom] = useState(initialFrom);
   const [to, setTo] = useState(initialTo);
@@ -68,7 +59,7 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
   }
 
   function loadRandom() {
-    setText(toBase(1 + Math.floor(Math.random() * RANDOM_MAX), from));
+    setText(toBase(randomInt(1, RANDOM_MAX), from));
   }
 
   return (
@@ -105,7 +96,7 @@ export function BaseConverter({ from: initialFrom, to: initialTo, value: initial
               <strong className="tool-answer-side">{conversion.result}<small>{BASE_NAMES[to]}</small></strong>
             </p>
 
-            <p className="conv-work-label">How to get there: {steps.length === 1 ? "1 step" : `${steps.length} steps`}</p>
+            <p className="conv-work-label">How to get there: {pluralize(steps.length, "step")}</p>
             <ol className="conv-steps">
               {steps.map((step, i) => (
                 <li key={i} className="conv-step">

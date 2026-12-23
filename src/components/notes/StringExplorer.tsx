@@ -95,7 +95,7 @@ function CharacterRow({ label, text, marks, pointers = [], showIndexes = true }:
           const mark = marks[i];
           return (
             <td key={i} className={cx("str-cell", ch === undefined && "str-cell--end", mark && MARK_CLASS[mark])}>
-              {ch === " " ? <span className="str-space" aria-label="space">␣</span> : ch}
+              {ch === " " ? <span className="str-space" role="img" aria-label="space">␣</span> : ch}
             </td>
           );
         })}

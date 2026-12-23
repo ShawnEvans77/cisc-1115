@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { exams } from "../../data/exams";
 import { useExamSearch } from "../../hooks/useExamSearch";
-import { matchesFinishedFilter, useFinishedQuestions, type FinishedFilter } from "../../hooks/useFinishedQuestions";
+import { useFinishedQuestions } from "../../hooks/useFinishedQuestions";
 import type { ExamSection } from "../../types";
-import { createAllQuestionSearchResults } from "../../utils/examSearch";
+import { createAllQuestionSearchResults, filterResultsByProgress } from "../../utils/examSearch";
+import { emptyListMessage, type FinishedFilter } from "../../utils/progressFilter";
 import { hasQuery, pluralize, resultCountLabel } from "../../utils/search";
 import { cx } from "../../utils/ui";
 import { IndexedCardList } from "../ui/IndexedCardList";
@@ -30,11 +31,7 @@ export function ExamIndexPage({ section, itemLabel, placeholder }: ExamIndexPage
   const searching = hasQuery(query);
   const showingResults = searching || progressFilter !== "all";
   const results = searching ? searchResults : allQuestionSearchResults;
-  const filteredResults = results.filter(result => (
-    result.type === "semester"
-      ? progressFilter === "all"
-      : matchesFinishedFilter(isFinished(result.examId, result.questionId), progressFilter)
-  ));
+  const filteredResults = filterResultsByProgress(results, allQuestionSearchResults, progressFilter, isFinished);
 
   return (
     <div className="page-root">
@@ -56,6 +53,7 @@ export function ExamIndexPage({ section, itemLabel, placeholder }: ExamIndexPage
             section={section}
             itemLabel={itemLabel}
             isFinished={isFinished}
+            emptyMessage={emptyListMessage(progressFilter, query)}
           />
         ) : (
           <IndexedCardList items={exams.map(exam => ({

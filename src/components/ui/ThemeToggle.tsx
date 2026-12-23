@@ -1,13 +1,16 @@
 import type { MouseEvent } from "react";
-import { useTheme } from "../../hooks/useTheme";
+import type { Theme, ThemeOrigin } from "../../hooks/useTheme";
 
-export function ThemeToggle() {
-  const { theme, toggle } = useTheme();
+type ThemeToggleProps = {
+  theme: Theme;
+  onToggle: (origin: ThemeOrigin) => void;
+};
 
+export function ThemeToggle({ theme, onToggle }: ThemeToggleProps) {
   // the new theme spreads out from the middle of the button
   function handleClick(event: MouseEvent<HTMLButtonElement>) {
     const box = event.currentTarget.getBoundingClientRect();
-    toggle({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
+    onToggle({ x: box.left + box.width / 2, y: box.top + box.height / 2 });
   }
 
   return (

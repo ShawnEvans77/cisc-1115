@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { printf as printfNotes } from "../data/notes/printf";
-import { javaDoubleToString, parseArgs, printfOutput, runPrintf } from "./javaPrintf";
+import { javaDoubleToString, parseArgs, printedText, runPrintf } from "./javaPrintf";
 import { parsePrompt, parseTable } from "./parsePrompt";
 
 function shown(format: string, args: string): string {
   const result = runPrintf(format, args);
-  if (result.kind === "output") return `OUT ${printfOutput(result).replace(/\n/g, "\\n")}`;
+  if (result.kind === "output") return `OUT ${printedText(result.segments).replace(/\n/g, "\\n")}`;
   if (result.kind === "exception") return `EXC ${result.exception}: ${result.message}`;
   return `${result.kind.toUpperCase()} ${result.message}`;
 }
@@ -206,7 +206,7 @@ describe("printf guide", () => {
     for (const [format, value, expected] of rows) {
       const result = runPrintf(format, value);
       if (result.kind !== "output") throw new Error(`${format} with ${value}: ${result.kind}`);
-      expect(printfOutput(result).replace(/ /g, "·"), `${format} with ${value}`).toBe(expected);
+      expect(printedText(result.segments).replace(/ /g, "·"), `${format} with ${value}`).toBe(expected);
     }
   });
 });

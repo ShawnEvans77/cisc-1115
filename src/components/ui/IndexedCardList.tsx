@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 
 // A card links either inside the app (`to`) or to an external file (`href`).
-export type IndexedCardItem = {
+type IndexedCardItem = {
   id: string;
   label: string;
   sublabel: string;
@@ -18,7 +18,7 @@ function IndexedCard({ item }: { item: IndexedCardItem }) {
       <div className="semester-card-text">
         <h2 className="semester-card-label">
           {item.label}
-          {item.complete && <span className="semester-card-check" aria-label="all questions finished">✓</span>}
+          {item.complete && <span className="semester-card-check" role="img" aria-label="all questions finished">✓</span>}
         </h2>
         <span className="semester-card-sublabel">{item.sublabel}</span>
       </div>

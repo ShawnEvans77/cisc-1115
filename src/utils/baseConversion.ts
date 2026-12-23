@@ -1,4 +1,5 @@
 import type { NumberBase } from "../types";
+import { pluralize } from "./search";
 
 // Converts whole numbers between binary, decimal, and hexadecimal and records the
 // work as steps. Each step body is content markup for PromptBody: place value
@@ -25,7 +26,7 @@ const DIGIT_RULES: Record<NumberBase, string> = {
   16: "Hexadecimal only uses the digits 0 to 9 and the letters A to F",
 };
 
-export type ConversionStep = {
+type ConversionStep = {
   title: string;
   body: string;
 };
@@ -63,10 +64,6 @@ export function toBase(value: number, base: NumberBase): string {
 // [[table]] renders as an empty line, which spreads out the compact step cards.
 function table(rows: (string | number)[][]): string {
   return `[[table]]\n${rows.map(row => row.join(" | ")).join("\n")}\n[[/table]]`;
-}
-
-function plural(count: number, word: string): string {
-  return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
 function listWords(items: string[]): string {
@@ -262,8 +259,8 @@ function binaryToHexSteps(binary: string, hex: string): ConversionStep[] {
   const values = groups.map(group => parseInt(group, 2));
 
   const split = padding === 0
-    ? `${binary} has ${plural(binary.length, "digit")}, which already splits evenly: **${groups.join(" ")}**.`
-    : `${binary} has ${plural(binary.length, "digit")}, so add ${plural(padding, "zero")} on the left to fill the first group: **${groups.join(" ")}**.`;
+    ? `${binary} has ${pluralize(binary.length, "digit")}, which already splits evenly: **${groups.join(" ")}**.`
+    : `${binary} has ${pluralize(binary.length, "digit")}, so add ${pluralize(padding, "zero")} on the left to fill the first group: **${groups.join(" ")}**.`;
 
   return [
     {

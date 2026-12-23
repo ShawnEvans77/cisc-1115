@@ -73,6 +73,15 @@ describe("finished questions store", () => {
     expect([...store.getFinishedKeys()]).toEqual(["spring2023:5a"]);
   });
 
+  it("keeps a cleared list empty instead of bringing the old key back", async () => {
+    storage.setItem("cisc-1115-visited-questions", JSON.stringify(["fall2017:1a"]));
+    const store = await loadStore(storage);
+    store.toggleFinished("fall2017", "1a");
+
+    const reloaded = await loadStore(storage);
+    expect(reloaded.getFinishedKeys().size).toBe(0);
+  });
+
   it("ignores stored values that are not a list of strings", async () => {
     storage.setItem("cisc-1115-finished-questions", "{not json");
     storage.setItem("cisc-1115-visited-questions", JSON.stringify(["fall2018:2", 7, null]));

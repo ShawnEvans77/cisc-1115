@@ -1,1 +1,6 @@
-@import "tailwindcss";
+/* The order every layer is applied in, later ones winning. Tailwind is here only for its
+   reset, and its utility classes are left out on purpose. */
+@layer theme, base, components, tokens, dark;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/preflight.css" layer(base);

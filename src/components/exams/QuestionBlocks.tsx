@@ -1,7 +1,8 @@
 import { lazy, Suspense, useState } from "react";
 import type { BinarySearchPreset, Question } from "../../types";
 import type { ChartView } from "../../utils/binarySearchChart";
-import { BinarySearchChart, ChartViewSwitch } from "./BinarySearchChart";
+import { BinarySearchChart } from "./BinarySearchChart";
+import { ChartViewSwitch } from "../ui/ChartViewSwitch";
 import { ContentBlock } from "../ui/ContentBlock";
 import { JavaCodeBlock } from "../ui/JavaCodeBlock";
 import { PromptBody } from "../ui/PromptBody";

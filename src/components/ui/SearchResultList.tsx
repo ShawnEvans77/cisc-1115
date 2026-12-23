@@ -10,10 +10,12 @@ export type SearchCardResult =
 type SearchResultListProps = {
   results: SearchCardResult[];
   query: string;
+  // replaces "nothing found" when something besides the search emptied the list
+  emptyMessage?: string;
 };
 
-export function SearchResultList({ results, query }: SearchResultListProps) {
-  if (results.length === 0) return <EmptyState query={query} />;
+export function SearchResultList({ results, query, emptyMessage }: SearchResultListProps) {
+  if (results.length === 0) return <EmptyState query={query}>{emptyMessage}</EmptyState>;
 
   return <>
     {results.map(result => result.type === "summary" ? (
@@ -34,7 +36,7 @@ export function SearchResultList({ results, query }: SearchResultListProps) {
             <p className="result-card-eyebrow result-card-eyebrow--orange">{result.eyebrow}</p>
             <h2 className="result-title result-title--question">
               {highlight(result.title, query)}
-              {result.finished && <span className="question-title-check" aria-label="finished">✓</span>}
+              {result.finished && <span className="question-title-check" role="img" aria-label="finished">✓</span>}
             </h2>
             <TagList tags={result.tags} query={query} wrapperClassName="result-card-tags" tagClassName="result-tag" />
             {result.preview && <p className="result-card-snippet">{highlight(result.preview, query)}</p>}

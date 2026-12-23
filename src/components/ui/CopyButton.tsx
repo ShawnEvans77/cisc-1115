@@ -3,15 +3,9 @@ import { cx } from "../../utils/ui";
 
 type CopyButtonProps = {
   content: string;
-  idleLabel?: string;
-  copiedLabel?: string;
 };
 
-export function CopyButton({
-  content,
-  idleLabel = "Copy code",
-  copiedLabel = "✓ Copied",
-}: CopyButtonProps) {
+export function CopyButton({ content }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -28,7 +22,7 @@ export function CopyButton({
 
   return (
     <button onClick={handleCopy} className={cx("copy-btn", copied && "copied")}>
-      {copied ? copiedLabel : idleLabel}
+      {copied ? "✓ Copied" : "Copy code"}
     </button>
   );
 }

@@ -1,5 +1,6 @@
 /* ── Mobile — 850px ──────────────────────────────────────────────────────── */
-/* Outside @layer intentionally — avoids specificity surprises in older browsers */
+/* Outside @layer, so everything here beats every layered rule, dark.css included. A dark
+   mode rule for something this file colors has to live here too. */
 
 @media (max-width: 850px) {
 

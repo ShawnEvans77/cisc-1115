@@ -1,4 +1,4 @@
-export type ExamPdf = {
+type ExamPdf = {
   id: string;
   label: string;
   year: string;

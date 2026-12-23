@@ -21,7 +21,7 @@ export function EntryCard({ to, title, tags, query, snippet, badge, finished = f
         <div>
           <h2 className="question-card-title q-title">
             {highlight(title, query)}
-            {finished && <span className="question-title-check" aria-label="finished">✓</span>}
+            {finished && <span className="question-title-check" role="img" aria-label="finished">✓</span>}
           </h2>
           <TagList
             tags={tags}

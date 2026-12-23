@@ -3,12 +3,13 @@
 // printable ASCII so that JavaScript and Java agree on every character.
 
 import type { StringMethodId } from "../types";
+import { pluralize } from "./search";
 
 export type { StringMethodId };
 
-export type ParamKind = "int" | "string";
+type ParamKind = "int" | "string";
 
-export type MethodInfo = {
+type MethodInfo = {
   id: StringMethodId;
   name: string;
   params: { name: string; kind: ParamKind }[];
@@ -29,7 +30,7 @@ export const STRING_METHODS: MethodInfo[] = [
   { id: "split", name: "split", params: [{ name: "regex", kind: "string" }] },
 ];
 
-export const MAX_STRING_LENGTH = 40;
+const MAX_STRING_LENGTH = 40;
 
 // Characters with a special meaning in a regular expression. split takes a regex,
 // so the explorer only accepts delimiters without them.
@@ -65,7 +66,7 @@ export function javaStringLiteral(text: string): string {
   return `"${text.replace(/\\/g, "\\\\").replace(/"/g, "\\\"")}"`;
 }
 
-export function javaCharLiteral(ch: string): string {
+function javaCharLiteral(ch: string): string {
   if (ch === "'" || ch === "\\") return `'\\${ch}'`;
   return `'${ch}'`;
 }
@@ -86,10 +87,6 @@ function emptyMarks(text: string): (CellMark | null)[] {
 
 function charName(ch: string): string {
   return ch === " " ? "a space" : javaCharLiteral(ch);
-}
-
-function plural(count: number, word: string): string {
-  return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
 function outOfBounds(call: string, s: string, explanation: string): StringOutcome {
@@ -166,7 +163,7 @@ export function runStringMethod(
         type: "int",
         explanation: len === 0
           ? "The string is empty, so its length is 0."
-          : `The string has ${plural(len, "character")}, counting every space and symbol. The indexes run from 0 to ${last}, one less than the length.`,
+          : `The string has ${pluralize(len, "character")}, counting every space and symbol. The indexes run from 0 to ${last}, one less than the length.`,
       };
     }
 
@@ -211,11 +208,11 @@ export function runStringMethod(
       if (id === "substring1") {
         explanation = begin === len
           ? `substring(${begin}) starts at the length of the string, so there is nothing left to take. The result is the empty string.`
-          : `substring(${begin}) starts at index ${begin} and takes everything to the end of the string: ${plural(len - begin, "character")}.`;
+          : `substring(${begin}) starts at index ${begin} and takes everything to the end of the string: ${pluralize(len - begin, "character")}.`;
       } else if (begin === end) {
         explanation = `beginIndex and endIndex are both ${begin}, so substring takes nothing. The result is the empty string.`;
       } else {
-        explanation = `substring(${begin}, ${end}) starts at index ${begin} and stops just before index ${end}, so it takes indexes ${begin} to ${end - 1}. That is ${end} - ${begin} = ${plural(end - begin, "character")}. The character at index ${end} is not included.`;
+        explanation = `substring(${begin}, ${end}) starts at index ${begin} and stops just before index ${end}, so it takes indexes ${begin} to ${end - 1}. That is ${end} - ${begin} = ${pluralize(end - begin, "character")}. The character at index ${end} is not included.`;
       }
       return { ...base(call, s), marks, pointers, result: javaStringLiteral(piece), type: "String", explanation };
     }
@@ -326,7 +323,7 @@ export function runStringMethod(
         type: "String",
         explanation: count === 0
           ? `No letters needed changing, so ${info.name} returns the same text. s itself is not changed: Java strings cannot be changed, so the method returns a new string.`
-          : `${info.name} changes ${plural(count, upper ? "lowercase letter" : "uppercase letter")} to ${upper ? "uppercase" : "lowercase"} and leaves everything else alone. s itself is not changed: the method returns a new string, so save it, as in s = s.${info.name}();.`,
+          : `${info.name} changes ${pluralize(count, upper ? "lowercase letter" : "uppercase letter")} to ${upper ? "uppercase" : "lowercase"} and leaves everything else alone. s itself is not changed: the method returns a new string, so save it, as in s = s.${info.name}();.`,
       };
     }
 
@@ -363,7 +360,7 @@ export function runStringMethod(
           explanation += " Two delimiters in a row, or one at the very start, leave an empty string in the array.";
         }
         if (dropped > 0) {
-          explanation += ` Java drops empty strings at the end of the array, so ${plural(dropped, "empty string")} at the end ${dropped === 1 ? "is" : "are"} left out.`;
+          explanation += ` Java drops empty strings at the end of the array, so ${pluralize(dropped, "empty string")} at the end ${dropped === 1 ? "is" : "are"} left out.`;
         }
       }
       return {

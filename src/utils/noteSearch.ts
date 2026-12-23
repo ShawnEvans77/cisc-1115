@@ -1,14 +1,14 @@
 import type { NoteEntry, NoteSection, NoteTopic } from "../types";
-import { defaultPreview, snippetAround } from "./search";
+import { defaultPreview, searchablePrompt, snippetAround } from "./search";
 
-export type NoteTopicSearchResult = {
+type NoteTopicSearchResult = {
   type: "topic";
   topicId: string;
   topicLabel: string;
   entryCount: number;
 };
 
-export type NoteEntrySearchResult = {
+type NoteEntrySearchResult = {
   type: "entry";
   topicId: string;
   topicLabel: string;
@@ -37,7 +37,7 @@ export function createEntrySearchResult(topic: NoteTopic, entry: NoteEntry, quer
     entryId: entry.id,
     title: entry.title,
     tags: entry.tags,
-    preview: getNotePreview(entry.sections, query),
+    preview: getNoteContentSnippet(entry, query) ?? notePreview(entry),
   };
 }
 
@@ -48,26 +48,29 @@ export function topicMatchesQuery(topic: NoteTopic, query: string): boolean {
   );
 }
 
+// what a reader sees in the section, without the content markup around it
+function sectionText(section: NoteSection): string {
+  return section.type === "text" ? searchablePrompt(section.content) : section.content;
+}
+
 export function noteEntryMatchesQuery(entry: NoteEntry, query: string): boolean {
   return (
     entry.title.toLowerCase().includes(query) ||
     entry.tags.some(tag => tag.toLowerCase().includes(query)) ||
-    entry.sections.some(section => section.content.toLowerCase().includes(query))
+    entry.sections.some(section => sectionText(section).toLowerCase().includes(query))
   );
 }
 
-function getNotePreview(sections: NoteSection[], query: string): string {
-  const textSection = sections.find(section => section.type === "text");
-  if (!textSection) return "";
-
-  return snippetAround(textSection.content, query) ?? defaultPreview(textSection.content);
+function notePreview(entry: NoteEntry): string {
+  const textSection = entry.sections.find(section => section.type === "text");
+  return textSection ? defaultPreview(sectionText(textSection)) : "";
 }
 
 export function getNoteContentSnippet(entry: NoteEntry, query: string): string | null {
   for (const section of entry.sections) {
     if (section.type !== "text") continue;
 
-    const snippet = snippetAround(section.content, query);
+    const snippet = snippetAround(sectionText(section), query);
     if (snippet) return snippet;
   }
 

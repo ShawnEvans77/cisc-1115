@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { findExamById } from "../../data/exams";
-import { matchesFinishedFilter, useFinishedQuestions, type FinishedFilter } from "../../hooks/useFinishedQuestions";
+import { useFinishedQuestions } from "../../hooks/useFinishedQuestions";
 import type { ExamSection } from "../../types";
 import { questionMatchesQuery } from "../../utils/examSearch";
+import { emptyListMessage, matchesFinishedFilter, type FinishedFilter } from "../../utils/progressFilter";
 import { hasQuery, normalizeQuery, promptSnippet, resultCountLabel } from "../../utils/search";
 import { Breadcrumb } from "../ui/Breadcrumb";
 import { EmptyState } from "../ui/EmptyState";
@@ -15,12 +16,6 @@ import { ProgressFilterControls } from "../ui/ProgressFilterControls";
 type QuestionListPageProps = {
   section: ExamSection;
 };
-
-function emptyMessage(filter: FinishedFilter, query: string): string {
-  if (filter === "finished") return "no finished questions yet";
-  if (filter === "unfinished") return "no unfinished questions left";
-  return `nothing found for "${query}"`;
-}
 
 // Question list for one semester, shared by /questions/:examId and /solutions/:examId.
 export function QuestionListPage({ section }: QuestionListPageProps) {
@@ -67,7 +62,7 @@ export function QuestionListPage({ section }: QuestionListPageProps) {
 
       <section className="page-section page-section--questions">
         {filteredQuestions.length === 0 ? (
-          <EmptyState>{emptyMessage(progressFilter, query)}</EmptyState>
+          <EmptyState>{emptyListMessage(progressFilter, query)}</EmptyState>
         ) : (
           filteredQuestions.map(question => (
             <EntryCard

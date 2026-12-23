@@ -95,13 +95,11 @@
   .navbar-link:hover   { background-color: rgba(var(--rgb-black), 0.08); }
   .navbar-link--active { color: var(--color-pure-white); background-color: rgba(var(--rgb-black), 0.15); }
 
-  .navbar .theme-toggle,
-  .navbar-right .theme-toggle {
+  .navbar .theme-toggle {
     color: rgba(var(--rgb-white), 0.75);
     border-color: rgba(var(--rgb-white), 0.35);
   }
-  .navbar .theme-toggle:hover,
-  .navbar-right .theme-toggle:hover {
+  .navbar .theme-toggle:hover {
     color: var(--color-pure-white);
     border-color: var(--color-pure-white);
   }

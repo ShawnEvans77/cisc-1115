@@ -5,9 +5,9 @@ import { readStorage, writeStorage } from "./storage";
 // Other tabs are picked up through the storage event.
 
 export const STORAGE_KEY = "cisc-1115-finished-questions";
-export const LEGACY_STORAGE_KEY = "cisc-1115-visited-questions";
+const LEGACY_STORAGE_KEY = "cisc-1115-visited-questions";
 
-export type FinishedKeys = ReadonlySet<string>;
+type FinishedKeys = ReadonlySet<string>;
 
 let snapshot: FinishedKeys | null = null;
 const listeners = new Set<() => void>();
@@ -16,19 +16,18 @@ export function progressKey(examId: string, questionId: string): string {
   return `${examId}:${questionId}`;
 }
 
-function parseStoredKeys(value: string | null): string[] {
+// null when nothing usable is stored, which is not the same as a saved empty list
+function parseStoredKeys(value: string | null): string[] | null {
   try {
-    const parsed: unknown = JSON.parse(value ?? "[]");
-    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : [];
+    const parsed: unknown = JSON.parse(value ?? "null");
+    return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === "string") : null;
   } catch {
-    return [];
+    return null;
   }
 }
 
 function readFinishedKeys(): FinishedKeys {
-  const current = parseStoredKeys(readStorage(STORAGE_KEY));
-  if (current.length > 0) return new Set(current);
-  return new Set(parseStoredKeys(readStorage(LEGACY_STORAGE_KEY)));
+  return new Set(parseStoredKeys(readStorage(STORAGE_KEY)) ?? parseStoredKeys(readStorage(LEGACY_STORAGE_KEY)));
 }
 
 function notify() {

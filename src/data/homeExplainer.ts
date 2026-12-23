@@ -1,7 +1,7 @@
 // What the home page shows of the exams and notes. It is repeated here so the landing page does not
 // download every question, solution, and note; content.test.ts checks it against the real content.
 
-export type SemesterSummary = { id: string; label: string; questionIds: string[] };
+type SemesterSummary = { id: string; label: string; questionIds: string[] };
 
 export const semesters: SemesterSummary[] = [
   { id: "fall2017",   label: "fall 2017",   questionIds: ["1a", "1b", "1c", "1d", "2a", "2b", "3a", "3b", "3c", "4a", "4b", "4c", "4d", "5", "6", "7"] },
@@ -30,7 +30,7 @@ System.out.println("now " + x);`,
   },
 };
 
-export type NoteTopicSummary = {
+type NoteTopicSummary = {
   id: string;
   label: string;
   summary: string;

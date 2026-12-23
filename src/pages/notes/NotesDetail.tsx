@@ -29,10 +29,6 @@ function NotesDetail() {
 
   const entryGroup = topic.groups?.find(g => g.id === entry.group);
 
-  const converter = entry.converter && (
-    <BaseConverter key={entry.id} from={entry.converter.from} to={entry.converter.to} value={entry.converter.value} />
-  );
-
   return (
     <DetailPageLayout
       crumbs={[
@@ -63,25 +59,11 @@ function NotesDetail() {
       {entry.visualizer && implementation && (
         <AlgorithmVisualizer key={entry.id} algorithm={entry.visualizer} code={implementation.content} />
       )}
-      {entry.converter?.above && converter}
-      {entry.plates && <BinaryPlates key={entry.id} value={entry.plates.value} />}
-      {entry.arithmetic && (
-        <BinaryArithmetic
-          key={entry.id}
-          op={entry.arithmetic.op}
-          top={entry.arithmetic.top}
-          bottom={entry.arithmetic.bottom}
-        />
-      )}
-      {entry.stringExplorer && (
-        <StringExplorer
-          key={entry.id}
-          text={entry.stringExplorer.text}
-          method={entry.stringExplorer.method}
-          args={entry.stringExplorer.args}
-        />
-      )}
-      {entry.printf && <PrintfPlayground key={entry.id} format={entry.printf.format} args={entry.printf.args} />}
+      {entry.converter && <BaseConverter key={entry.id} {...entry.converter} />}
+      {entry.plates && <BinaryPlates key={entry.id} {...entry.plates} />}
+      {entry.arithmetic && <BinaryArithmetic key={entry.id} {...entry.arithmetic} />}
+      {entry.stringExplorer && <StringExplorer key={entry.id} {...entry.stringExplorer} />}
+      {entry.printf && <PrintfPlayground key={entry.id} {...entry.printf} />}
       {entry.sections.map((section, i) =>
         section.type === "text" ? (
           <ContentBlock key={i} label={section.label}>
@@ -94,7 +76,6 @@ function NotesDetail() {
           <JavaCodeBlock key={`${entry.id}-${i}`} label={section.label} code={section.content} />
         )
       )}
-      {entry.converter && !entry.converter.above && converter}
     </DetailPageLayout>
   );
 }

@@ -1,4 +1,4 @@
-import type { FinishedFilter } from "../../hooks/useFinishedQuestions";
+import type { FinishedFilter } from "../../utils/progressFilter";
 import { cx } from "../../utils/ui";
 
 type ProgressFilterControlsProps = {
@@ -20,6 +20,7 @@ export function ProgressFilterControls({ value, onChange }: ProgressFilterContro
           key={filter.value}
           type="button"
           className={cx("progress-filter-btn", value === filter.value && "progress-filter-btn--active")}
+          aria-pressed={value === filter.value}
           onClick={() => onChange(filter.value)}
         >
           {filter.label}

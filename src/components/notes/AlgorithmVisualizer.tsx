@@ -9,10 +9,14 @@ import {
   type AlgorithmId,
   type BarState,
 } from "../../utils/algorithmSteps";
+import type { ChartView } from "../../utils/binarySearchChart";
 import { highlightJava } from "../../utils/highlightJava";
 import { hasJavaComments, stripJavaComments } from "../../utils/javaComments";
+import { randomInt } from "../../utils/randomInt";
 import { cx } from "../../utils/ui";
+import { ChartViewSwitch } from "../ui/ChartViewSwitch";
 import { ContentBlock } from "../ui/ContentBlock";
+import { SegmentedControl } from "../ui/SegmentedControl";
 import { StepControls, StepCounter } from "./StepControls";
 import { VisualizerBars } from "./VisualizerBars";
 
@@ -22,11 +26,14 @@ type AlgorithmVisualizerProps = {
   code: string;
 };
 
+const NORMAL_DELAY = 850;
+
+// milliseconds each step stays up while playing
 const SPEEDS = [
-  { label: "Slow", delay: 1500 },
-  { label: "Normal", delay: 850 },
-  { label: "Fast", delay: 350 },
-] as const;
+  { label: "Slow", value: 1500 },
+  { label: "Normal", value: NORMAL_DELAY },
+  { label: "Fast", value: 350 },
+];
 
 const LEGENDS: Record<AlgorithmId, [BarState, string][]> = {
   binarysearch: [["compare", "mid"], ["found", "found"], ["out", "ruled out"]],
@@ -34,10 +41,6 @@ const LEGENDS: Record<AlgorithmId, [BarState, string][]> = {
   bubblesort: [["compare", "comparing"], ["swap", "just swapped"], ["sorted", "locked in"]],
   selectionsort: [["min", "smallest so far"], ["compare", "checking"], ["swap", "just swapped"], ["sorted", "final position"]],
 };
-
-function randomInt(min: number, max: number) {
-  return min + Math.floor(Math.random() * (max - min + 1));
-}
 
 function distinctValues(count: number, max: number): number[] {
   const values = new Set<number>();
@@ -56,13 +59,13 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
   const [targetText, setTargetText] = useState(String(config.defaultTarget ?? ""));
   const [notice, setNotice] = useState<{ text: string; error: boolean } | null>(null);
 
-  const [speed, setSpeed] = useState(1);
+  const [playDelay, setPlayDelay] = useState(NORMAL_DELAY);
   const [hideComments, setHideComments] = useState(true);
   // charts of indices can also show the value stored at each index
-  const [chartView, setChartView] = useState<"indices" | "values">("indices");
+  const [chartView, setChartView] = useState<ChartView>("indices");
 
   const run = useMemo(() => config.record(input, target), [config, input, target]);
-  const stepper = useStepper(run.steps.length, `${input.join(",")}|${target}`, SPEEDS[speed].delay);
+  const stepper = useStepper(run.steps.length, `${input.join(",")}|${target}`, playDelay);
   const step = run.steps[stepper.index];
 
   // Anchors are pieces of code, never comments, so they still find their lines with comments hidden.
@@ -132,7 +135,7 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
       label="Watch it run"
       headerSlot={<StepCounter stepper={stepper} />}
     >
-      <div className="viz tool-keys" tabIndex={0} onKeyDown={stepper.handleKeyDown} aria-label="Algorithm visualizer. Use the arrow keys to step and space to play.">
+      <div className="viz tool-keys" role="group" tabIndex={0} onKeyDown={stepper.handleKeyDown} aria-label="Algorithm visualizer. Use the arrow keys to step and space to play.">
         <form className="viz-inputs" onSubmit={handleSubmit}>
           <label className="tool-field viz-field--array">
             <span className="tool-field-label">int[] nums</span>
@@ -166,20 +169,8 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
         <p className="viz-message" aria-live="polite">{step.message}</p>
 
         <div className="viz-controls">
-          <StepControls stepper={stepper} playable endLabel="Skip to end ⏭" />
-          <div className="tool-segmented" role="group" aria-label="Playback speed">
-            {SPEEDS.map((option, i) => (
-              <button
-                key={option.label}
-                type="button"
-                className={cx("tool-segmented-btn", i === speed && "tool-segmented-btn--active")}
-                aria-pressed={i === speed}
-                onClick={() => setSpeed(i)}
-              >
-                {option.label}
-              </button>
-            ))}
-          </div>
+          <StepControls stepper={stepper} endLabel="Skip to end ⏭" />
+          <SegmentedControl label="Playback speed" options={SPEEDS} value={playDelay} onChange={setPlayDelay} />
         </div>
         <input
           type="range"
@@ -244,21 +235,7 @@ export function AlgorithmVisualizer({ algorithm, code }: AlgorithmVisualizerProp
 
             <div className="viz-panel-header viz-panel-header--chart">
               <p className="viz-panel-label">Trace chart</p>
-              {run.valueChart && (
-                <div className="tool-segmented" role="group" aria-label="Show the chart as">
-                  {(["indices", "values"] as const).map(option => (
-                    <button
-                      key={option}
-                      type="button"
-                      className={cx("tool-segmented-btn", option === chartView && "tool-segmented-btn--active")}
-                      aria-pressed={option === chartView}
-                      onClick={() => setChartView(option)}
-                    >
-                      {option === "indices" ? "Indices" : "Values"}
-                    </button>
-                  ))}
-                </div>
-              )}
+              {run.valueChart && <ChartViewSwitch view={chartView} onChange={setChartView} />}
             </div>
             {visibleRows.length > 0 ? (
               <div className="content-table-wrap">

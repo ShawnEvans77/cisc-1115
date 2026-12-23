@@ -8,7 +8,7 @@ export type { AlgorithmId };
 
 export type BarState = "compare" | "swap" | "min" | "sorted" | "found" | "out";
 
-export type Pointer = { index: number; label: string };
+type Pointer = { index: number; label: string };
 
 export type AlgorithmStep = {
   // ids of the original elements, left to right, so a bar can follow its value when it moves
@@ -362,7 +362,7 @@ export function recordSelectionSort(nums: number[]): AlgorithmRun {
   return rec.finish();
 }
 
-export type AlgorithmConfig = {
+type AlgorithmConfig = {
   kind: "search" | "sort";
   defaultArray: number[];
   defaultTarget?: number;
@@ -397,12 +397,12 @@ export const ALGORITHMS: Record<AlgorithmId, AlgorithmConfig> = {
 };
 
 // More bars than this get too thin on a phone, and a sort takes too long to watch.
-export const MIN_LENGTH = 2;
-export const MAX_LENGTH = 20;
+const MIN_LENGTH = 2;
+const MAX_LENGTH = 20;
 
 // The range of a Java int.
-export const INT_MIN = -2147483648;
-export const INT_MAX = 2147483647;
+const INT_MIN = -2147483648;
+const INT_MAX = 2147483647;
 
 // Parses one whole number that fits in a Java int, or explains what is wrong.
 export function parseJavaInt(text: string): { value: number } | { error: string } {

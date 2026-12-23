@@ -1,33 +1,9 @@
 import { binarySearchChart, type ChartView } from "../../utils/binarySearchChart";
-import { cx } from "../../utils/ui";
 import type { BinarySearchPreset } from "../../types";
-
-type ChartViewSwitchProps = {
-  view: ChartView;
-  onChange: (view: ChartView) => void;
-};
 
 type BinarySearchChartProps = BinarySearchPreset & {
   view: ChartView;
 };
-
-export function ChartViewSwitch({ view, onChange }: ChartViewSwitchProps) {
-  return (
-    <div className="tool-segmented" role="group" aria-label="Show the chart as">
-      {(["indices", "values"] as const).map(option => (
-        <button
-          key={option}
-          type="button"
-          className={cx("tool-segmented-btn", option === view && "tool-segmented-btn--active")}
-          aria-pressed={option === view}
-          onClick={() => onChange(option)}
-        >
-          {option === "indices" ? "Indices" : "Values"}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 export function BinarySearchChart({ nums, target, view }: BinarySearchChartProps) {
   const { header, rows } = binarySearchChart({ nums, target }, view);

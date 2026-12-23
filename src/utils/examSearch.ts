@@ -1,7 +1,8 @@
 import type { Exam, Question } from "../types";
+import { matchesFinishedFilter, type FinishedFilter } from "./progressFilter";
 import { searchablePrompt } from "./search";
 
-export type ExamSemesterSearchResult = {
+type ExamSemesterSearchResult = {
   type: "semester";
   examId: string;
   examLabel: string;
@@ -9,7 +10,7 @@ export type ExamSemesterSearchResult = {
   questionCount: number;
 };
 
-export type ExamQuestionSearchResult = {
+type ExamQuestionSearchResult = {
   type: "question";
   examId: string;
   examLabel: string;
@@ -45,6 +46,21 @@ export function createQuestionSearchResult(exam: Exam, question: Question): Exam
 
 export function createAllQuestionSearchResults(exams: Exam[]): ExamQuestionSearchResult[] {
   return exams.flatMap(exam => exam.questions.map(question => createQuestionSearchResult(exam, question)));
+}
+
+// Progress belongs to questions, so with a filter on, a matching semester is replaced by
+// its questions before they are filtered.
+export function filterResultsByProgress(
+  results: ExamSearchResult[],
+  allQuestions: ExamQuestionSearchResult[],
+  filter: FinishedFilter,
+  isFinished: (examId: string, questionId: string) => boolean,
+): ExamSearchResult[] {
+  if (filter === "all") return results;
+
+  return results
+    .flatMap(result => result.type === "semester" ? allQuestions.filter(question => question.examId === result.examId) : [result])
+    .filter(question => matchesFinishedFilter(isFinished(question.examId, question.questionId), filter));
 }
 
 export function examMatchesQuery(exam: Exam, query: string): boolean {

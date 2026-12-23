@@ -31,6 +31,7 @@ export function PageHeader({
           className="search-input"
           type="text"
           placeholder={placeholder}
+          aria-label="Search"
           value={query}
           onChange={event => onQueryChange(event.target.value)}
           autoComplete="off"

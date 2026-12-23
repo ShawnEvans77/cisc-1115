@@ -2,15 +2,15 @@ import { useState, useEffect } from "react";
 import { flushSync } from "react-dom";
 import { readStorage, writeStorage } from "../utils/storage";
 
-type Theme = "light" | "dark";
+export type Theme = "light" | "dark";
 
 // A point in the window, in CSS pixels from its top left corner.
 export type ThemeOrigin = { x: number; y: number };
 
 // Both values are duplicated in the inline script in index.html, which sets the
-// theme before React mounts. Keep the two in sync.
-const STORAGE_KEY = "maple-theme";
-const THEME_COLORS: Record<Theme, string> = {
+// theme before React mounts. useTheme.test.ts checks that they match.
+export const STORAGE_KEY = "maple-theme";
+export const THEME_COLORS: Record<Theme, string> = {
   light: "#FAF7F2",
   dark:  "#16161E",
 };
@@ -44,13 +44,7 @@ function applyTheme(theme: Theme, { animate }: { animate: boolean }) {
   document.documentElement.style.colorScheme = theme;
 
   // Mobile browser chrome color + Android nav bar icons
-  let meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-  if (!meta) {
-    meta = document.createElement("meta");
-    meta.name = "theme-color";
-    document.head.appendChild(meta);
-  }
-  meta.content = THEME_COLORS[theme];
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLORS[theme]);
 }
 
 function canRevealTheme() {
@@ -83,6 +77,7 @@ function revealTheme(theme: Theme, { x, y }: ThemeOrigin, commit: () => void) {
     .catch(() => {});
 }
 
+// Holds the theme in React state, so call it once (Navbar does) and pass the result down.
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(() => {
     const initial = getInitialTheme();
@@ -94,16 +89,6 @@ export function useTheme() {
     applyTheme(theme, { animate: true });
     writeStorage(STORAGE_KEY, theme);
   }, [theme]);
-
-  // Sync with OS-level changes when no stored preference
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const handler = (e: MediaQueryListEvent) => {
-      if (!getStoredTheme()) setTheme(e.matches ? "dark" : "light");
-    };
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
 
   // With an origin, such as the toggle's center, the new theme spreads out from that point.
   const toggle = (origin?: ThemeOrigin) => {

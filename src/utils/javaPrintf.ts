@@ -5,8 +5,9 @@
 // decimal that was typed, which lets %f round digit by digit the way Java does.
 
 import { checkStringText, parseJavaIntArg } from "./stringMethods";
+import { pluralize } from "./search";
 
-export type JavaArg =
+type JavaArg =
   | { type: "int"; literal: string; value: number }
   // the value is digits × 10^exponent; digits has no leading or trailing zeros ("0" for zero)
   | { type: "double"; literal: string; negative: boolean; digits: string; exponent: number }
@@ -14,7 +15,7 @@ export type JavaArg =
   | { type: "char"; literal: string; value: string }
   | { type: "boolean"; literal: string; value: boolean };
 
-export type FormatSpec = {
+type FormatSpec = {
   raw: string;
   flags: string;
   width: number | null;
@@ -27,7 +28,7 @@ export type PrintfSegment =
   // argument is the literal that was typed, or null for %n and %%
   | { kind: "spec"; spec: FormatSpec; output: string; argument: string | null; explanation: string };
 
-export type PrintfResult =
+type PrintfResult =
   | { kind: "output"; segments: PrintfSegment[]; extraArgs: number }
   // printedBefore is what System.out.printf has already printed when it throws:
   // nothing for a bad format string, everything before the specifier for a bad argument
@@ -58,13 +59,9 @@ function exception(name: string, message: string, explanation: string, printedBe
   return { kind: "exception", exception: name, message, explanation, printedBefore };
 }
 
-function plural(count: number, word: string): string {
-  return `${count} ${word}${count === 1 ? "" : "s"}`;
-}
-
 const MAX_FORMAT_LENGTH = 80;
 
-export function parseFormatLiteral(text: string): { format: string } | { error: string } {
+function parseFormatLiteral(text: string): { format: string } | { error: string } {
   if (text.length > MAX_FORMAT_LENGTH) return { error: `Keep the format string to ${MAX_FORMAT_LENGTH} characters or fewer.` };
   if (/[^\x20-\x7E]/.test(text)) return { error: "Use only the letters, digits, spaces, and symbols on a US keyboard in the format string." };
   let format = "";
@@ -85,8 +82,8 @@ export function parseFormatLiteral(text: string): { format: string } | { error: 
   return { format };
 }
 
-function parseDouble(literal: string, body: string): JavaArg | { error: string } {
-  const match = /^(-?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(body);
+function parseDouble(literal: string): JavaArg | { error: string } {
+  const match = /^(-?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(literal);
   if (!match || (match[2] === "" && (match[3] ?? "") === "")) return { error: `${literal} is not a number Java can read.` };
   const negative = match[1] === "-";
   const intPart = match[2];
@@ -128,7 +125,7 @@ function parseArg(literal: string): JavaArg | { error: string } {
   if (/^-?[\d.]+(?:[eE][+-]?\d+)?[dDfFlL]$/.test(literal)) {
     return { error: `Leave off the letter at the end of ${literal}. This playground reads 3.5 as a double and 7 as an int.` };
   }
-  if (/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(literal)) return parseDouble(literal, literal);
+  if (/^-?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(literal)) return parseDouble(literal);
   return { error: `Cannot read ${literal}. Write a whole number such as 42, a double such as 3.5, text in double quotes, a char in single quotes, or true or false.` };
 }
 
@@ -224,12 +221,12 @@ function pad(body: string, sign: string, spec: FormatSpec): string {
 function describePadding(spec: FormatSpec, length: number, what: string): string {
   if (spec.width === null) return "";
   if (length >= spec.width) {
-    return ` The width is ${spec.width}, but ${what} already takes ${plural(length, "character")}, so nothing is added. A width never cuts anything off.`;
+    return ` The width is ${spec.width}, but ${what} already takes ${pluralize(length, "character")}, so nothing is added. A width never cuts anything off.`;
   }
   const fill = spec.width - length;
-  if (spec.flags.includes("-")) return ` The - flag left-aligns it: ${plural(fill, "space")} ${fill === 1 ? "is" : "are"} added on the right to fill a width of ${spec.width}.`;
-  if (spec.flags.includes("0")) return ` The 0 flag fills with zeros: ${plural(fill, "zero")} ${fill === 1 ? "is" : "are"} added after any minus sign to fill a width of ${spec.width}.`;
-  return ` ${plural(fill, "space")} ${fill === 1 ? "is" : "are"} added on the left to fill a width of ${spec.width}, so it lines up on the right.`;
+  if (spec.flags.includes("-")) return ` The - flag left-aligns it: ${pluralize(fill, "space")} ${fill === 1 ? "is" : "are"} added on the right to fill a width of ${spec.width}.`;
+  if (spec.flags.includes("0")) return ` The 0 flag fills with zeros: ${pluralize(fill, "zero")} ${fill === 1 ? "is" : "are"} added after any minus sign to fill a width of ${spec.width}.`;
+  return ` ${pluralize(fill, "space")} ${fill === 1 ? "is" : "are"} added on the left to fill a width of ${spec.width}, so it lines up on the right.`;
 }
 
 function formatOne(spec: FormatSpec, arg: JavaArg): { output: string; explanation: string } {
@@ -254,7 +251,7 @@ function formatOne(spec: FormatSpec, arg: JavaArg): { output: string; explanatio
       const output = pad(body, sign, spec);
       const precision = spec.precision === null
         ? "With no precision, %f always shows 6 digits after the decimal point."
-        : `The .${places} keeps ${plural(places, "digit")} after the decimal point.`;
+        : `The .${places} keeps ${pluralize(places, "digit")} after the decimal point.`;
       const exact = javaDoubleToString(double);
       const rounding = exact.includes("E") || body.replace(/,/g, "") === exact.replace(/^-/, "")
         ? ""
@@ -269,7 +266,7 @@ function formatOne(spec: FormatSpec, arg: JavaArg): { output: string; explanatio
       const output = pad(body, "", spec);
       const kind = arg.type === "String" ? "the text" : `the ${arg.type} as text, ${JSON.stringify(full)}`;
       const cut = spec.precision !== null && full.length > spec.precision
-        ? ` The .${spec.precision} keeps only the first ${plural(spec.precision, "character")}.`
+        ? ` The .${spec.precision} keeps only the first ${pluralize(spec.precision, "character")}.`
         : "";
       return { output, explanation: `%s prints ${kind}.${cut}${describePadding(spec, body.length, "it")}` };
     }
@@ -408,7 +405,6 @@ export function runPrintf(formatText: string, argsText: string): PrintfResult {
 
   // Then it formats each specifier in order, taking the next argument each time.
   const segments: PrintfSegment[] = [];
-  const printedSoFar = () => segments.map(segment => (segment.kind === "text" ? segment.text : segment.output)).join("");
   let next = 0;
   for (const piece of pieces) {
     if (piece.kind === "text") {
@@ -426,7 +422,7 @@ export function runPrintf(formatText: string, argsText: string): PrintfResult {
     }
     const arg = args[next];
     if (!arg) {
-      return exception("MissingFormatArgumentException", `Format specifier '${spec.raw}'`, `${spec.raw} needs an argument, but there ${next === 1 ? "is" : "are"} only ${plural(next, "argument")} after the format string. Every specifier except %n and %% uses up one argument.`, printedSoFar());
+      return exception("MissingFormatArgumentException", `Format specifier '${spec.raw}'`, `${spec.raw} needs an argument, but there ${next === 1 ? "is" : "are"} only ${pluralize(next, "argument")} after the format string. Every specifier except %n and %% uses up one argument.`, printedText(segments));
     }
     if (!acceptsArg(spec.conversion, arg)) {
       const hint = spec.conversion === "d"
@@ -434,7 +430,7 @@ export function runPrintf(formatText: string, argsText: string): PrintfResult {
         : spec.conversion === "f"
           ? (arg.type === "int" ? " Use %d for an int, or write the number with a decimal point, such as 7.0." : " %f only takes a double.")
           : " %c takes a char.";
-      return exception("IllegalFormatConversionException", `${spec.conversion} != ${JAVA_CLASS[arg.type]}`, `${spec.raw} cannot print the ${arg.type} ${arg.literal}.${hint}`, printedSoFar());
+      return exception("IllegalFormatConversionException", `${spec.conversion} != ${JAVA_CLASS[arg.type]}`, `${spec.raw} cannot print the ${arg.type} ${arg.literal}.${hint}`, printedText(segments));
     }
     if (spec.conversion === "c" && arg.type === "int" && (arg.value < 32 || arg.value > 126)) {
       return { kind: "unsupported", message: "This playground prints %c with an int only for the character codes 32 to 126." };
@@ -447,6 +443,6 @@ export function runPrintf(formatText: string, argsText: string): PrintfResult {
   return { kind: "output", segments, extraArgs: args.length - next };
 }
 
-export function printfOutput(result: Extract<PrintfResult, { kind: "output" }>): string {
-  return result.segments.map(segment => (segment.kind === "text" ? segment.text : segment.output)).join("");
+export function printedText(segments: PrintfSegment[]): string {
+  return segments.map(segment => (segment.kind === "text" ? segment.text : segment.output)).join("");
 }

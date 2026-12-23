@@ -1,4 +1,4 @@
-export type Drip = {
+type Drip = {
   x: number;
   width: number;
   // where the syrup narrows into the drip

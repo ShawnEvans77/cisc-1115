@@ -99,7 +99,7 @@ To practice, pick a number, work out which plates need a pancake, and then type 
       id:    "converter",
       title: "number converter",
       tags:  ["Binary", "Decimal", "Hexadecimal", "Practice"],
-      converter: { from: 10, to: 2, value: "246", above: true },
+      converter: { from: 10, to: 2, value: "246" },
       sections: [
         {
           type:    "text",
