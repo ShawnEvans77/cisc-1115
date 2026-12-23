@@ -75,6 +75,27 @@ A quick way to remember the letters: A is 10, and each letter after it is one mo
       ],
     },
     {
+      id:    "binarypancakes",
+      title: "binary pancakes",
+      tags:  ["Binary", "Decimal", "Hexadecimal", "Practice"],
+      plates: { value: 246 },
+      sections: [
+        {
+          type:    "text",
+          label:   "How to use it",
+          content: `Each plate is one **bit**. A plate with a pancake is a 1, and an empty plate is a 0. The number under a plate is what its place is worth.
+
+Click a plate to add or remove its pancake. The binary, decimal, and hex numbers all change with it, and the line under them adds up the places that hold a 1.
+
+You can also type a decimal number from 0 to 255 to set all eight plates. 255 is the biggest number eight bits can hold, since 128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255.
+
+The plates are in two groups of four because each group of four bits is one hex digit. For 246, the left group is 1111, which is F, and the right group is 0110, which is 6, so the hex number is **F6**.
+
+To practice, pick a number, work out which plates need a pancake, and then type the number to check.`,
+        },
+      ],
+    },
+    {
       id:    "converter",
       title: "number converter",
       tags:  ["Binary", "Decimal", "Hexadecimal", "Practice"],

@@ -41,8 +41,7 @@
 
 
   /* Buttons are solid blocks of color with dark text: blue for the main action, magenta for
-     the ones beside it, and green once something is copied or finished. Each home button
-     keeps its own color. */
+     the ones beside it, and green once something is copied or finished. */
   [data-theme="dark"] .cta-btn,
   [data-theme="dark"] .solution-link,
   [data-theme="dark"] .skip-to-solution-btn,
@@ -53,8 +52,19 @@
     color: var(--color-navbar-dark);
     font-weight: 700;
   }
-  [data-theme="dark"] .cta-btn--neutral       { background-color: var(--color-cyan); border-color: var(--color-cyan); }
-  [data-theme="dark"] .cta-btn--neutral:hover { background-color: #A4DEFF; border-color: #A4DEFF; }
+
+
+  /* The landing page is quieter than the rest: its buttons share one slate, and the food is
+     dimmed, so the title is the brightest thing on it. */
+  [data-theme="dark"] .cta-group .cta-btn { color: var(--color-ink); background-color: var(--color-border-strong); border-color: var(--color-border-strong); }
+  [data-theme="dark"] .cta-group .cta-btn:hover { color: var(--color-navbar-dark); background-color: var(--color-orange); border-color: var(--color-orange); }
+  [data-theme="dark"] .counter-mug,
+  [data-theme="dark"] .strawberry-leaf { fill: #66855A; }
+  [data-theme="dark"] .counter-mug-handle { stroke: #66855A; }
+  [data-theme="dark"] .strawberry       { fill: #9C4F55; }
+  [data-theme="dark"] .strawberry-seeds { stroke: var(--butter-top); }
+  [data-theme="dark"] .blueberry        { fill: #4A568A; }
+  [data-theme="dark"] .blueberry-crown  { fill: #323C66; }
 
   [data-theme="dark"] .tool-btn:not(.tool-btn--solid),
   [data-theme="dark"] .comment-toggle,
@@ -102,5 +112,9 @@
     color: var(--color-orange-hover);
     text-decoration-color: var(--color-orange-hover);
   }
+
+  /* scans of white paper, dimmed to sit on the dark page */
+  [data-theme="dark"] .paper-page,
+  [data-theme="dark"] .try-paper { filter: brightness(0.86); }
 
 } /* end @layer dark */

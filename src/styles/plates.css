@@ -1,0 +1,76 @@
+@layer components {
+
+  /* ── Notes: binary pancakes (components/notes/BinaryPlates.tsx) ── */
+
+  .plates {
+    padding: 2.5rem;
+    color: var(--color-ink);
+    background-color: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: 4px;
+  }
+  /* the gap in the middle splits the plates into fours, like the digits under them */
+  .plates-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) 1rem repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+  .plates-row li:nth-child(5) { grid-column: 6; }
+  .plate {
+    display: block;
+    width: 100%;
+    padding: 0;
+    text-align: center;
+    color: var(--color-muted);
+    background: none;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .plate svg { display: block; width: 100%; height: auto; }
+  .plate-dish { fill: var(--plate); stroke: var(--color-subtle); stroke-width: 1.5; }
+  .plate-well { fill: none; stroke: var(--color-border); stroke-width: 1.5; }
+  .plate-pancake { opacity: 0; transform: scale(0.92); transform-origin: 60px 60px; transition: opacity 0.15s, transform 0.2s var(--ease-out-expo); }
+  .plate[aria-pressed="true"] .plate-pancake { opacity: 1; transform: none; }
+  .plate-place { display: block; margin-top: 0.75rem; font-family: var(--font-body); font-size: 1.15rem; font-variant-numeric: lining-nums tabular-nums; }
+  .plate[aria-pressed="true"] .plate-place { font-weight: 700; color: var(--color-ink); }
+
+  /* one number in three bases, all set the same size */
+  .readout { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1.5rem 5rem; margin-top: 3rem; text-align: center; }
+  .readout-label { display: block; margin-bottom: 0.5rem; font-size: 1.1rem; line-height: 1.4; color: var(--color-muted); }
+  .readout-number {
+    display: block;
+    height: 1.25em;
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 5.5vw, 4.5rem);
+    font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1.25;
+    color: var(--color-ink);
+  }
+  .readout-number--binary { white-space: nowrap; }
+  .readout-bit:nth-child(5) { margin-left: 0.3em; }
+  .readout-bit--leading { color: var(--color-subtle-hover); }
+  .readout-input {
+    width: 2.2em;
+    padding: 0;
+    text-align: center;
+    caret-color: var(--color-orange);
+    background: none;
+    border: none;
+    border-bottom: 3px solid var(--color-orange);
+    border-radius: 0;
+  }
+  .readout-input[aria-invalid="true"] { border-bottom-color: var(--color-error); }
+  .readout-sum { min-height: 1.8rem; margin-top: 1.25rem; font-size: 1.15rem; font-variant-numeric: lining-nums; line-height: 1.8rem; text-align: center; }
+  .readout-sum--problem { color: var(--color-error); }
+
+  @media (hover: hover) {
+    .plate:hover .plate-dish { fill: var(--plate-hover); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plate:active svg { transform: scale(0.97); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plate-pancake { transition: none; }
+  }
+}

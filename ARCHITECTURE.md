@@ -25,7 +25,7 @@ public/exams/           original exam PDFs
 
 | Route | Page | Built from |
 | --- | --- | --- |
-| `/` | `Home` | |
+| `/` | `Home` | hero, then `Explainer` |
 | `/exams` | `Exams` | `IndexedCardList` of PDFs |
 | `/questions`, `/solutions` | `Questions`, `Solutions` | `ExamIndexPage` |
 | `/questions/:examId`, `/solutions/:examId` | `SemesterQuestions`, `SemesterSolutions` | `QuestionListPage` |
@@ -66,17 +66,19 @@ Run `npm test` afterwards. `src/data/content.test.ts` checks ids, required field
 
 **Exam PDF**: put the file in `public/exams/` and add an entry to `src/data/examPdfs.ts`.
 
-**Semester**: create `src/data/exams/<term>-<year>.ts` exporting an `Exam`, then add it to the `exams` array in `src/data/exams/index.ts` in chronological order. Use the same `id` as the PDF entry (for example `spring2023`).
+**Semester**: create `src/data/exams/<term>-<year>.ts` exporting an `Exam`, then add it to the `exams` array in `src/data/exams/index.ts` in chronological order. Use the same `id` as the PDF entry (for example `spring2023`). List its id in `src/data/homeExplainer.ts` too, which the home page links from.
 
-**Question**: add a `Question` to the semester's `questions` array.
+**Question**: add a `Question` to the semester's `questions` array. List its id in `src/data/homeExplainer.ts` too, which the home page links from.
 
-**Note topic**: create `src/data/notes/<topic>.ts` exporting a `NoteTopic` and add it to the array in `src/data/notes/index.ts`.
+**Note topic**: create `src/data/notes/<topic>.ts` exporting a `NoteTopic` and add it to the array in `src/data/notes/index.ts`. List the topic and its notes in `src/data/homeExplainer.ts` too, which the home page links from.
 
 **Algorithm visual**: set `visualizer` on a note entry (see below).
 
 **Number converter**: set `converter: { from, to, value }` on a note entry (see below).
 
 **Binary calculator**: set `arithmetic: { op, top, bottom }` on a note entry (see below).
+
+**Binary pancakes**: set `plates: { value }` on a note entry (see below).
 
 **String explorer**: set `stringExplorer: { text, method, args }` on a note entry (see below).
 
@@ -170,6 +172,10 @@ A note entry with `arithmetic` set gets a **Binary calculator** block above its 
 - `binaryArithmetic.test.ts` checks every pair of 8-bit numbers against real addition and subtraction, checks the exam answers, and fails if the charts in the binary arithmetic guide stop matching what the calculator writes for the same problems.
 - `components/notes/BinaryArithmetic.tsx` holds the controls and draws the problem as a table, one column per binary place. Its styles are in `styles/arithmetic.css`.
 
+## Binary pancakes
+
+A note entry with `plates` set gets a **Binary pancakes** block above its sections: eight plates for the bits of a number from 0 to 255, and the number in binary, decimal, and hex. `components/notes/BinaryPlates.tsx` holds it, using `parseNumber` and `toBase` from `utils/baseConversion.ts`. Its styles are in `styles/plates.css`, and the pancake colors come from `breakfast.css`.
+
 ## String explorer and printf playground
 
 These two tools re-create Java behavior in TypeScript, so they have to match Java exactly. Each one is limited to the part of Java the course uses, and says so instead of guessing when asked for anything else.
@@ -202,7 +208,8 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | `tokens.css` | Colors, fonts, and light and dark variables. Use these instead of literal colors. Dark mode is the Tokyo Night palette: the `--color-orange` accent tokens hold Tokyo Night blue there, `--color-syrup` magenta, `--color-forest` green. The nav, breadcrumbs, buttons, filter tabs, switches, and tags use `--font-ui` (Alegreya) in true lowercase, with `font-size-adjust: var(--font-ui-adjust)`. Section labels, counts, and badges use `--font-label` (Alegreya SC) with `font-size-adjust: var(--font-label-adjust)` and `text-transform: lowercase`, so every letter is a small cap. Both fonts load in `index.html`. Code, tables, tool inputs, and output keep `--font-mono`. Motion uses the `--ease-out-expo` and `--ease-out-back` curves. |
 | `base.css` | Theme transition and circle reveal, scrollbars, selection, focus ring |
 | `navigation.css` | Navbar, footer, theme toggle |
-| `home.css` | Home page hero layout and the menu rows under it, and their motion (rows come in as they scroll into view through `useScrollReveal`). Each section has one `variant` in `Home.tsx`, which colors its button and its menu row on hover |
+| `home.css` | Home page hero, its buttons, and their motion on load. Each button has a `variant` in `Home.tsx`, which sets its color |
+| `explainer.css` | Everything under the home page hero (`components/home/Explainer.tsx`): the exam papers, the sample question, the stack of questions for each exam, and the notes topics |
 | `breakfast.css` | The drawings in `components/home`: pancake stacks, syrup pitchers, butter, the small items between the stacks (hidden on small screens), and syrup, with their motion under `prefers-reduced-motion: no-preference`. The syrup outlines come from `utils/syrup.ts` |
 | `layout.css` | Page frame, header, breadcrumb, search input, progress filter |
 | `cards.css` | Semester, question, note, result, and contact cards; search highlight |
@@ -211,6 +218,7 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | `visualizer.css` | Algorithm visualizer on note pages |
 | `converter.css` | Number converter on note pages |
 | `arithmetic.css` | Binary calculator on note pages |
+| `plates.css` | Binary pancakes on note pages |
 | `strings.css` | String explorer on note pages |
 | `printf.css` | printf playground on note pages |
 | `motion.css` | Motion on every page but Home: the title, header, divider, and rows come in once when a page opens (detail content only fades, so jumping to a solution lands on it), small marks pop in (finished checks, the copied state, the theme icon), search highlights swipe on, and a reading progress hairline fills along the top of detail pages. All of it sits under `prefers-reduced-motion: no-preference` |

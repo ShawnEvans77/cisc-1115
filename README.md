@@ -38,6 +38,8 @@ The number systems notes include a number converter. It converts between binary,
 
 ![Number converter](docs/screenshots/converter.png)
 
+The binary pancakes note shows a number as eight plates, where a pancake is a 1 and an empty plate is a 0. Clicking a plate flips its bit.
+
 The binary arithmetic notes include a guide to adding and subtracting in binary, and a calculator that works a problem one column at a time, showing every carry and borrow.
 
 The strings notes include a string explorer: type a string, pick a method such as substring, indexOf, compareTo, or split, and it shows the result and highlights the characters the method used. The printf notes include a playground that shows exactly what a printf call prints, with every space made visible, and names the exception when Java would throw one. Both match Java's behavior, which the tests check against answers taken from Java itself.

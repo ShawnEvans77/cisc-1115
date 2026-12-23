@@ -1,46 +1,15 @@
 import { Link } from "react-router-dom";
 import { BreakfastCounter } from "../components/home/BreakfastCounter";
 import { Butter } from "../components/home/Butter";
+import { Explainer } from "../components/home/Explainer";
 import { PancakeStack } from "../components/home/PancakeStack";
-import { useScrollReveal, type Reveal } from "../hooks/useScrollReveal";
-import { cx } from "../utils/ui";
 
-type Section = {
-  label: string;
-  path: string;
-  // the color of the menu row, and of the hero button if the section has one
-  variant: "syrup" | "green" | "orange" | "neutral" | "brown";
-  description: string;
-};
-
-const sections: Section[] = [
-  { label: "exams",     path: "/exams",     variant: "syrup",   description: "raw exams from previous semesters" },
-  { label: "questions", path: "/questions", variant: "green",   description: "past exam questions" },
-  { label: "solutions", path: "/solutions", variant: "orange",  description: "past exam questions with fully commented, step-by-step solutions" },
-  { label: "notes",     path: "/notes",     variant: "neutral", description: "examples of important algorithms" },
-  { label: "contact",   path: "/contact",   variant: "brown",   description: "who built this site, how to reach me, and how to contribute" },
+const ctaButtons = [
+  { label: "exams",     path: "/exams",     variant: "syrup" },
+  { label: "questions", path: "/questions", variant: "green" },
+  { label: "solutions", path: "/solutions", variant: "orange" },
+  { label: "notes",     path: "/notes",     variant: "neutral" },
 ];
-
-const ctaButtons = sections.filter(section => section.path !== "/contact");
-
-// One per stagger step; elements that scroll into view together come in one after another.
-const REVEAL_STEP_CLASSES = [
-  "home-reveal--step-0",
-  "home-reveal--step-1",
-  "home-reveal--step-2",
-  "home-reveal--step-3",
-  "home-reveal--step-4",
-  "home-reveal--step-5",
-];
-
-function revealClasses(reveal: Reveal | null) {
-  return cx(
-    "home-reveal",
-    reveal && "home-reveal--shown",
-    reveal && REVEAL_STEP_CLASSES[Math.min(reveal.step, REVEAL_STEP_CLASSES.length - 1)],
-    reveal?.withEntrance && "home-reveal--after-entrance",
-  );
-}
 
 type CtaButtonProps = {
   label: string;
@@ -56,28 +25,7 @@ function CtaButton({ label, path, variant }: CtaButtonProps) {
   );
 }
 
-type SectionRowProps = Section & {
-  reveal: Reveal | null;
-  revealRef: (element: Element | null) => void;
-};
-
-function SectionRow({ label, description, path, variant, reveal, revealRef }: SectionRowProps) {
-  return (
-    <Link ref={revealRef} to={path} className={cx("home-card-link", `home-card-link--${variant}`, revealClasses(reveal))}>
-      <div className="home-card-grid">
-        <div className="home-card-text">
-          <h2 className="home-card-label">{label}</h2>
-          <p className="home-card-desc">{description}</p>
-        </div>
-        <span className="home-card-arrow">→</span>
-      </div>
-    </Link>
-  );
-}
-
 function Home() {
-  const { reveals, register } = useScrollReveal(sections.length);
-
   return (
     <div className="home-root">
 
@@ -102,11 +50,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="home-sections-wrap">
-        {sections.map((s, i) => (
-          <SectionRow key={s.path} {...s} reveal={reveals[i]} revealRef={register(i)} />
-        ))}
-      </section>
+      <Explainer />
 
     </div>
   );

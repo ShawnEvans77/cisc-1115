@@ -65,6 +65,11 @@ export type ArithmeticPreset = {
   bottom: string;
 };
 
+// Starting number on the binary pancakes of a note page, from 0 to 255.
+export type PlatesPreset = {
+  value: number;
+};
+
 // A Java String method the string explorer can run.
 export type StringMethodId =
   | "length"
@@ -103,6 +108,8 @@ export type NoteEntry = {
   converter?:  ConverterPreset;
   // shown above the note's sections
   arithmetic?: ArithmeticPreset;
+  // shown above the note's sections
+  plates?:     PlatesPreset;
   // shown above the note's sections
   stringExplorer?: StringExplorerPreset;
   // shown above the note's sections

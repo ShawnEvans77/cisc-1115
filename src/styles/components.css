@@ -16,8 +16,10 @@
 @import "./visualizer.css";
 @import "./converter.css";
 @import "./arithmetic.css";
+@import "./plates.css";
 @import "./strings.css";
 @import "./printf.css";
+@import "./explainer.css";
 @import "./motion.css";
 @import "./dark.css";
 @import "./mobile.css";

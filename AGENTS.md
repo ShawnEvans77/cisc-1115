@@ -34,4 +34,5 @@ Static React 19 + TypeScript + Vite study site. No backend; content is TypeScrip
 - A bare `*` in prose starts italics. Keep arithmetic like `a * b` in `[[code]]` blocks or write `×`; the content test fails on unpaired markers.
 - Exam answers must be verified, not hand-traced: compile and run every Java solution, and run trace questions through Java.
 - Never rewrite existing solution code or note implementations, not even comments or spacing. Improve the prompt, explanation, and formatting around them, and make the explanation describe the code as written. Report a suspected bug instead of fixing it.
-- `cta-btn--<variant>` and `home-card-link--<variant>` classes in `home.css` are built dynamically in `Home.tsx`; a search for the full class name finds no usage.
+- `src/data/homeExplainer.ts` repeats the question ids, a sample question, and the note titles for the home page, so the landing page does not download every exam and note. Update it when questions or notes are added; `content.test.ts` checks it. A new exam also needs a picture of its first page in `public/exams/pages/<id>.webp`.
+- `cta-btn--<variant>` classes in `home.css` are built dynamically in `Home.tsx`; a search for the full class name finds no usage.

@@ -54,12 +54,21 @@
     --syntax-number:      #6B8E6B;
     --syntax-punctuation: #8A7570;
 
-    /* Home page: menu rows without a button of the same color, and the pancakes */
-    --color-row-neutral: #857B6F;
+    /* Home page: bottle caps and the pancakes */
     --color-row-brown:   #6B4630;
     --pancake-crust:   #D08C3C;
     --pancake-middle:  #FCE8C0;
     --pancake-top:     #F0B45C;
+    --syrup-fill:      var(--color-orange);
+    --butter-top:      #FDEBA6;
+    --butter-side:     #F6CF62;
+    /* words on syrup */
+    --syrup-ink:       #1A1208;
+    /* the colored sections under the hero */
+    --home-oat:          #F1E8DA;
+    --home-butter-top:   #FDEBA6;
+    --plate:             #FFFFFF;
+    --plate-hover:       #FAF7F2;
     --pitcher-glass:   #E6DDCF;
 
     /* Typography */
@@ -96,7 +105,6 @@
     --color-syrup-hover:  #C7ABFA;
     --color-forest:       #9ECE6A;  /* green   */
     --color-forest-hover: #ADD87E;
-    --color-cyan:         #7DCFFF;
 
     --color-white:     #1F2335;  /* cards, content blocks */
     --color-off-white: #1A1B26;  /* page background       */
@@ -117,11 +125,19 @@
     --rgb-orange: 122, 162, 247;
     --rgb-ink:    192, 202, 245;
 
-    --color-row-neutral: var(--color-cyan);
-    --color-row-brown:   #A9B1D6;
-    --pancake-crust:   #95622F;
-    --pancake-middle:  #D3B98E;
-    --pancake-top:     #C48F4B;
+    --color-row-brown:   #565F89;
+    --pancake-crust:   #74512F;
+    --pancake-middle:  #B09C7C;
+    --pancake-top:     #A07A48;
+    /* the breakfast is dimmer than the accent, so the title stands out */
+    --syrup-fill:      #6485CE;
+    --butter-top:      #DCCB98;
+    --butter-side:     #BFA765;
+    --syrup-ink:       #16161E;
+    --home-oat:          #1F2335;
+    --home-butter-top:   #BB935D;
+    --plate:             #3B4261;
+    --plate-hover:       #454D70;
     --pitcher-glass:   #3B4261;
 
     --syntax-text:        #C0CAF5;
@@ -137,4 +153,3 @@
     --color-navbar-mobile-dark: #16161E;
   }
 }
-

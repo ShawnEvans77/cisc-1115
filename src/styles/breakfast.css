@@ -3,9 +3,9 @@
   /* ── Home: pancakes, syrup, and butter (components/home) ── */
 
   .syrup-pool,
-  .pitcher-syrup  { fill: var(--color-orange); }
+  .pitcher-syrup  { fill: var(--syrup-fill); }
   .syrup-run,
-  .pour-stream    { fill: none; stroke: var(--color-orange); stroke-linecap: round; stroke-dasharray: 1 2; }
+  .pour-stream    { fill: none; stroke: var(--syrup-fill); stroke-linecap: round; stroke-dasharray: 1 2; }
   .pour-stream    { stroke-width: 13; }
 
   .pancake-crust  { fill: var(--pancake-crust); }
@@ -17,17 +17,17 @@
   .pitcher-glass  { fill: var(--pitcher-glass); stroke: var(--pitcher-glass); stroke-width: 14; stroke-linejoin: round; }
   .pitcher-handle { fill: none; stroke: var(--pitcher-glass); stroke-width: 13; stroke-linecap: round; }
 
-  .butter-top     { fill: #FDEBA6; }
-  .butter-side    { fill: #F6CF62; }
+  .butter-top     { fill: var(--butter-top); }
+  .butter-side    { fill: var(--butter-side); }
 
-  .counter-syrup      { fill: var(--color-orange); }
+  .counter-syrup      { fill: var(--syrup-fill); }
   .counter-cap        { fill: var(--color-row-brown); }
   .counter-label      { fill: var(--pancake-middle); }
   .counter-label-mark { fill: none; stroke: var(--pancake-crust); stroke-width: 4; stroke-linecap: round; }
   .counter-dish       { fill: var(--pitcher-glass); }
   .counter-mug        { fill: var(--color-forest); }
   .counter-mug-handle { fill: none; stroke: var(--color-forest); stroke-width: 8; }
-  .counter-jug-handle { fill: none; stroke: var(--color-orange); stroke-width: 7; }
+  .counter-jug-handle { fill: none; stroke: var(--syrup-fill); stroke-width: 7; }
   .strawberry         { fill: #D9483B; }
   .strawberry-seeds   { stroke: #FDEBA6; stroke-width: 2.2; stroke-linecap: round; }
   .strawberry-leaf    { fill: var(--color-forest); }

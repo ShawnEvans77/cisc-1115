@@ -3,6 +3,7 @@ import { findTopicById } from "../../data/notes";
 import { AlgorithmVisualizer } from "../../components/notes/AlgorithmVisualizer";
 import { BaseConverter } from "../../components/notes/BaseConverter";
 import { BinaryArithmetic } from "../../components/notes/BinaryArithmetic";
+import { BinaryPlates } from "../../components/notes/BinaryPlates";
 import { NoteEntryList } from "../../components/notes/NoteEntryList";
 import { PrintfPlayground } from "../../components/notes/PrintfPlayground";
 import { StringExplorer } from "../../components/notes/StringExplorer";
@@ -63,6 +64,7 @@ function NotesDetail() {
         <AlgorithmVisualizer key={entry.id} algorithm={entry.visualizer} code={implementation.content} />
       )}
       {entry.converter?.above && converter}
+      {entry.plates && <BinaryPlates key={entry.id} value={entry.plates.value} />}
       {entry.arithmetic && (
         <BinaryArithmetic
           key={entry.id}

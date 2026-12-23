@@ -6,7 +6,8 @@ import { describe, expect, it } from "vitest";
 import { binarySearchChart } from "../utils/binarySearchChart";
 import { parsePrompt, parseTable } from "../utils/parsePrompt";
 import { examPdfs } from "./examPdfs";
-import { exams } from "./exams";
+import { exams, findExamQuestion } from "./exams";
+import { noteTopics, sampleQuestion, semesters } from "./homeExplainer";
 import { notes } from "./notes";
 
 // Ids become URL segments and localStorage keys.
@@ -187,4 +188,27 @@ describe("notes", () => {
       }
     });
   }
+});
+
+describe("home page explainer", () => {
+  it("lists every question", () => {
+    expect(semesters).toEqual(exams.map(({ id, label, questions }) => ({ id, label, questionIds: questions.map(q => q.id) })));
+  });
+
+  it("lists every notes topic with the cards on its page", () => {
+    const expected = notes.map(({ id, label, groups, entries }) => {
+      const cards = entries.map(entry => groups?.find(g => g.id === entry.group) ?? entry);
+      return { id, label, links: [...new Set(cards)].map(card => ({ id: card.id, title: card.title })) };
+    });
+    expect(noteTopics.map(({ id, label, links }) => ({ id, label, links }))).toEqual(expected);
+  });
+
+  it("shows the sample question's real code, answer, and trace", () => {
+    const question = findExamQuestion(sampleQuestion.examId, sampleQuestion.questionId)?.question;
+    expect(question?.prompt).toContain(sampleQuestion.code);
+    expect(question?.solution).toBe(`[[text]]${sampleQuestion.printed}[[/text]]`);
+    for (const row of [sampleQuestion.trace.header, ...sampleQuestion.trace.rows]) {
+      expect(question?.explanation).toContain(row.join(" | "));
+    }
+  });
 });
