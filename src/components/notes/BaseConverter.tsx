@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { ConverterPreset, NumberBase } from "../../types";
 import { BASE_NAMES, convertNumber, NUMBER_BASES, toBase } from "../../utils/baseConversion";
-import { randomInt } from "../../utils/randomInt";
+import { randomInt } from "../../utils/random";
 import { pluralize } from "../../utils/search";
 import { cx } from "../../utils/ui";
 import { ContentBlock } from "../ui/ContentBlock";

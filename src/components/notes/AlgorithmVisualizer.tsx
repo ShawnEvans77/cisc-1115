@@ -12,7 +12,7 @@ import {
 import type { ChartView } from "../../utils/binarySearchChart";
 import { highlightJava } from "../../utils/highlightJava";
 import { hasJavaComments, stripJavaComments } from "../../utils/javaComments";
-import { randomInt } from "../../utils/randomInt";
+import { randomInt } from "../../utils/random";
 import { cx } from "../../utils/ui";
 import { ChartViewSwitch } from "../ui/ChartViewSwitch";
 import { ContentBlock } from "../ui/ContentBlock";

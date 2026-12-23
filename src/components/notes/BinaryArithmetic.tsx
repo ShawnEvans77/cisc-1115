@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useStepper } from "../../hooks/useStepper";
 import type { ArithmeticOp, ArithmeticPreset } from "../../types";
 import { runArithmetic, type ArithmeticStep } from "../../utils/binaryArithmetic";
-import { randomInt } from "../../utils/randomInt";
+import { randomInt } from "../../utils/random";
 import { cx } from "../../utils/ui";
 import { ContentBlock } from "../ui/ContentBlock";
 import { SegmentedControl } from "../ui/SegmentedControl";

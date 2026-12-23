@@ -174,6 +174,14 @@ describe("exam PDFs", () => {
     }
   });
 
+  it("goes from the oldest exam to the newest", () => {
+    // spring comes before fall in the same year
+    const order = (exam: { year: string; label: string }) => Number(exam.year) * 2 + (exam.label.startsWith("fall") ? 1 : 0);
+    for (const list of [examPdfs, exams]) {
+      expect(list.map(exam => exam.id)).toEqual([...list].sort((a, b) => order(a) - order(b)).map(exam => exam.id));
+    }
+  });
+
   it("is listed in the README", () => {
     const readme = readFileSync("README.md", "utf8");
     for (const pdf of examPdfs) expect(readme, `${pdf.label} is not in the README`).toContain(pdf.label);

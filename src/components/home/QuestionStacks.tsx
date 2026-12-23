@@ -1,17 +1,21 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { semesters } from "../../data/homeExplainer";
+import { EXAMS_SHOWN, semesters } from "../../data/homeExplainer";
 import { useFinishedQuestions } from "../../hooks/useFinishedQuestions";
+import { randomPick } from "../../utils/random";
 import { cx } from "../../utils/ui";
 import { Butter } from "./Butter";
 
-// Every question on the site as a stack of pancakes for each exam. Each pancake is a link,
+// The questions of a few exams, as a stack of pancakes for each one. Each pancake is a link,
 // and the finished ones are covered in syrup.
 export function QuestionStacks() {
   const { isFinished } = useFinishedQuestions();
+  // picked once per visit to the page, oldest exam first
+  const [shown] = useState(() => randomPick(semesters, EXAMS_SHOWN));
 
   return (
     <ul className="menu">
-      {semesters.map(({ id, label, questionIds }) => {
+      {shown.map(({ id, label, questionIds }) => {
         const finished = questionIds.filter(questionId => isFinished(id, questionId)).length;
         return (
           <li key={id} className="menu-exam">

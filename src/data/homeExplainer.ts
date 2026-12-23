@@ -1,6 +1,9 @@
 // What the home page shows of the exams and notes. It is repeated here so the landing page does not
 // download every question, solution, and note; content.test.ts checks it against the real content.
 
+// The home page lays out exams six to a row, so it shows a random six when there are more.
+export const EXAMS_SHOWN = 6;
+
 type SemesterSummary = { id: string; label: string; questionIds: string[] };
 
 export const semesters: SemesterSummary[] = [

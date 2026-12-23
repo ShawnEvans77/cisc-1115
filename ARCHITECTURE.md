@@ -69,7 +69,7 @@ Helpers: `cx()` joins conditional class names (`utils/ui.ts`), `highlight()` mar
 
 Run `npm test` afterwards. `src/data/content.test.ts` checks ids, required fields, block delimiters, comments in Java solutions, equations, PDF paths, and page pictures.
 
-**Exam PDF**: put the file in `public/exams/`, add a picture of its first page as `public/exams/pages/<id>.webp` (520 by 673), add an entry to `src/data/examPdfs.ts`, and add the semester to the list of exams in `README.md`. The home page lays out the exams six to a row (`.papers` and `.menu` in `explainer.css`), so a seventh needs a new layout there.
+**Exam PDF**: put the file in `public/exams/`, add a picture of its first page as `public/exams/pages/<id>.webp` (520 by 673), add an entry to `src/data/examPdfs.ts`, and add the semester to the list of exams in `README.md`. Keep the entries in chronological order. The home page has room for six exams (`EXAMS_SHOWN` in `homeExplainer.ts`, `.papers` and `.menu` in `explainer.css`), so with more than six it shows a random six, oldest first.
 
 **Semester**: create `src/data/exams/<term>-<year>.ts` exporting an `Exam`, then add it to the `exams` array in `src/data/exams/index.ts` in chronological order. Use the same `id`, `label`, and `year` as the PDF entry (for example `spring2023`). List its id in `src/data/homeExplainer.ts` too, which the home page links from.
 
@@ -219,7 +219,7 @@ All styling is hand-written CSS in `src/styles`, imported through `styles/compon
 | `base.css` | Theme transition and circle reveal, scrollbars, selection, focus ring |
 | `navigation.css` | Navbar, footer, theme toggle |
 | `home.css` | Home page hero, its buttons, and their motion on load. Each button has a `variant` in `Home.tsx`, which sets its color |
-| `explainer.css` | Everything under the home page hero (`components/home/Explainer.tsx`): the exam papers, the sample question, the stack of questions for each exam, and the notes topics |
+| `explainer.css` | Everything under the home page hero (`components/home/Explainer.tsx`): the exam papers, the sample question, the stacks of questions, and the notes topics |
 | `breakfast.css` | The drawings in `components/home`: pancake stacks, syrup pitchers, butter, the small items between the stacks (hidden on small screens), and syrup, with their motion under `prefers-reduced-motion: no-preference`. The motion that never ends is paused while the hero is scrolled out of view. The syrup outlines come from `utils/syrup.ts` |
 | `layout.css` | Page frame, header, breadcrumb, search input, progress filter |
 | `cards.css` | Semester, question, note, result, and contact cards; search highlight |
